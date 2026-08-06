@@ -45,11 +45,19 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 header{margin-bottom:36px}
 .eyebrow{font-size:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold300);margin:0}
 h1{margin:14px 0 0;font-size:47px;font-weight:600;letter-spacing:-.01em;line-height:1.07;max-width:19ch;
+  color:var(--gold);
   text-shadow:0 3px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.5)}
 .lede{margin:22px 0 0;max-width:66ch;font-size:20px;font-weight:400;line-height:1.5;color:var(--gray300);
   border-left:3px solid var(--gold);padding-left:20px}
 
+.lede .lede-start{color:var(--gold300);font-weight:600}
+
 .lede + .lede{margin-top:14px}
+
+.cta-card{margin:16px 0 34px;padding:28px 30px;border-radius:22px;
+  background:linear-gradient(157deg,rgba(59,57,86,.8),rgba(39,38,57,.82));
+  border:1px solid var(--rim);box-shadow:var(--liftLow),inset 0 1px 0 var(--rim)}
+.cta-card p{margin:0;font-size:33px;line-height:1.2;font-weight:600;letter-spacing:.01em;color:var(--gold)}
 
 /* ---------- grid ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px}
@@ -99,6 +107,7 @@ footer .who{color:var(--gray300);font-weight:500}
   .wrap{padding:48px 22px 72px}
   h1{font-size:34px}
   .lede{font-size:18px}
+  .cta-card p{font-size:24px}
   .card{min-height:0}
 }
 </style>
@@ -107,11 +116,15 @@ footer .who{color:var(--gray300);font-weight:500}
 <div class="wrap">
   <header>
     <h1>Options to Setup the JI Seafood Portal.</h1>
-    <p class="lede">These six diagrams showing how data under a JI seafood JI portal would move, who would hold it, and who would check it.</p>
-    <p class="lede">Design thinking principles applies. These interactive flow charts are designed to help us to explore and build on potential models over the course of this assignment.</p>
-    <p class="lede">Treat these as works in progress. As specific options become more viable as we learn more, we can detail specific options further while dropping the others.</p>
-    <p class="lede">Final flow charts will help build JI seafood platform. Once the group settles on a direction, these diagrams become a helpful tool to help technical and software teams understand the request to build and test a seafood JI portal MVP.</p>
+    <p class="lede"><span class="lede-start">These six diagrams showing how data under a JI seafood JI portal would move, who would hold it, and who would check it.</span></p>
+    <p class="lede"><span class="lede-start">Design thinking principles applies.</span> These interactive flow charts are designed to help us to explore and build on potential models over the course of this assignment.</p>
+    <p class="lede"><span class="lede-start">Treat these as works in progress.</span> As specific options become more viable as we learn more, we can detail specific options further while dropping the others.</p>
+    <p class="lede"><span class="lede-start">Final flow charts will help build JI seafood platform.</span> Once the group settles on a direction, these diagrams become a helpful tool to help technical and software teams understand the request to build and test a seafood JI portal MVP.</p>
   </header>
+
+  <div class="cta-card">
+    <p>Click on one of the options below to exolore each flow chart</p>
+  </div>
 
   <main class="grid">
 
@@ -173,7 +186,6 @@ footer .who{color:var(--gray300);font-weight:500}
 
   <footer>
     <span class="who">MarketEdge</span>
-    <span>Internal review · Six hosting models for the seafood JI portal</span>
   </footer>
 </div>
 </body>
