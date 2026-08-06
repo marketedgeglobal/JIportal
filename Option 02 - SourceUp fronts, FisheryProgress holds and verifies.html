@@ -665,7 +665,7 @@ window.OPTIONS['sourceup-fisheryprogress'] = {
     { id:'esrc', beat:2, kind:'manual', from:'sources', to:'mrv', d: PATH.fromSources('s2') },
 
     { id:'e2',   beat:3, kind:'manual', from:'mrv',  to:'fp',   d: PATH.across('s2','s3'),
-      cap:{ x:672, y:472, w:150, align:'free', text:'Manual today. Automated feed if funded.' },
+      cap:{ x:672, y:472, w:200, align:'free', text:'Manual today. Automated feed if funded.' },
       detail:'Progress reporting arrives by hand. An automated feed is possible if that gets funded and agreed.' },
 
     { id:'efip', beat:4, kind:'auto', from:'fp', to:'fip', d: PATH.down('s3','m1', -60),

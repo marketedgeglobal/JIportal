@@ -676,7 +676,7 @@ window.OPTIONS['sourceup-multi-verifier'] = {
 
     /* the reporting run passes under the guidance card on its way to the portal */
     { id:'e2', beat:4, kind:'manual', from:'mrv', to:'su', d:'M640,454 V482 H979 V420 H998',
-      cap:{ x:598, y:490, w:250, align:'free', text:'Manual today. Feed once agreed.' },
+      cap:{ x:618, y:470, w:250, align:'free', text:'Manual today. Feed once agreed.' },
       detail:'Progress reporting arrives by hand, with the chosen verification attached. Automated feed if funded and agreed with the verifier.' },
 
     { id:'eguide', beat:4, kind:'manual', from:'guide', to:'su', d: PATH.across('s3','s4'),
@@ -697,7 +697,7 @@ window.OPTIONS['sourceup-multi-verifier'] = {
       detail:'Aquaculture and fisheries JIs send the record to SFP FishSource and the AIP Directory by hand. An automated feed follows once SFP funds and agrees the integration.' },
 
     { id:'eback', beat:6, kind:'manual', from:'vmba', to:'su', d:'M1045,541 V456',
-      cap:{ x:1088, y:466, w:120, align:'free', text:'Optional. Feed once built.' },
+      cap:{ x:1088, y:466, w:180, align:'free', text:'Optional. Feed once built.' },
       detail:'Optional direct integration to confirm verification, or an automated feed once built. Each route needs its own agreement with SourceUp.' },
 
     { id:'eread', beat:7, kind:'auto', from:'su', to:'readers', d:'M1225,454 V780',
@@ -740,7 +740,7 @@ window.OPTIONS['sourceup-multi-verifier'] = {
   sources: SHARED.sources,
 
   gateNote: {
-    x: 640, y: 806, w: 366, beat: 6, for: ['su','vfp','vmba','vsfp'],
+    x: 640, y: 796, w: 344, beat: 6, for: ['su','vfp','vmba','vsfp'],
     text:'Records verified by different bodies to different standards sit side by side, so the portal needs a visible data quality indicator.',
     detail:'Records verified by different bodies to different standards sit side by side, so the portal needs a visible data quality indicator to stop the strongest evidence being diluted.'
   },

@@ -657,10 +657,10 @@ window.OPTIONS['sourceup-fishsource'] = {
     { id:'e1',      beat:1, kind:'auto',   from:'ji',      to:'mrv',      d: PATH.across('s1','s2') },
     { id:'esrc',    beat:2, kind:'manual', from:'sources', to:'mrv',      d: PATH.fromSources('s2') },
     { id:'e2',      beat:3, kind:'manual', from:'mrv',     to:'su',       d: PATH.across('s2','s3'),
-      cap:{ x:683, y:212, w:260, align:'free', text:'Manual today. Automated feed if funded.' },
+      cap:{ x:683, y:196, w:260, align:'free', text:'Manual today. Automated feed if funded.' },
       detail:'Progress reporting moves by hand today, with an automated feed possible if that gets funded and agreed.' },
     { id:'ebuy',    beat:4, kind:'manual', from:'su',      to:'buyers',   d:`M${SLOTS.s3.x+40},${SLOTS.s3.y+SLOTS.s3.h+4} V${SLOTS.e1.y-4}` },
-    { id:'e3',      beat:5, kind:'manual', from:'su',      to:'gate',     d:`M${SLOTS.s3.x+SLOTS.s3.w-40},${SLOTS.s3.y+SLOTS.s3.h+4} V625 H${SLOTS.m2.x-6}`,
+    { id:'e3',      beat:5, kind:'manual', from:'su',      to:'gate',     d:`M${SLOTS.s3.x+SLOTS.s3.w-18},${SLOTS.s3.y+SLOTS.s3.h+4} V625 H${SLOTS.m2.x-6}`,
       cap:{ x:966, y:482, w:186, align:'free', text:'Manual pull. Feed once agreed.' },
       detail:'SFP pulls the data by hand, or receives it through an API once a data sharing agreement is signed.' },
     { id:'egateup', beat:6, kind:'auto',   from:'gate',    to:'sfp',      d:`M${SLOTS.m2.x+SLOTS.m2.w-60},${SLOTS.m2.y-4} V${SLOTS.s4.y+SLOTS.s4.h+4}` },
@@ -699,13 +699,13 @@ window.OPTIONS['sourceup-fishsource'] = {
   sources: SHARED.sources,
 
   gateNote: {
-    x: SLOTS.m2.x + 40, y: 722, w: 262, beat: 6, for: ['gate','sfp'],
+    x: SLOTS.m2.x + 10, y: 722, w: 212, beat: 6, for: ['gate','sfp'],
     text: 'Any change to a management score or fishery rating depends on the JI\'s scope, and needs FishSource changes.',
     detail: 'JI reporting informs the analysis. Any change to a province or state management score, or to a fishery rating, depends on the scope of the JI and would require changes to FishSource. No owner or cost is named for the review itself.'
   },
 
   stopBlock: {
-    x: SLOTS.s3.x + 40, y: 480, w: 186, beat: 3, for: ['su'],
+    x: SLOTS.s3.x + 40, y: 480, w: 152, beat: 3, for: ['su'],
     text: 'Social and governance data stops here. FishSource profiles carry no social score.',
     detail: 'Social and governance data reported by initiatives stays inside SourceUp. FishSource profiles carry no social score, so nothing downstream of the review picks it up. Any buyer or public user reading the FishSource analysis sees the environmental picture only.'
   },
