@@ -68,7 +68,7 @@ h1{margin:14px 0 0;font-size:47px;font-weight:600;letter-spacing:-.01em;line-hei
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px}
 
 .card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;
-  border-radius:22px;padding:26px 28px 24px;overflow:hidden;
+  border-radius:22px;padding:26px 28px 24px;overflow:hidden;min-height:340px;
   background:linear-gradient(157deg,#3B3956 0%,#302F46 44%,#272639 100%);
   border:1px solid var(--rim);
   box-shadow:var(--liftLow),inset 0 1px 0 var(--rim);
@@ -87,8 +87,10 @@ h1{margin:14px 0 0;font-size:47px;font-weight:600;letter-spacing:-.01em;line-hei
   transition:color .3s ease,text-shadow .3s ease}
 .key{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold300);
   margin:0 0 0;align-self:center}
-.card h2{margin:0;font-size:22px;font-weight:500;letter-spacing:.01em;line-height:1.26;
+.card h2{margin:0;font-size:24px;font-weight:550;letter-spacing:.005em;line-height:1.28;
   text-shadow:0 2px 6px rgba(0,0,0,.45)}
+
+.desc{margin:14px 0 0;font-size:16px;line-height:1.48;color:var(--gray300)}
 
 .roles{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:9px 16px;align-items:baseline;
   padding-top:16px;border-top:1px solid var(--rim)}
@@ -110,6 +112,7 @@ footer .who{color:var(--gray300);font-weight:500}
   .wrap{padding:48px 22px 72px}
   h1{font-size:34px}
   .lede{font-size:18px}
+  .card{min-height:0}
 }
 </style>
 </head>
@@ -134,72 +137,54 @@ footer .who{color:var(--gray300);font-weight:500}
   <main class="grid">
 
     <a class="card" href="Option%2001%20-%20SourceUp%20hosts%2C%20FishSource%20analyses.html">
-      <div class="top"><span class="num">01</span><span class="key">How JI data reaches buyers</span></div>
-      <h2>SourceUp hosts the portal. FishSource provides the analysis.</h2>
-      <div class="roles">
-        <span class="rk">Portal</span><span class="rv">SourceUp</span>
-        <span class="rk">Analysis</span><span class="rv">FishSource</span>
-      </div>
+      <div class="top"><span class="num">01</span><span class="key">Option 01</span></div>
+      <h2>SourceUp hosts, FishSource analyses</h2>
+      <p class="desc">SourceUp hosts the JI Seafood Portal and SFP reviews what enters the FishSource profile. Every transfer runs by hand, and buyers download the data before that review happens.</p>
       <span class="go">Trace the flow
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </span>
     </a>
 
     <a class="card" href="Option%2002%20-%20SourceUp%20fronts%2C%20FisheryProgress%20holds%20and%20verifies.html">
-      <div class="top"><span class="num">02</span><span class="key">Verified records reach SourceUp</span></div>
-      <h2>SourceUp fronts the portal. FisheryProgress holds the data and verifies.</h2>
-      <div class="roles">
-        <span class="rk">Portal</span><span class="rv">SourceUp <em>· front end</em></span>
-        <span class="rk">Data &amp; verify</span><span class="rv">FisheryProgress</span>
-      </div>
+      <div class="top"><span class="num">02</span><span class="key">Option 02</span></div>
+      <h2>SourceUp fronts, FisheryProgress holds the data and verifies</h2>
+      <p class="desc">FisheryProgress holds the data and runs the review, then passes verified records to a public SourceUp profile that names the verifier. Verification arrives before publication, and two platforms have to agree terms and fund the integration.</p>
       <span class="go">Trace the flow
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </span>
     </a>
 
     <a class="card" href="Option%2003%20-%20LandScale%20and%20FisheryProgress%20build%20a%20seafood%20JI%20section.html">
-      <div class="top"><span class="num">03</span><span class="key">Built together</span></div>
-      <h2>LandScale and FisheryProgress build a seafood JI section together.</h2>
-      <div class="roles">
-        <span class="rk">Portal</span><span class="rv">LandScale <em>×</em> FisheryProgress</span>
-        <span class="rk">Verify</span><span class="rv">FisheryProgress</span>
-      </div>
+      <div class="top"><span class="num">03</span><span class="key">Option 03</span></div>
+      <h2>LandScale and FisheryProgress build a seafood JI section</h2>
+      <p class="desc">LandScale and FisheryProgress build a dedicated seafood JI section, carrying ISEAL maturity criteria and independent assurance. This gives the strongest assurance of the six and the highest entry cost.</p>
       <span class="go">Trace the flow
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </span>
     </a>
 
     <a class="card" href="Option%2004%20-%20LandScale%20hosts%2C%20SFP%20or%20FisheryProgress%20advises.html">
-      <div class="top"><span class="num">04</span><span class="key">Host holds, advisor guides</span></div>
-      <h2>LandScale hosts the portal. SFP or FisheryProgress advises.</h2>
-      <div class="roles">
-        <span class="rk">Portal</span><span class="rv">LandScale</span>
-        <span class="rk">Advisor</span><span class="rv">SFP <em>or</em> FisheryProgress</span>
-      </div>
+      <div class="top"><span class="num">04</span><span class="key">Option 04</span></div>
+      <h2>LandScale hosts, SFP or FisheryProgress advises</h2>
+      <p class="desc">LandScale hosts the reporting and an adviser reviews alongside it rather than before it. Advisory review sits beside publication, so buyers still reach unreviewed data.</p>
       <span class="go">Trace the flow
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </span>
     </a>
 
     <a class="card" href="Option%2005%20-%20FisheryProgress%20hosts%20and%20fronts%2C%20SFP%20verifies.html">
-      <div class="top"><span class="num">05</span><span class="key">One seafood platform carries reporting</span></div>
-      <h2>FisheryProgress hosts and fronts the portal. SFP verifies.</h2>
-      <div class="roles">
-        <span class="rk">Portal</span><span class="rv">FisheryProgress</span>
-        <span class="rk">Verify</span><span class="rv">SFP</span>
-      </div>
+      <div class="top"><span class="num">05</span><span class="key">Option 05</span></div>
+      <h2>FisheryProgress hosts and fronts, SFP verifies</h2>
+      <p class="desc">FisheryProgress holds the data, fronts the public site, and SFP verifies. One platform means one trail and one agreement, and both the JI rating and the aquaculture coverage have to be built.</p>
       <span class="go">Trace the flow
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </span>
     </a>
 
     <a class="card" href="Option%2006%20-%20SourceUp%20hosts%2C%20initiatives%20choose%20their%20verifier.html">
-      <div class="top"><span class="num">06</span><span class="key">One reporting home</span></div>
-      <h2>SourceUp hosts the portal. Initiatives choose their verifier.</h2>
-      <div class="roles">
-        <span class="rk">Portal</span><span class="rv">SourceUp</span>
-        <span class="rk">Verify</span><span class="rv">Initiative's choice</span>
-      </div>
+      <div class="top"><span class="num">06</span><span class="key">Option 06</span></div>
+      <h2>SourceUp hosts, initiatives choose their verifier</h2>
+      <p class="desc">SourceUp hosts the reporting and each initiative selects its own verifier against its own standard. One reporting home serves several standards, so the portal has to show a reader which one applies to the record in front of them.</p>
       <span class="go">Trace the flow
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </span>
