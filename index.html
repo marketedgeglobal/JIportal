@@ -65,6 +65,19 @@ h1{margin:14px 0 0;font-size:47px;font-weight:600;letter-spacing:-.01em;line-hei
 .sw.hex{width:20px;height:22px;background:var(--olive400);
   clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:0 0 8px rgba(85,100,82,.6)}
 
+/* ---------- quick option toggle ---------- */
+.quicknav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 32px;
+  padding:14px 16px;border-radius:999px;
+  background:linear-gradient(157deg,rgba(59,57,86,.76),rgba(39,38,57,.74));
+  border:1px solid var(--rim);box-shadow:var(--liftLow),inset 0 1px 0 var(--rim)}
+.quicknav .label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray300)}
+.quicknav button,.quicknav a{appearance:none;border:1px solid rgba(255,255,255,.16);border-radius:999px;
+  background:rgba(255,255,255,.04);color:var(--white);font:inherit;font-size:14px;font-weight:600;
+  letter-spacing:.03em;padding:8px 12px;text-decoration:none;cursor:pointer}
+.quicknav button:hover,.quicknav a:hover{border-color:var(--gold300);background:rgba(252,188,30,.1)}
+.quicknav .open{background:var(--gold);border-color:var(--gold);color:var(--canvas)}
+.quicknav .status{font-size:14px;color:var(--gray300);min-width:260px}
+
 /* ---------- grid ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px}
 
@@ -128,6 +141,14 @@ footer .who{color:var(--gray300);font-weight:500}
     <span class="item"><span class="sw gold"></span>The route this option builds</span>
     <span class="item"><span class="sw dash"></span>Unverified or manual step</span>
     <span class="item"><span class="sw hex"></span>Verification gate</span>
+  </div>
+
+  <div class="quicknav" aria-label="Option toggle">
+    <span class="label">Quick toggle</span>
+    <button type="button" id="optPrev" aria-label="Previous option">&#9664; Previous</button>
+    <a class="open" id="optOpen" href="Option%2001%20-%20SourceUp%20hosts%2C%20FishSource%20analyses.html">Open option</a>
+    <button type="button" id="optNext" aria-label="Next option">Next &#9654;</button>
+    <span class="status" id="optStatus">Option 01 of 06</span>
   </div>
 
   <main class="grid">
@@ -211,5 +232,44 @@ footer .who{color:var(--gray300);font-weight:500}
     <span>Internal review · Six hosting models for the seafood JI portal</span>
   </footer>
 </div>
+<script>
+const OPTION_FILES = [
+  { file: "Option 01 - SourceUp hosts, FishSource analyses.html", label: "Option 01" },
+  { file: "Option 02 - SourceUp fronts, FisheryProgress holds and verifies.html", label: "Option 02" },
+  { file: "Option 03 - LandScale and FisheryProgress build a seafood JI section.html", label: "Option 03" },
+  { file: "Option 04 - LandScale hosts, SFP or FisheryProgress advises.html", label: "Option 04" },
+  { file: "Option 05 - FisheryProgress hosts and fronts, SFP verifies.html", label: "Option 05" },
+  { file: "Option 06 - SourceUp hosts, initiatives choose their verifier.html", label: "Option 06" }
+];
+
+const prevBtn = document.getElementById("optPrev");
+const nextBtn = document.getElementById("optNext");
+const openLink = document.getElementById("optOpen");
+const status = document.getElementById("optStatus");
+
+let selected = Number(localStorage.getItem("ji-option-index") || "0");
+if (Number.isNaN(selected) || selected < 0 || selected >= OPTION_FILES.length) selected = 0;
+
+function updateQuickToggle() {
+  const item = OPTION_FILES[selected];
+  openLink.href = encodeURI(item.file);
+  openLink.textContent = "Open " + item.label;
+  status.textContent = item.label + " of " + String(OPTION_FILES.length).padStart(2, "0");
+}
+
+prevBtn.addEventListener("click", () => {
+  selected = (selected - 1 + OPTION_FILES.length) % OPTION_FILES.length;
+  localStorage.setItem("ji-option-index", String(selected));
+  updateQuickToggle();
+});
+
+nextBtn.addEventListener("click", () => {
+  selected = (selected + 1) % OPTION_FILES.length;
+  localStorage.setItem("ji-option-index", String(selected));
+  updateQuickToggle();
+});
+
+updateQuickToggle();
+</script>
 </body>
 </html>

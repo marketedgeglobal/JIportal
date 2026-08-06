@@ -29,7 +29,7 @@ html,body{margin:0;height:100%;background:#0C0B14;overflow:hidden}
 body{font-family:var(--font);color:var(--white)}
 
 #viewport{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center}
-#stage{position:relative;width:1920px;height:1080px;flex:0 0 auto;
+#stage{position:relative;width:1920px;height:1080px;flex:0 0 auto;isolation:isolate;
   transform-origin:top center;perspective:2600px;
   background:
     radial-gradient(1300px 760px at 20% 12%, #35334E 0%, rgba(53,51,78,0) 62%),
@@ -95,7 +95,7 @@ body{font-family:var(--font);color:var(--white)}
 
 /* ---------- svg ---------- */
 #edges{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;
-  transform:translateZ(4px);z-index:1}
+  transform:translateZ(0);z-index:1}
 #edges path{fill:none}
 .ghostline{stroke:#3A3856;stroke-width:2;opacity:.75}
 .pipeBase{stroke:#14131F;opacity:.55;stroke-linecap:round}
@@ -474,7 +474,7 @@ body.compact #howto{font-size:16px;padding:8px 18px}
   font-weight:600;padding:0 4px}
 body.compact #optnav{transform:scale(.9);transform-origin:left top}
 
-#optnav{display:none}
+#optnav{display:flex}
 </style>
 </head>
 <body>
@@ -769,6 +769,16 @@ const ICONS = {
 
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
+const ROUTE_ORDER = [
+  { id:'sourceup-fishsource', file:'Option 01 - SourceUp hosts, FishSource analyses.html', name:'SourceUp hosts, FishSource analyses' },
+  { id:'sourceup-fisheryprogress', file:'Option 02 - SourceUp fronts, FisheryProgress holds and verifies.html', name:'SourceUp fronts, FisheryProgress holds and verifies' },
+  { id:'landscale-fisheryprogress', file:'Option 03 - LandScale and FisheryProgress build a seafood JI section.html', name:'LandScale and FisheryProgress build a seafood JI section' },
+  { id:'landscale-advisory', file:'Option 04 - LandScale hosts, SFP or FisheryProgress advises.html', name:'LandScale hosts, SFP or FisheryProgress advises' },
+  { id:'fisheryprogress-sfp', file:'Option 05 - FisheryProgress hosts and fronts, SFP verifies.html', name:'FisheryProgress hosts and fronts, SFP verifies' },
+  { id:'sourceup-multi-verifier', file:'Option 06 - SourceUp hosts, initiatives choose their verifier.html', name:'SourceUp hosts, initiatives choose their verifier' }
+];
+
+
 function skeleton(opt, nav){
   return `
 <div id="viewport">
@@ -899,15 +909,14 @@ ${window.STANDALONE ? '' : `<div class="sheetwrap" id="watch">
 
 function mountFlow(optId){
   const opt = window.OPTIONS[optId];
-  const list = window.MANIFEST.options;
-  const i = list.findIndex(o => o.id === optId);
-  const base = '../';
+  const i = ROUTE_ORDER.findIndex(o => o.id === optId);
+  const base = './';
   const nav = {
     base,
     index: i + 1,
-    count: list.length,
-    prev: i > 0 ? { href: list[i-1].id + '.html', name: list[i-1].name } : null,
-    next: i < list.length - 1 ? { href: list[i+1].id + '.html', name: list[i+1].name } : null
+    count: ROUTE_ORDER.length,
+    prev: i > 0 ? { href: encodeURI(ROUTE_ORDER[i-1].file), name: ROUTE_ORDER[i-1].name } : null,
+    next: i < ROUTE_ORDER.length - 1 ? { href: encodeURI(ROUTE_ORDER[i+1].file), name: ROUTE_ORDER[i+1].name } : null
   };
   document.title = opt.name;
   document.getElementById('app').innerHTML = skeleton(opt, nav);
