@@ -527,17 +527,17 @@ const CX = (s) => SLOTS[s].x + SLOTS[s].w / 2;  // centre x
 
 const PATH = {
   /* spine hop, one column to the next */
-  across: (a, b) => `M${R(a) + 4},${SPINE_Y} H${L(b) - 4}`,
+  across: (a, b) => `M${R(a) + 1},${SPINE_Y} H${L(b) - 1}`,
   /* spine card down to a middle-band card */
-  down: (a, b, offset = 0) => `M${CX(a) + offset},${B(a) + 4} V${T(b) - 4}`,
+  down: (a, b, offset = 0) => `M${CX(a) + offset},${B(a) + 1} V${T(b) - 1}`,
   /* middle-band card up to a spine card */
-  up: (a, b, offset = 0) => `M${CX(a) + offset},${T(a) - 4} V${B(b) + 4}`,
+  up: (a, b, offset = 0) => `M${CX(a) + offset},${T(a) - 1} V${B(b) + 1}`,
   /* spine card down, then across into a middle-band card's left edge */
-  elbow: (a, b, offset = 0) => `M${CX(a) + offset},${B(a) + 4} V${MID_Y} H${L(b) - 6}`,
+  elbow: (a, b, offset = 0) => `M${CX(a) + offset},${B(a) + 1} V${MID_Y} H${L(b) - 2}`,
   /* spine card out to a lower-band card, right side */
-  hook: (a, b) => `M${R(a) - 22},${B(a) + 4} V${LOW_Y - 24} Q${R(a) - 22},${LOW_Y} ${R(a) + 2},${LOW_Y} H${L(b) - 4}`,
+  hook: (a, b) => `M${R(a) - 22},${B(a) + 1} V${LOW_Y - 24} Q${R(a) - 22},${LOW_Y} ${R(a) + 2},${LOW_Y} H${L(b) - 1}`,
   /* the source panel up into the MRV card */
-  fromSources: (b) => `M${CX(b) + 30},${SLOTS.src.y - 4} V${B(b) + 4}`
+  fromSources: (b) => `M${CX(b) + 30},${SLOTS.src.y - 1} V${B(b) + 1}`
 };
 
 /* text that repeats in every option, per the build conventions */
