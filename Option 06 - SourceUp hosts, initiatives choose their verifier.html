@@ -65,7 +65,7 @@ body{font-family:var(--font);color:var(--white)}
 
 /* ---------- header ---------- */
 .eyebrow{font-size:21px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold300)}
-#title{position:absolute;left:64px;top:70px;width:1120px;transform:translateZ(30px)}
+#title{position:absolute;left:64px;top:92px;width:1120px;transform:translateZ(30px)}
 #title h1{margin:8px 0 0;font-size:42px;font-weight:600;letter-spacing:-.005em;line-height:1.06;
   text-shadow:0 3px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.5)}
 
@@ -544,8 +544,6 @@ const PATH = {
 
 /* text that repeats in every option, per the build conventions */
 const SHARED = {
-  eyebrowDefault: 'How JI data reaches buyers, subscribers and the public',
-
   ji: {
     kicker: 'Stage 01', label: 'Aquaculture and fisheries JIs',
     detail: 'The jurisdictional initiatives that generate the underlying environmental and management data reported through this flow.'
@@ -615,7 +613,6 @@ window.OPTIONS = window.OPTIONS || {};
 window.OPTIONS['sourceup-multi-verifier'] = {
   id: 'sourceup-multi-verifier',
   name: 'SourceUp hosts, initiatives choose their verifier',
-  eyebrow: 'One reporting home, several verification routes',
   title: 'SourceUp hosts the portal.<br>Initiatives choose their verifier.',
   summary: 'Guidance from WWF, CI, SFP and ISEAL sets the metrics first. Initiatives pick one of three verification routes, and every record lands back in one place with the verifier named on it.',
   media: { mp4: 'sourceup-multi-verifier.mp4', poster: 'sourceup-multi-verifier-poster.png' },
@@ -809,7 +806,6 @@ function skeleton(opt, nav){
   <div id="stage">
     <div id="world">
       <div id="title">
-        <div class="eyebrow">${esc(opt.eyebrow)}</div>
         <h1>${opt.title}</h1>
       </div>
 

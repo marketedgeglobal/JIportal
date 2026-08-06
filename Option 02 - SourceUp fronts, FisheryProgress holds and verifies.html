@@ -65,7 +65,7 @@ body{font-family:var(--font);color:var(--white)}
 
 /* ---------- header ---------- */
 .eyebrow{font-size:21px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold300)}
-#title{position:absolute;left:64px;top:70px;width:1120px;transform:translateZ(30px)}
+#title{position:absolute;left:64px;top:92px;width:1120px;transform:translateZ(30px)}
 #title h1{margin:8px 0 0;font-size:42px;font-weight:600;letter-spacing:-.005em;line-height:1.06;
   text-shadow:0 3px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.5)}
 
@@ -544,8 +544,6 @@ const PATH = {
 
 /* text that repeats in every option, per the build conventions */
 const SHARED = {
-  eyebrowDefault: 'How JI data reaches buyers, subscribers and the public',
-
   ji: {
     kicker: 'Stage 01', label: 'Aquaculture and fisheries JIs',
     detail: 'The jurisdictional initiatives that generate the underlying environmental and management data reported through this flow.'
@@ -608,7 +606,6 @@ window.OPTIONS = window.OPTIONS || {};
 window.OPTIONS['sourceup-fisheryprogress'] = {
   id: 'sourceup-fisheryprogress',
   name: 'SourceUp fronts, FisheryProgress holds the data and verifies',
-  eyebrow: 'Verified records reach SourceUp, buyers and the public',
   title: 'SourceUp fronts the portal.<br>FisheryProgress holds the data and runs verification.',
   summary: 'FisheryProgress holds the data and runs the review. SourceUp publishes the verified record and names the verifier, so verification arrives before publication.',
   media: { mp4: 'sourceup-fisheryprogress.mp4', poster: 'sourceup-fisheryprogress-poster.png' },
@@ -786,7 +783,6 @@ function skeleton(opt, nav){
   <div id="stage">
     <div id="world">
       <div id="title">
-        <div class="eyebrow">${esc(opt.eyebrow)}</div>
         <h1>${opt.title}</h1>
       </div>
 

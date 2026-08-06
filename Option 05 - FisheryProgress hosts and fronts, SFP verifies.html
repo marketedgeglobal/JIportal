@@ -65,7 +65,7 @@ body{font-family:var(--font);color:var(--white)}
 
 /* ---------- header ---------- */
 .eyebrow{font-size:21px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold300)}
-#title{position:absolute;left:64px;top:70px;width:1120px;transform:translateZ(30px)}
+#title{position:absolute;left:64px;top:92px;width:1120px;transform:translateZ(30px)}
 #title h1{margin:8px 0 0;font-size:42px;font-weight:600;letter-spacing:-.005em;line-height:1.06;
   text-shadow:0 3px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.5)}
 
@@ -544,8 +544,6 @@ const PATH = {
 
 /* text that repeats in every option, per the build conventions */
 const SHARED = {
-  eyebrowDefault: 'How JI data reaches buyers, subscribers and the public',
-
   ji: {
     kicker: 'Stage 01', label: 'Aquaculture and fisheries JIs',
     detail: 'The jurisdictional initiatives that generate the underlying environmental and management data reported through this flow.'
@@ -608,7 +606,6 @@ window.OPTIONS = window.OPTIONS || {};
 window.OPTIONS['fisheryprogress-sfp'] = {
   id: 'fisheryprogress-sfp',
   name: 'FisheryProgress hosts and fronts, SFP verifies',
-  eyebrow: 'One seafood platform carries reporting, review and publication',
   title: 'FisheryProgress hosts and fronts the portal.<br>SFP verifies.',
   summary: 'FisheryProgress holds the data, runs the desk-based review and publishes the profile. A technical oversight committee checks the method, and SFP issues the independent rating.',
   media: { mp4: 'fisheryprogress-sfp.mp4', poster: 'fisheryprogress-sfp-poster.png' },
@@ -790,7 +787,6 @@ function skeleton(opt, nav){
   <div id="stage">
     <div id="world">
       <div id="title">
-        <div class="eyebrow">${esc(opt.eyebrow)}</div>
         <h1>${opt.title}</h1>
       </div>
 
