@@ -226,6 +226,15 @@ body{font-family:var(--font);color:var(--white)}
 #sources.focus h3{color:var(--gold)}
 #sources h3{margin:0 0 14px;font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
   color:var(--gold300);transition:opacity .4s ease,color .3s ease}
+#sources .srcsum{display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:.02em;
+  color:var(--gray300);transition:opacity .4s ease}
+#sources .srcsum .n{color:var(--gold300);font-weight:600}
+#sources .srcsum .chev{margin-left:auto;font-size:14px;color:var(--gold300);transition:transform .3s ease}
+#sources:not(.collapsed) .srcsum{margin-bottom:14px}
+#sources:not(.collapsed) .srcsum .chev{transform:rotate(180deg)}
+#sources.collapsed ul,#sources.collapsed .key,#sources.collapsed .note{display:none}
+#sources.ghost .srcsum{opacity:0}
+#sources:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #sources ul{margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:4px}
 #sources li{list-style:none;font-size:17px;line-height:1.2;letter-spacing:.015em;
   padding:6px 0 6px 22px;position:relative}
@@ -639,7 +648,7 @@ window.OPTIONS['sourceup-fishsource'] = {
     { id:'gate', beat:5, tier:2, slot:'m2', cls:'gate',
       kicker:'Review gate', label:'Desk-based review by SFP', lsize:25,
       detail:'Desk-based review by SFP of the environmental and management JI data reported in SourceUp, deciding if it enters the relevant aquaculture or fishery profile, and against what criteria.' },
-    { id:'public', beat:8, tier:2, slot:'e3', y:800, cls:'endpoint notch', slab:'notchslab',
+    { id:'public', beat:8, tier:2, slot:'e3', y:784, cls:'endpoint notch', slab:'notchslab',
       kicker:'Endpoint', label:'Public users: other JIs, NGOs and government',
       detail:'Other jurisdictional initiatives, NGOs and government users reach the public analysis and information through FishSource.' }
   ],
@@ -660,7 +669,7 @@ window.OPTIONS['sourceup-fishsource'] = {
       detail:'Data flows via an automated feed into Seafood Metrics.' },
     { id:'e5',      beat:7, kind:'auto',   from:'metrics', to:'partners', d: PATH.across('s5','s6') },
     { id:'epub',    beat:8, kind:'auto',   from:'sfp',     to:'public',
-      d:`M${SLOTS.s4.x+SLOTS.s4.w-40},${SLOTS.s4.y+SLOTS.s4.h+4} V770 Q${SLOTS.s4.x+SLOTS.s4.w-40},796 ${SLOTS.s4.x+SLOTS.s4.w-14},796 H${SLOTS.e3.x-4}` }
+      d:`M${SLOTS.s4.x+SLOTS.s4.w-40},${SLOTS.s4.y+SLOTS.s4.h+4} V754 Q${SLOTS.s4.x+SLOTS.s4.w-40},780 ${SLOTS.s4.x+SLOTS.s4.w-14},780 H${SLOTS.e3.x-4}` }
   ],
 
   BEATS: [
@@ -673,7 +682,7 @@ window.OPTIONS['sourceup-fishsource'] = {
     'A desk-based review by SFP decides what enters the profile.',
     'Profiles feed Seafood Metrics, and its subscribers.',
     'Public users read the same analysis.',
-    'One flow. Two weak links: manual transfer, and no review before buyers download.'
+    ''
   ],
   FOCUS: ['skeleton','ji','sources','su','buyers','gate','sfp','metrics','public','weaklinks'],
   BEAT_MS: [1400,2900,2600,2900,2700,3000,3200,3000,2900,5040],
@@ -793,9 +802,10 @@ function skeleton(opt, nav){
 
       <div id="nodes"></div>
 
-      <div id="sources">
-        <div class="info">i</div>
+      <div id="sources" class="collapsed" role="button" tabindex="0" aria-expanded="false">
+        <div class="info" aria-hidden="true">i</div>
         <h3>${esc(opt.sources.heading)}</h3>
+        <div class="srcsum"><span class="n">${opt.sources.items.length}</span> source types<span class="chev" aria-hidden="true">&#9662;</span></div>
         <ul>${opt.sources.items.map(i=>`<li data-v="${i.v}">${esc(i.text)}</li>`).join('')}</ul>
         <div class="key">${esc(opt.sources.key)}</div>
         <div class="note">${esc(opt.sources.note)}</div>
@@ -1210,7 +1220,7 @@ function render(t,anim,speed){
 
   clearTimeout(narrTimer);
   narration.classList.add('swap');
-  narrTimer=setTimeout(()=>{ narration.textContent=BEATS[t]; narration.classList.remove('swap'); },170);
+  narrTimer=setTimeout(()=>{ narration.textContent=BEATS[t]; narration.style.display=BEATS[t]?'':'none'; narration.classList.remove('swap'); },170);
   counter.textContent=t===0?'Overview':`Step ${t} of ${BEATS.length-1}`;
   [...dotsEl.children].forEach((d,i)=>{ d.classList.toggle('on',i===t); d.classList.toggle('past',i<t); });
 
@@ -1274,7 +1284,7 @@ function recede(done){
   gatenoteEl.classList.remove('show');
   stopEl.classList.remove('show');
   clearTimeout(narrTimer);
-  narrTimer=setTimeout(()=>{ narration.textContent=BEATS[0]; },520);
+  narrTimer=setTimeout(()=>{ narration.textContent=BEATS[0]; narration.style.display=BEATS[0]?'':'none'; },520);
   setTimeout(done,order.length*44+500);
 }
 
@@ -1400,7 +1410,14 @@ Object.entries(capEl).forEach(([id,el])=>{
   el.addEventListener('mouseleave',hideCard);
   el.addEventListener('click',ev=>ev.stopPropagation());
 });
-sourcesEl.addEventListener('click',ev=>ev.stopPropagation());
+sourcesEl.addEventListener('click',ev=>{
+  ev.stopPropagation();
+  const open = sourcesEl.classList.toggle('collapsed') === false;
+  sourcesEl.setAttribute('aria-expanded', String(open));
+});
+sourcesEl.addEventListener('keydown',ev=>{
+  if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); sourcesEl.click(); }
+});
 gatenoteEl.addEventListener('click',ev=>ev.stopPropagation());
 stopEl.addEventListener('click',ev=>ev.stopPropagation());
 stage.addEventListener('click',clearSelection);

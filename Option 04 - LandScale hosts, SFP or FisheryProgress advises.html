@@ -226,6 +226,15 @@ body{font-family:var(--font);color:var(--white)}
 #sources.focus h3{color:var(--gold)}
 #sources h3{margin:0 0 14px;font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
   color:var(--gold300);transition:opacity .4s ease,color .3s ease}
+#sources .srcsum{display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:.02em;
+  color:var(--gray300);transition:opacity .4s ease}
+#sources .srcsum .n{color:var(--gold300);font-weight:600}
+#sources .srcsum .chev{margin-left:auto;font-size:14px;color:var(--gold300);transition:transform .3s ease}
+#sources:not(.collapsed) .srcsum{margin-bottom:14px}
+#sources:not(.collapsed) .srcsum .chev{transform:rotate(180deg)}
+#sources.collapsed ul,#sources.collapsed .key,#sources.collapsed .note{display:none}
+#sources.ghost .srcsum{opacity:0}
+#sources:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #sources ul{margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:4px}
 #sources li{list-style:none;font-size:17px;line-height:1.2;letter-spacing:.015em;
   padding:6px 0 6px 22px;position:relative}
@@ -642,14 +651,14 @@ window.OPTIONS['landscale-advisory'] = {
       sub:'Reports progress, stage and impact',
       detail:'FisheryProgress. Where the JI connects to an existing FIP, it reports progress, stage and impact.' },
 
-    { id:'fipbuyers', beat:8, slot:'e2', tier:2, cls:'endpoint', y:800,
+    { id:'fipbuyers', beat:8, slot:'e2', tier:2, cls:'endpoint', y:784,
       kicker:'Endpoint', label:'Buyers connected to those FIPs', lsize:25,
       detail:'Buyers connected to those FIPs see the link to the JI and its impact.' },
 
-    { id:'buyers', beat:4, slot:'e1', tier:2, cls:'endpoint weak', y:800,
+    { id:'buyers', beat:4, slot:'e1', tier:2, cls:'endpoint weak', y:784,
       ...SHARED.buyersUnreviewed, lsize:25 },
 
-    { id:'subscribers', beat:7, slot:'e3', tier:2, cls:'endpoint notch', slab:'notchslab', y:800,
+    { id:'subscribers', beat:7, slot:'e3', tier:2, cls:'endpoint notch', slab:'notchslab', y:784,
       ...SHARED.subscribers, lsize:26 }
   ],
 
@@ -665,7 +674,7 @@ window.OPTIONS['landscale-advisory'] = {
 
     /* the buyer branch leaves the host platform one beat before the review runs */
     { id:'ebuy', beat:4, kind:'manual', from:'ls', to:'buyers',
-      d:`M${SLOTS.s3.x + 20},${SLOTS.s3.y + SLOTS.s3.h + 4} V796`,
+      d:`M${SLOTS.s3.x + 20},${SLOTS.s3.y + SLOTS.s3.h + 4} V780`,
       detail:'Buyers involved in the JI download data for their own reporting. Other stakeholders read the public information. No review has taken place at this point.' },
 
     { id:'erev', beat:5, kind:'manual', from:'ls', to:'review', d: PATH.elbow('s3','m2', 60),
@@ -681,7 +690,7 @@ window.OPTIONS['landscale-advisory'] = {
       detail:'Seafood Metrics integrates into buyer and supplier profiles and reporting through FishSource, and into a Seafood JI category once one exists.' },
 
     { id:'esubs', beat:7, kind:'auto', from:'metrics', to:'subscribers',
-      d:`M${SLOTS.s6.x + 206},${SLOTS.s6.y + SLOTS.s6.h + 4} V796` },
+      d:`M${SLOTS.s6.x + 206},${SLOTS.s6.y + SLOTS.s6.h + 4} V780` },
 
     /* the FIP branch hangs off the host platform, clear of the publication line */
     { id:'efip', beat:8, kind:'manual', from:'ls', to:'fp',
@@ -690,7 +699,7 @@ window.OPTIONS['landscale-advisory'] = {
       detail:'Where the JI connects to an existing FIP, the link runs by hand. An automated feed follows once FisheryProgress and LandScale agree terms and fund the build.' },
 
     { id:'efipbuy', beat:8, kind:'auto', from:'fp', to:'fipbuyers',
-      d:`M${SLOTS.m3.x + 40},${SLOTS.m3.y + SLOTS.m3.h + 4} V796`,
+      d:`M${SLOTS.m3.x + 40},${SLOTS.m3.y + SLOTS.m3.h + 4} V780`,
       detail:'Buyers connected to those FIPs see the link to the JI and its impact on FisheryProgress.' }
   ],
 
@@ -704,7 +713,7 @@ window.OPTIONS['landscale-advisory'] = {
     'The record reaches FishSource by manual pull.',
     'Profiles feed FishSource, Seafood Metrics and its subscribers.',
     'Connected FIPs carry the link back to buyers.',
-    'One flow. Advisory review, and buyers still reach unreviewed data.'
+    ''
   ],
   FOCUS: ['skeleton','ji','sources','ls','buyers','review','fishsource','metrics','fp','weaklinks'],
   BEAT_MS: [1400,2900,2600,2900,2700,3000,2900,3000,2900,5040],
@@ -817,9 +826,10 @@ function skeleton(opt, nav){
 
       <div id="nodes"></div>
 
-      <div id="sources">
-        <div class="info">i</div>
+      <div id="sources" class="collapsed" role="button" tabindex="0" aria-expanded="false">
+        <div class="info" aria-hidden="true">i</div>
         <h3>${esc(opt.sources.heading)}</h3>
+        <div class="srcsum"><span class="n">${opt.sources.items.length}</span> source types<span class="chev" aria-hidden="true">&#9662;</span></div>
         <ul>${opt.sources.items.map(i=>`<li data-v="${i.v}">${esc(i.text)}</li>`).join('')}</ul>
         <div class="key">${esc(opt.sources.key)}</div>
         <div class="note">${esc(opt.sources.note)}</div>
@@ -1234,7 +1244,7 @@ function render(t,anim,speed){
 
   clearTimeout(narrTimer);
   narration.classList.add('swap');
-  narrTimer=setTimeout(()=>{ narration.textContent=BEATS[t]; narration.classList.remove('swap'); },170);
+  narrTimer=setTimeout(()=>{ narration.textContent=BEATS[t]; narration.style.display=BEATS[t]?'':'none'; narration.classList.remove('swap'); },170);
   counter.textContent=t===0?'Overview':`Step ${t} of ${BEATS.length-1}`;
   [...dotsEl.children].forEach((d,i)=>{ d.classList.toggle('on',i===t); d.classList.toggle('past',i<t); });
 
@@ -1298,7 +1308,7 @@ function recede(done){
   gatenoteEl.classList.remove('show');
   stopEl.classList.remove('show');
   clearTimeout(narrTimer);
-  narrTimer=setTimeout(()=>{ narration.textContent=BEATS[0]; },520);
+  narrTimer=setTimeout(()=>{ narration.textContent=BEATS[0]; narration.style.display=BEATS[0]?'':'none'; },520);
   setTimeout(done,order.length*44+500);
 }
 
@@ -1424,7 +1434,14 @@ Object.entries(capEl).forEach(([id,el])=>{
   el.addEventListener('mouseleave',hideCard);
   el.addEventListener('click',ev=>ev.stopPropagation());
 });
-sourcesEl.addEventListener('click',ev=>ev.stopPropagation());
+sourcesEl.addEventListener('click',ev=>{
+  ev.stopPropagation();
+  const open = sourcesEl.classList.toggle('collapsed') === false;
+  sourcesEl.setAttribute('aria-expanded', String(open));
+});
+sourcesEl.addEventListener('keydown',ev=>{
+  if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); sourcesEl.click(); }
+});
 gatenoteEl.addEventListener('click',ev=>ev.stopPropagation());
 stopEl.addEventListener('click',ev=>ev.stopPropagation());
 stage.addEventListener('click',clearSelection);
