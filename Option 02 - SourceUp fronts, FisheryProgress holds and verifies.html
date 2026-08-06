@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>SourceUp fronts, FisheryProgress holds the data and verifies</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +93,7 @@ body{font-family:var(--font);color:var(--white)}
   text-shadow:0 2px 14px rgba(0,0,0,.6)}
 #narration.swap{opacity:0}
 #counter{position:absolute;right:64px;top:958px;font-size:20px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--gray700);font-weight:600;transform:translateZ(24px)}
+  text-transform:uppercase;color:var(--gray300);font-weight:600;transform:translateZ(24px)}
 
 /* ---------- svg ---------- */
 #edges{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;
@@ -470,7 +472,7 @@ body.compact #howto{font-size:16px;padding:8px 18px}
   transition:border-color .15s ease,background .15s ease}
 #optnav a:hover{border-color:var(--gray);background:rgba(255,255,255,.06)}
 #optnav a.home{background:var(--gold);color:var(--canvas);border-color:var(--gold)}
-#optnav .which{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray700);
+#optnav .which{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray300);
   font-weight:600;padding:0 4px}
 body.compact #optnav{transform:scale(.9);transform-origin:right top}
 
@@ -596,7 +598,6 @@ const SHARED = {
   }
 };
 </script>
-<script>window.MANIFEST = { options: [{ id: 'sourceup-fisheryprogress', name: "SourceUp fronts, FisheryProgress holds the data and verifies" }] };</script>
 <script>/* =============================================================================
    OPTION 2. SourceUp fronts, FisheryProgress holds the data and verifies
    Wording taken from the MarketEdge build spec. Geometry comes from the shared
@@ -645,11 +646,11 @@ window.OPTIONS['sourceup-fisheryprogress'] = {
       kicker:'Optional', label:'SFP issues an independent JI rating', lsize:24,
       detail:'SFP issues an independent JI rating. This requires a Seafood JI rating that does not exist today.' },
 
-    { id:'users', beat:9, slot:'e2', tier:2, cls:'endpoint', y:800,
+    { id:'users', beat:8, slot:'e2', tier:2, cls:'endpoint', y:800,
       kicker:'Endpoint', label:'JI customers and other users read the record on SourceUp', lsize:24,
       detail:'JI customers and other users read the data and reports on SourceUp, with the verifier named on the record.' },
 
-    { id:'subscribers', beat:9, slot:'e3', tier:2, cls:'endpoint notch', slab:'notchslab', y:800,
+    { id:'subscribers', beat:8, slot:'e3', tier:2, cls:'endpoint notch', slab:'notchslab', y:800,
       ...SHARED.subscribers, lsize:26 }
   ],
 
@@ -682,11 +683,11 @@ window.OPTIONS['sourceup-fisheryprogress'] = {
       cap:{ x:1256, y:486, w:106, align:'free', text:'Automated feed' } },
     { id:'e5',   beat:8, kind:'auto', from:'fishsource', to:'metrics', d: PATH.across('s5','s6') },
 
-    { id:'eusers', beat:9, kind:'auto', from:'su', to:'users',
+    { id:'eusers', beat:8, kind:'auto', from:'su', to:'users',
       d:`M${SLOTS.s4.x + 40},${SLOTS.s4.y + SLOTS.s4.h + 4} V796`,
       detail:'The public profile carries the verified record, and names who verified it.' },
 
-    { id:'esubs', beat:9, kind:'auto', from:'metrics', to:'subscribers',
+    { id:'esubs', beat:8, kind:'auto', from:'metrics', to:'subscribers',
       d:`M${SLOTS.s6.x + SLOTS.s6.w - 40},${SLOTS.s6.y + SLOTS.s6.h + 4} V796` }
   ],
 
@@ -716,7 +717,7 @@ window.OPTIONS['sourceup-fisheryprogress'] = {
   sources: SHARED.sources,
 
   gateNote: {
-    x: SLOTS.m4.x, y: 560, w: 262,
+    x: SLOTS.m4.x, y: 560, w: 262, beat: 7, for: ['su','review'],
     text:'This needs a written agreement between FisheryProgress and SourceUp, and funding to build the integration on both sides.',
     detail:'This needs a written agreement between FisheryProgress and SourceUp, and funding to build the integration on both sides. FisheryProgress would also need to build capacity in ISEAL maturity criteria and in aquaculture.'
   },
@@ -771,7 +772,7 @@ const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 
 const ROUTE_ORDER = [
   { id:'sourceup-fishsource', file:'Option 01 - SourceUp hosts, FishSource analyses.html', name:'SourceUp hosts, FishSource analyses' },
-  { id:'sourceup-fisheryprogress', file:'Option 02 - SourceUp fronts, FisheryProgress holds and verifies.html', name:'SourceUp fronts, FisheryProgress holds and verifies' },
+  { id:'sourceup-fisheryprogress', file:'Option 02 - SourceUp fronts, FisheryProgress holds and verifies.html', name:'SourceUp fronts, FisheryProgress holds the data and verifies' },
   { id:'landscale-fisheryprogress', file:'Option 03 - LandScale and FisheryProgress build a seafood JI section.html', name:'LandScale and FisheryProgress build a seafood JI section' },
   { id:'landscale-advisory', file:'Option 04 - LandScale hosts, SFP or FisheryProgress advises.html', name:'LandScale hosts, SFP or FisheryProgress advises' },
   { id:'fisheryprogress-sfp', file:'Option 05 - FisheryProgress hosts and fronts, SFP verifies.html', name:'FisheryProgress hosts and fronts, SFP verifies' },
@@ -991,8 +992,8 @@ NODES.forEach(n=>{
   d.setAttribute('aria-label',n.label+'. '+n.detail);
   d.innerHTML=(n.cls.includes('store')?`<div class="band"></div>`:'')+
     `<div class="info" aria-hidden="true">i</div>`+
-    (n.kicker?`<div class="kicker">${n.kicker}</div>`:'')+
-    `<div class="label"${n.lsize?` style="font-size:${n.lsize}px"`:''}>${n.label}</div>`+(n.sub?`<div class="sub">${n.sub}</div>`:'');
+    (n.kicker?`<div class="kicker">${esc(n.kicker)}</div>`:'')+
+    `<div class="label"${n.lsize?` style="font-size:${Number(n.lsize)}px"`:''}>${esc(n.label)}</div>`+(n.sub?`<div class="sub">${esc(n.sub)}</div>`:'');
   nodesEl.appendChild(d); nodeEl[n.id]=d;
 
   if(ICONS[n.id]){
@@ -1204,8 +1205,8 @@ function render(t,anim,speed){
   sourcesEl.classList.toggle('show',srcOn);
   sourcesEl.classList.toggle('focus',FOCUS[t]==='sources');
   sourcesEl.style.transitionDelay=(srcOn&&t===2)?delayOf('sources')+'ms':'0ms';
-  gatenoteEl.classList.toggle('show',t>=6);
-  stopEl.classList.toggle('show',t>=3);
+  gatenoteEl.classList.toggle('show', t >= (opt.gateNote && opt.gateNote.beat != null ? opt.gateNote.beat : 6));
+  stopEl.classList.toggle('show', t >= (opt.stopBlock && opt.stopBlock.beat != null ? opt.stopBlock.beat : 3));
 
   /* rack focus: whatever the beat is about stays sharp, the rest sits back */
   const focal=FOCUS[t];
@@ -1351,8 +1352,11 @@ function applyIsolation(id){
   });
   Object.entries(capEl).forEach(([k,el])=>el.classList.toggle('dimmed',!keepE.has(k)));
   sourcesEl.classList.toggle('dimmed',id!=='mrv');
-  stopEl.classList.toggle('dimmed',id!=='su');
-  gatenoteEl.classList.toggle('dimmed',!(id==='gate'||id==='sfp'));
+  /* each option names the stages its annotations belong to; unnamed notes never dim */
+  const stopFor = (opt.stopBlock && opt.stopBlock.for) || [];
+  const gateFor = (opt.gateNote && opt.gateNote.for) || [];
+  stopEl.classList.toggle('dimmed', stopFor.length ? !stopFor.includes(id) : false);
+  gatenoteEl.classList.toggle('dimmed', gateFor.length ? !gateFor.includes(id) : false);
 }
 
 function isolate(id){
@@ -1398,7 +1402,7 @@ Object.entries(nodeEl).forEach(([id,el])=>{
   el.addEventListener('focus',()=>showCard(id,el));
   el.addEventListener('blur',hideCard);
   el.addEventListener('click',ev=>{ ev.stopPropagation(); isolate(id); });
-  el.addEventListener('keydown',ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); isolate(id); } });
+  el.addEventListener('keydown',ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); isolate(id); } });
 });
 sourcesEl.addEventListener('mouseenter',()=>{ if(!sourcesEl.classList.contains('dimmed')) showCard('sources',sourcesEl); });
 sourcesEl.addEventListener('mouseleave',hideCard);
@@ -1465,10 +1469,15 @@ bc.addEventListener('click',ev=>{ if(ev.target===bc) bc.classList.remove('show')
 
 /* ---------- keyboard ---------- */
 window.addEventListener('keydown',ev=>{
+  if(ev.metaKey||ev.ctrlKey||ev.altKey) return;
+  /* never steal a key from the control the user is actually on */
+  const onControl = ev.target && ev.target.closest &&
+    ev.target.closest('button,a,input,textarea,select,[contenteditable],[role="button"]');
   if(ev.key==='ArrowRight'){ pause(); goTo(Math.min(beat+1,BEATS.length-1)); }
   else if(ev.key==='ArrowLeft'){ pause(); goTo(Math.max(beat-1,0)); }
-  else if(ev.key===' '){ ev.preventDefault(); playing?pause():play(); }
   else if(ev.key==='Escape'){ clearSelection(); coach.classList.remove('show'); bc.classList.remove('show'); }
+  else if(onControl){ return; }
+  else if(ev.key===' '){ ev.preventDefault(); playing?pause():play(); }
   else if(ev.key.toLowerCase()==='r'){ goTo(0,false); play(); }
   else if(ev.key.toLowerCase()==='e'){ exploreBtn.click(); }
 });

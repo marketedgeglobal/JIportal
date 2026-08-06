@@ -1,4 +1,4 @@
-# JI Seafood Portal — hosting options
+# Options to Set Up the JI Seafood Portal
 
 Six self-contained, interactive diagrams comparing how a jurisdictional
 improvement (JI) seafood portal could be hosted and verified. Each page
@@ -6,7 +6,7 @@ traces one model: who hosts the portal, who holds the records, and who
 runs verification.
 
 - **index.html** — landing page linking to all six options
-- **option-01…06.html** — one hosting model each
+- **`Option 01 - ….html` … `Option 06 - ….html`** — one hosting model each
 
 ## View
 

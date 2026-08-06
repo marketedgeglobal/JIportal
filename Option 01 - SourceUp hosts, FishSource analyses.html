@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>SourceUp front end, FishSource analysis layer</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SourceUp hosts, FishSource analyses</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
@@ -91,7 +93,7 @@ body{font-family:var(--font);color:var(--white)}
   text-shadow:0 2px 14px rgba(0,0,0,.6)}
 #narration.swap{opacity:0}
 #counter{position:absolute;right:64px;top:958px;font-size:20px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--gray700);font-weight:600;transform:translateZ(24px)}
+  text-transform:uppercase;color:var(--gray300);font-weight:600;transform:translateZ(24px)}
 
 /* ---------- svg ---------- */
 #edges{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;
@@ -470,7 +472,7 @@ body.compact #howto{font-size:16px;padding:8px 18px}
   transition:border-color .15s ease,background .15s ease}
 #optnav a:hover{border-color:var(--gray);background:rgba(255,255,255,.06)}
 #optnav a.home{background:var(--gold);color:var(--canvas);border-color:var(--gold)}
-#optnav .which{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray700);
+#optnav .which{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray300);
   font-weight:600;padding:0 4px}
 body.compact #optnav{transform:scale(.9);transform-origin:right top}
 
@@ -596,7 +598,6 @@ const SHARED = {
   }
 };
 </script>
-<script>window.MANIFEST = { options: [{ id: 'sourceup-fishsource', name: "SourceUp front end, FishSource analysis layer" }] };</script>
 <script>/* =============================================================================
    OPTION DATA: SourceUp front end, FishSource analysis layer
    This file is the single source of truth for this option. The interactive page
@@ -608,7 +609,7 @@ const SHARED = {
 window.OPTIONS = window.OPTIONS || {};
 window.OPTIONS['sourceup-fishsource'] = {
   id: 'sourceup-fishsource',
-  name: 'SourceUp front end, FishSource analysis layer',
+  name: 'SourceUp hosts, FishSource analyses',
   eyebrow: 'How JI data reaches buyers, subscribers and the public',
   title: 'SourceUp hosts the JI Seafood Portal.<br>FishSource provides the analysis.',
   summary: 'SourceUp hosts the JI Seafood Portal and every transfer runs by hand. SFP reviews what enters the FishSource profile, but buyers download before that review happens.',
@@ -689,29 +690,16 @@ window.OPTIONS['sourceup-fishsource'] = {
     { id:'sfp',      node:'sfp', kind:'plate', x: SLOTS.s4.x, y:198, h:46, alt:'Sustainable Fisheries Partnership' }
   ],
 
-  sources: SHARED.sources, _oldSources: {
-    heading: 'Potential data and information sources',
-    items: [
-      { v:'none', text:'Initiative assessments and direct collection' },
-      { v:'full', text:'Automated GIS and partner data' },
-      { v:'full', text:'SFP FishSource species and AMA profiles' },
-      { v:'half', text:'FisheryProgress, for FIPs inside the jurisdiction' },
-      { v:'full', text:'ASC, MSC and BAP certified operations' },
-      { v:'full', text:'Monterey Bay Aquarium verification platform' }
-    ],
-    key: 'Filled marks have passed the SFP review. Hollow marks are self-reported.',
-    note: 'Manual entry, or APIs the JI implementer builds in their own MRV system. Not an exhaustive list.',
-    detail: 'Initiative assessments, direct data collection, automated GIS sources and partner data. SFP FishSource profiles inform the baseline where they exist. FisheryProgress adds FIPs inside the jurisdiction. ASC, MSC and BAP audit data enter where certified operations take part. The Monterey Bay Aquarium platform covers aquaculture verification. Manual entry today, with APIs possible inside the implementer system.'
-  },
+  sources: SHARED.sources,
 
   gateNote: {
-    x: SLOTS.m2.x + 40, y: 722, w: 262,
+    x: SLOTS.m2.x + 40, y: 722, w: 262, beat: 6, for: ['gate','sfp'],
     text: 'Any change to a management score or fishery rating depends on the JI\'s scope, and needs FishSource changes.',
     detail: 'JI reporting informs the analysis. Any change to a province or state management score, or to a fishery rating, depends on the scope of the JI and would require changes to FishSource. No owner or cost is named for the review itself.'
   },
 
   stopBlock: {
-    x: SLOTS.s3.x + 40, y: 480, w: 186,
+    x: SLOTS.s3.x + 40, y: 480, w: 186, beat: 3, for: ['su'],
     text: 'Social and governance data stops here. FishSource profiles carry no social score.',
     detail: 'Social and governance data reported by initiatives stays inside SourceUp. FishSource profiles carry no social score, so nothing downstream of the review picks it up. Any buyer or public user reading the FishSource analysis sees the environmental picture only.'
   },
@@ -728,8 +716,8 @@ window.OPTIONS['sourceup-fishsource'] = {
     'FishSource needs modification to carry JIs inside fishery profiles or improvement projects',
     'Buyers download data before anyone reviews it',
     'Transfer to SFP stays manual until someone funds the API and signs a data sharing agreement',
-    'Social and governance data stops at SourceUp. FishSource profiles carry no social score.',
-    'No owner or cost named for the desk-based review.',
+    'Social and governance data stops at SourceUp. FishSource profiles carry no social score',
+    'No owner or cost is named for the desk-based review',
     'SourceUp left the data exchange, lineage and synchronisation sections of the IT questionnaire unanswered, so its ability to automate these transfers is untested'
   ]
 };
@@ -769,7 +757,7 @@ const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 
 const ROUTE_ORDER = [
   { id:'sourceup-fishsource', file:'Option 01 - SourceUp hosts, FishSource analyses.html', name:'SourceUp hosts, FishSource analyses' },
-  { id:'sourceup-fisheryprogress', file:'Option 02 - SourceUp fronts, FisheryProgress holds and verifies.html', name:'SourceUp fronts, FisheryProgress holds and verifies' },
+  { id:'sourceup-fisheryprogress', file:'Option 02 - SourceUp fronts, FisheryProgress holds and verifies.html', name:'SourceUp fronts, FisheryProgress holds the data and verifies' },
   { id:'landscale-fisheryprogress', file:'Option 03 - LandScale and FisheryProgress build a seafood JI section.html', name:'LandScale and FisheryProgress build a seafood JI section' },
   { id:'landscale-advisory', file:'Option 04 - LandScale hosts, SFP or FisheryProgress advises.html', name:'LandScale hosts, SFP or FisheryProgress advises' },
   { id:'fisheryprogress-sfp', file:'Option 05 - FisheryProgress hosts and fronts, SFP verifies.html', name:'FisheryProgress hosts and fronts, SFP verifies' },
@@ -989,8 +977,8 @@ NODES.forEach(n=>{
   d.setAttribute('aria-label',n.label+'. '+n.detail);
   d.innerHTML=(n.cls.includes('store')?`<div class="band"></div>`:'')+
     `<div class="info" aria-hidden="true">i</div>`+
-    (n.kicker?`<div class="kicker">${n.kicker}</div>`:'')+
-    `<div class="label"${n.lsize?` style="font-size:${n.lsize}px"`:''}>${n.label}</div>`+(n.sub?`<div class="sub">${n.sub}</div>`:'');
+    (n.kicker?`<div class="kicker">${esc(n.kicker)}</div>`:'')+
+    `<div class="label"${n.lsize?` style="font-size:${Number(n.lsize)}px"`:''}>${esc(n.label)}</div>`+(n.sub?`<div class="sub">${esc(n.sub)}</div>`:'');
   nodesEl.appendChild(d); nodeEl[n.id]=d;
 
   if(ICONS[n.id]){
@@ -1202,8 +1190,8 @@ function render(t,anim,speed){
   sourcesEl.classList.toggle('show',srcOn);
   sourcesEl.classList.toggle('focus',FOCUS[t]==='sources');
   sourcesEl.style.transitionDelay=(srcOn&&t===2)?delayOf('sources')+'ms':'0ms';
-  gatenoteEl.classList.toggle('show',t>=6);
-  stopEl.classList.toggle('show',t>=3);
+  gatenoteEl.classList.toggle('show', t >= (opt.gateNote && opt.gateNote.beat != null ? opt.gateNote.beat : 6));
+  stopEl.classList.toggle('show', t >= (opt.stopBlock && opt.stopBlock.beat != null ? opt.stopBlock.beat : 3));
 
   /* rack focus: whatever the beat is about stays sharp, the rest sits back */
   const focal=FOCUS[t];
@@ -1349,8 +1337,11 @@ function applyIsolation(id){
   });
   Object.entries(capEl).forEach(([k,el])=>el.classList.toggle('dimmed',!keepE.has(k)));
   sourcesEl.classList.toggle('dimmed',id!=='mrv');
-  stopEl.classList.toggle('dimmed',id!=='su');
-  gatenoteEl.classList.toggle('dimmed',!(id==='gate'||id==='sfp'));
+  /* each option names the stages its annotations belong to; unnamed notes never dim */
+  const stopFor = (opt.stopBlock && opt.stopBlock.for) || [];
+  const gateFor = (opt.gateNote && opt.gateNote.for) || [];
+  stopEl.classList.toggle('dimmed', stopFor.length ? !stopFor.includes(id) : false);
+  gatenoteEl.classList.toggle('dimmed', gateFor.length ? !gateFor.includes(id) : false);
 }
 
 function isolate(id){
@@ -1396,7 +1387,7 @@ Object.entries(nodeEl).forEach(([id,el])=>{
   el.addEventListener('focus',()=>showCard(id,el));
   el.addEventListener('blur',hideCard);
   el.addEventListener('click',ev=>{ ev.stopPropagation(); isolate(id); });
-  el.addEventListener('keydown',ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); isolate(id); } });
+  el.addEventListener('keydown',ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); isolate(id); } });
 });
 sourcesEl.addEventListener('mouseenter',()=>{ if(!sourcesEl.classList.contains('dimmed')) showCard('sources',sourcesEl); });
 sourcesEl.addEventListener('mouseleave',hideCard);
@@ -1463,10 +1454,15 @@ bc.addEventListener('click',ev=>{ if(ev.target===bc) bc.classList.remove('show')
 
 /* ---------- keyboard ---------- */
 window.addEventListener('keydown',ev=>{
+  if(ev.metaKey||ev.ctrlKey||ev.altKey) return;
+  /* never steal a key from the control the user is actually on */
+  const onControl = ev.target && ev.target.closest &&
+    ev.target.closest('button,a,input,textarea,select,[contenteditable],[role="button"]');
   if(ev.key==='ArrowRight'){ pause(); goTo(Math.min(beat+1,BEATS.length-1)); }
   else if(ev.key==='ArrowLeft'){ pause(); goTo(Math.max(beat-1,0)); }
-  else if(ev.key===' '){ ev.preventDefault(); playing?pause():play(); }
   else if(ev.key==='Escape'){ clearSelection(); coach.classList.remove('show'); bc.classList.remove('show'); }
+  else if(onControl){ return; }
+  else if(ev.key===' '){ ev.preventDefault(); playing?pause():play(); }
   else if(ev.key.toLowerCase()==='r'){ goTo(0,false); play(); }
   else if(ev.key.toLowerCase()==='e'){ exploreBtn.click(); }
 });
