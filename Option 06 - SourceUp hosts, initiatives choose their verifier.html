@@ -68,6 +68,7 @@ body{font-family:var(--font);color:var(--white)}
 #title{position:absolute;left:64px;top:92px;width:1120px;transform:translateZ(30px)}
 #title h1{margin:8px 0 0;font-size:42px;font-weight:600;letter-spacing:-.005em;line-height:1.06;
   text-shadow:0 3px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.5)}
+.opt-num{position:absolute;left:64px;top:30px;z-index:6;font-family:'Josefin Sans','Century Gothic','Futura',system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#FDD164;opacity:.92;pointer-events:none}
 
 #legend{position:absolute;right:64px;top:52px;display:flex;flex-direction:column;gap:16px;
   align-items:flex-end;transform:translateZ(30px)}
@@ -718,7 +719,7 @@ window.OPTIONS['sourceup-multi-verifier'] = {
     'WWF, CI, SFP and ISEAL set the guidance first.',
     'Initiatives report into their own MRV system.',
     'Six source types feed the baseline.',
-    'Progress reporting reaches the JI Seafood Portal, with the chosen verification attached.',
+    'Progress reporting reaches the Seafood JI Portal, with the chosen verification attached.',
     'Three verification routes sit behind the portal.',
     'The chosen verifier confirms the record back to the portal.',
     'Buyers and the public read records marked with the verifier that signed them.',
@@ -813,6 +814,7 @@ function skeleton(opt, nav){
   return `
 <div id="viewport">
   <div id="stage">
+    <div class="opt-num">Option 6</div>
     <div id="world">
       <div id="title">
         <h1>${opt.title}</h1>

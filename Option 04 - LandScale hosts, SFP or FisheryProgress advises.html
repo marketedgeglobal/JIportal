@@ -66,6 +66,7 @@ body{font-family:var(--font);color:var(--white)}
 /* ---------- header ---------- */
 .eyebrow{font-size:21px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold300)}
 #title{position:absolute;left:64px;top:92px;width:1120px;transform:translateZ(30px)}
+.opt-num{position:absolute;left:64px;top:30px;z-index:6;font-family:'Josefin Sans','Century Gothic','Futura',system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#FDD164;opacity:.92;pointer-events:none}
 #title h1{margin:8px 0 0;font-size:42px;font-weight:600;letter-spacing:-.005em;line-height:1.06;
   text-shadow:0 3px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.5)}
 #title .subtitle{margin:14px 0 0;font-size:23px;font-weight:600;letter-spacing:.01em;line-height:1.3;
@@ -624,7 +625,7 @@ window.OPTIONS = window.OPTIONS || {};
 window.OPTIONS['landscale-advisory'] = {
   id: 'landscale-advisory',
   name: 'LandScale hosts, SFP or FisheryProgress advises',
-  title: 'LandScale hosts the JI Seafood Portal.<br>SFP or FisheryProgress validates the data.',
+  title: 'LandScale hosts the Seafood JI Portal.<br>SFP or FisheryProgress validates the data.',
   summary: 'Validated records reach buyers, subscribers and the public',
   media: { mp4: 'landscale-advisory.mp4', poster: 'landscale-advisory-poster.png' },
 
@@ -633,9 +634,9 @@ window.OPTIONS['landscale-advisory'] = {
     { id:'mrv', beat:1, slot:'s2', tier:1, cls:'store', ...SHARED.mrv },
 
     { id:'ls', beat:3, slot:'s3', tier:1, cls:'store',
-      kicker:'Stage 03', label:'LandScale hosts the JI Seafood Portal', lsize:25,
+      kicker:'Stage 03', label:'LandScale hosts the Seafood JI Portal', lsize:25,
       sub:'Profiles, dashboard, and transfers in and out',
-      detail:'LandScale operates the JI Seafood Portal. It hosts each initiative\'s profile and progress dashboard, and it is the point where data arrives from initiative MRV systems and leaves to buyers, SFP and the public.' },
+      detail:'LandScale operates the Seafood JI Portal. It hosts each initiative\'s profile and progress dashboard, and it is the point where data arrives from initiative MRV systems and leaves to buyers, SFP and the public.' },
 
     { id:'fishsource', beat:6, slot:'s5', tier:1, cls:'store',
       kicker:'Stage 04', ...SHARED.fishsource, lsize:28 },
@@ -722,7 +723,7 @@ window.OPTIONS['landscale-advisory'] = {
     'The whole flow, before anything moves.',
     'Initiatives report into their own MRV system.',
     'Six source types feed the baseline.',
-    'Progress reporting reaches the JI Seafood Portal, by hand.',
+    'Progress reporting reaches the Seafood JI Portal, by hand.',
     'LandScale sends the data out for validation.',
     'SFP or FisheryProgress returns a validated record.',
     'Buyers and the public read records marked with their status.',
@@ -814,6 +815,7 @@ function skeleton(opt, nav){
   return `
 <div id="viewport">
   <div id="stage">
+    <div class="opt-num">Option 4</div>
     <div id="world">
       <div id="title">
         <h1>${opt.title}</h1>
