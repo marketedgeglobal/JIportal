@@ -43,6 +43,14 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 
 .wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:74px 40px 96px}
 
+/* ---------- brand ---------- */
+.brandbar{display:flex;justify-content:flex-end;margin-bottom:24px}
+.brand{display:inline-flex;line-height:0;text-decoration:none;
+  transition:transform .35s cubic-bezier(.34,1.4,.62,1),filter .3s ease}
+.brand:hover,.brand:focus-visible{outline:none;transform:translateY(-2px);
+  filter:drop-shadow(0 8px 20px rgba(0,0,0,.5))}
+.logo{width:82px;height:82px;display:block}
+
 /* ---------- header ---------- */
 header{margin-bottom:36px}
 .eyebrow{font-size:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold300);margin:0}
@@ -98,6 +106,9 @@ footer{margin-top:60px;padding-top:26px;border-top:1px solid var(--rim);
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
   font-size:14px;letter-spacing:.04em;color:var(--gray700)}
 footer .who{color:var(--gray300);font-weight:500}
+footer .site{color:var(--gray300);text-decoration:none;font-weight:500;letter-spacing:.02em;
+  padding:6px 2px;transition:color .3s ease}
+footer .site:hover,footer .site:focus-visible{color:var(--gold);outline:none}
 
 @media (max-width:640px){
   .wrap{padding:48px 22px 72px}
@@ -105,12 +116,24 @@ footer .who{color:var(--gray300);font-weight:500}
   .lede{font-size:18px}
   .cta-card p{font-size:24px}
   .card{min-height:0}
+  .logo{width:64px;height:64px}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <div class="brandbar">
+      <a class="brand" href="https://www.marketedgeglobal.com" target="_blank" rel="noopener" aria-label="MarketEdge, www.marketedgeglobal.com">
+        <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="MarketEdge">
+          <rect x="4" y="4" width="92" height="92" fill="#242337" stroke="#EAE9ED" stroke-width="2.6"/>
+          <text x="50" y="51" text-anchor="middle" dominant-baseline="central" fill="#EAE9ED"
+                font-family="'Josefin Sans','Century Gothic','Futura',system-ui,sans-serif"
+                font-size="15" font-weight="500" letter-spacing="0.3"
+                textLength="76" lengthAdjust="spacingAndGlyphs">MarketEdge</text>
+        </svg>
+      </a>
+    </div>
     <h1>Options to Set Up the JI Seafood Portal.</h1>
     <p class="lede"><span class="lede-start">These six diagrams show how data under a JI seafood portal would move, who would hold it, and who would check it.</span></p>
     <p class="lede"><span class="lede-start">Design thinking principles apply.</span> These interactive flow charts are designed to help us explore and build on potential models over the course of this assignment.</p>
@@ -182,6 +205,7 @@ footer .who{color:var(--gray300);font-weight:500}
 
   <footer>
     <span class="who">MarketEdge</span>
+    <a class="site" href="https://www.marketedgeglobal.com" target="_blank" rel="noopener">www.marketedgeglobal.com</a>
   </footer>
 </div>
 </body>
