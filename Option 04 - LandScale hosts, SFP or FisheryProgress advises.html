@@ -506,25 +506,25 @@ const LOGO_URI = { sourceup: SOURCEUP_URI, sfp: SFP_URI };
    ============================================================================= */
 
 const SLOTS = {
-  /* upper spine, left to right: initiative, MRV, then host / verify / publish,
-     then the downstream platforms. Uniform 46px gaps. */
-  s1: { x: 64,   y: 260, w: 280, h: 190, tier: 1 },
-  s2: { x: 410,  y: 260, w: 230, h: 190, tier: 1 },
-  s3: { x: 706,  y: 260, w: 230, h: 190, tier: 1 },
-  s4: { x: 1002, y: 260, w: 230, h: 190, tier: 1 },
-  s5: { x: 1298, y: 260, w: 230, h: 190, tier: 1 },
-  s6: { x: 1594, y: 260, w: 262, h: 190, tier: 1 },
+    /* upper spine, left to right: initiative, MRV, then host / verify / publish,
+      then the downstream platforms with consistent breathing room. */
+  s1: { x: 64,   y: 260, w: 268, h: 190, tier: 1 },
+  s2: { x: 410,  y: 260, w: 218, h: 190, tier: 1 },
+  s3: { x: 706,  y: 260, w: 218, h: 190, tier: 1 },
+  s4: { x: 1002, y: 260, w: 218, h: 190, tier: 1 },
+  s5: { x: 1298, y: 260, w: 218, h: 190, tier: 1 },
+  s6: { x: 1594, y: 260, w: 250, h: 190, tier: 1 },
 
   /* middle band: review gates, oversight, back-end processes */
-  m1: { x: 640,  y: 545, w: 250, h: 160, tier: 2 },
-  m2: { x: 950,  y: 545, w: 250, h: 160, tier: 2 },
-  m3: { x: 1260, y: 545, w: 250, h: 160, tier: 2 },
-  m4: { x: 1570, y: 545, w: 286, h: 160, tier: 2 },
+  m1: { x: 640,  y: 545, w: 236, h: 160, tier: 2 },
+  m2: { x: 950,  y: 545, w: 236, h: 160, tier: 2 },
+  m3: { x: 1260, y: 545, w: 236, h: 160, tier: 2 },
+  m4: { x: 1570, y: 545, w: 272, h: 160, tier: 2 },
 
   /* lower band: who reads the data */
-  e1: { x: 640,  y: 760, w: 310, h: 150, tier: 2 },
-  e2: { x: 1010, y: 760, w: 360, h: 150, tier: 2 },
-  e3: { x: 1430, y: 760, w: 426, h: 150, tier: 2 },
+  e1: { x: 640,  y: 760, w: 296, h: 150, tier: 2 },
+  e2: { x: 1010, y: 760, w: 346, h: 150, tier: 2 },
+  e3: { x: 1430, y: 760, w: 412, h: 150, tier: 2 },
 
   /* the source panel never moves and never changes */
   src: { x: 64, y: 480, w: 520 }
