@@ -68,6 +68,8 @@ body{font-family:var(--font);color:var(--white)}
 #title{position:absolute;left:64px;top:92px;width:1120px;transform:translateZ(30px)}
 #title h1{margin:8px 0 0;font-size:42px;font-weight:600;letter-spacing:-.005em;line-height:1.06;
   text-shadow:0 3px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.5)}
+#title .subtitle{margin:14px 0 0;font-size:23px;font-weight:600;letter-spacing:.01em;line-height:1.3;
+  color:var(--gold300);text-shadow:0 2px 0 rgba(0,0,0,.3)}
 
 #legend{position:absolute;right:64px;top:52px;display:flex;flex-direction:column;gap:16px;
   align-items:flex-end;transform:translateZ(30px)}
@@ -641,9 +643,9 @@ window.OPTIONS['landscale-advisory'] = {
     { id:'metrics', beat:7, slot:'s6', tier:1, cls:'store',
       kicker:'Stage 05', ...SHARED.seafoodMetrics, lsize:28 },
 
-    { id:'review', beat:5, slot:'m2', tier:2, cls:'gate',
+    { id:'review', beat:5, slot:'s4', tier:1, cls:'gate',
       kicker:'Validation', label:'SFP or FisheryProgress validates the data', lsize:22,
-      sub:'Desk-based review of the data and metrics',
+      sub:'Desk-based validation of the data and metrics',
       detail:'SFP or FisheryProgress checks the reported data and metrics against the agreed criteria, then returns a validated record to LandScale. Records that do not pass go back for correction.' },
 
     { id:'fp', beat:8, slot:'m3', tier:2, cls:'store',
@@ -675,21 +677,26 @@ window.OPTIONS['landscale-advisory'] = {
     /* the buyer branch leaves the host platform one beat before the review runs */
     { id:'ebuy', beat:4, kind:'manual', from:'ls', to:'buyers',
       d:`M${SLOTS.s3.x + 20},${SLOTS.s3.y + SLOTS.s3.h + 4} V780`,
-      detail:'Buyers involved in the JI download data for their own reporting. Other stakeholders read the public information. No review has taken place at this point.' },
+      detail:'Buyers involved in the JI download data for their own reporting. Other stakeholders read the public information. Each record shows whether it is validated or still awaiting validation.' },
 
     /* LandScale <-> validator is bidirectional: data goes out for validation (dashed,
        manual) and a validated record comes back (solid). The node stays in the middle
        band; the return leg is offset so the two legs read as a loop. */
-    { id:'erev', beat:5, kind:'manual', from:'ls', to:'review', d: PATH.elbow('s3','m2', 60),
+    /* review now sits on the spine at s4, immediately right of LandScale. The
+       outbound leg runs just above the spine centre, the validated return just
+       below it, so the two read as a tight bidirectional pair in the s3-s4 gap. */
+    { id:'erev', beat:5, kind:'manual', from:'ls', to:'review', d:`M937,349 H1001`,
       cap:{ x:740, y:552, w:142, align:'free', text:'Manual pull today. Automated feed once a data sharing agreement is signed.' },
       detail:'Data moves out for validation and comes back marked. The outbound leg runs by hand until someone funds the feed.' },
 
-    { id:'erevret', beat:5, kind:'auto', from:'review', to:'ls', d:`M1000,544 V605 H761 V451`,
+    { id:'erevret', beat:5, kind:'auto', from:'review', to:'ls', d:`M1001,361 H937`,
       cap:{ x:560, y:648, w:160, align:'free', text:'Validated records return to the portal.' },
       detail:'Validated records return to the portal.' },
 
-    { id:'epub', beat:6, kind:'manual', from:'ls', to:'fishsource', d: PATH.across('s3','s5'),
-      cap:{ x:1012, y:250, w:230, align:'free', text: SHARED.caps.manualAgreement },
+    /* epub steps up over the review node rather than straight across the spine,
+       so it clears the s4 card. Caption moves to the strip above s4/s5. */
+    { id:'epub', beat:6, kind:'manual', from:'ls', to:'fishsource', d:`M937,355 V236 H1297 V355`,
+      cap:{ x:1150, y:182, w:280, align:'free', text: SHARED.caps.manualAgreement },
       detail:'Records reach FishSource by manual pull today. An automated feed follows once a data sharing agreement is signed. Nobody has reviewed these records.' },
 
     { id:'e5',   beat:7, kind:'auto', from:'fishsource', to:'metrics', d: PATH.across('s5','s6'),
@@ -699,10 +706,11 @@ window.OPTIONS['landscale-advisory'] = {
     { id:'esubs', beat:7, kind:'auto', from:'metrics', to:'subscribers',
       d:`M${SLOTS.s6.x + 206},${SLOTS.s6.y + SLOTS.s6.h + 4} V780` },
 
-    /* the FIP branch hangs off the host platform, clear of the publication line */
+    /* the FIP branch drops below the tier-1 cards before it runs across, so it
+       clears the review node now sitting at s4. */
     { id:'efip', beat:8, kind:'manual', from:'ls', to:'fp',
-      d:`M${SLOTS.s3.x + SLOTS.s3.w + 4},420 H${SLOTS.m3.x + 20} V${SLOTS.m3.y - 4}`,
-      cap:{ x:1012, y:452, w:230, align:'free', text:'Manual link where a FIP already runs inside the jurisdiction.' },
+      d:`M940,436 V476 H${SLOTS.m3.x + 20} V${SLOTS.m3.y - 4}`,
+      cap:{ x:1090, y:500, w:230, align:'free', text:'Manual link where a FIP already runs inside the jurisdiction.' },
       detail:'Where the JI connects to an existing FIP, the link runs by hand. An automated feed follows once FisheryProgress and LandScale agree terms and fund the build.' },
 
     { id:'efipbuy', beat:8, kind:'auto', from:'fp', to:'fipbuyers',
@@ -809,6 +817,7 @@ function skeleton(opt, nav){
     <div id="world">
       <div id="title">
         <h1>${opt.title}</h1>
+        ${opt.summary ? `<div class="subtitle">${esc(opt.summary)}</div>` : ''}
       </div>
 
       <svg id="edges" viewBox="0 0 1920 1080" aria-hidden="true">
