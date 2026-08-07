@@ -486,6 +486,7 @@ body.compact #howto{font-size:16px;padding:8px 18px}
 body.compact #optnav{transform:scale(.9);transform-origin:right top}
 
 #optnav{display:flex}
+.opt-num{position:absolute;left:64px;top:30px;z-index:6;font-family:'Josefin Sans','Century Gothic','Futura',system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#FDD164;opacity:.92;pointer-events:none}
 </style>
 </head>
 <body>
@@ -617,8 +618,8 @@ window.OPTIONS = window.OPTIONS || {};
 window.OPTIONS['sourceup-fishsource'] = {
   id: 'sourceup-fishsource',
   name: 'SourceUp hosts, FishSource analyses',
-  title: 'SourceUp hosts the JI Seafood Portal.<br>FishSource provides the analysis.',
-  summary: 'SourceUp hosts the JI Seafood Portal and every transfer runs by hand. SFP reviews what enters the FishSource profile, but buyers download before that review happens.',
+  title: 'SourceUp hosts the Seafood JI Portal.<br>FishSource provides the analysis.',
+  summary: 'SourceUp hosts the Seafood JI Portal and every transfer runs by hand. SFP reviews what enters the FishSource profile, but buyers download before that review happens.',
   media: { mp4: 'sourceup-fishsource.mp4', poster: 'sourceup-fishsource-poster.png' },
 
   NODES: [
@@ -629,9 +630,9 @@ window.OPTIONS['sourceup-fishsource'] = {
       kicker:'Stage 02', label:'Initiative monitoring, reporting and verification (MRV) system', lsize:23,
       detail:'Monitoring, reporting and verification system run by the JI implementer. It draws on the source types below, entered by hand or pulled through APIs the implementer builds in their own system.' },
     { id:'su', beat:3, tier:1, slot:'s3', cls:'store',
-      kicker:'Stage 03', label:'SourceUp hosts the JI Seafood Portal', lsize:24,
+      kicker:'Stage 03', label:'SourceUp hosts the Seafood JI Portal', lsize:24,
       sub:'Profiles, dashboard, and transfers in and out',
-      detail:'SourceUp operates the JI Seafood Portal. It hosts each initiative\'s profile and progress dashboard, and it is the point where data arrives from initiative MRV systems and leaves to buyers and SFP. Every transfer runs by hand today. An automated feed is possible if that gets funded and agreed. SourceUp does not verify what it publishes.' },
+      detail:'SourceUp operates the Seafood JI Portal. It hosts each initiative\'s profile and progress dashboard, and it is the point where data arrives from initiative MRV systems and leaves to buyers and SFP. Every transfer runs by hand today. An automated feed is possible if that gets funded and agreed. SourceUp does not verify what it publishes.' },
     { id:'sfp', beat:6, tier:1, slot:'s4', cls:'store',
       kicker:'Stage 04', label:'SFP FishSource profiles', lsize:27,
       sub:'AMA and Fishery Stock profiles',
@@ -676,7 +677,7 @@ window.OPTIONS['sourceup-fishsource'] = {
     'The whole flow, before anything moves.',
     'Initiatives report into their own MRV system.',
     'Six source types feed the baseline.',
-    'Progress reporting reaches the JI Seafood Portal, by hand.',
+    'Progress reporting reaches the Seafood JI Portal, by hand.',
     'Buyers download the data before anyone reviews it.',
     'The transfer to SFP runs by hand until someone funds the feed.',
     'A desk-based review by SFP decides what enters the profile.',
@@ -775,6 +776,7 @@ function skeleton(opt, nav){
   return `
 <div id="viewport">
   <div id="stage">
+    <div class="opt-num">Option 1</div>
     <div id="world">
       <div id="title">
         <h1>${opt.title}</h1>
