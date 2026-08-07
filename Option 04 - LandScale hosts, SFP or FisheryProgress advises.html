@@ -574,8 +574,8 @@ const SHARED = {
     detail: 'Seafood Metrics subscribers reach part of the JI information carried in the aquaculture or fishery profile, or a specific JI category if the platform is modified.'
   },
   buyersUnreviewed: {
-    kicker: 'No review yet', label: 'Buyers download self-reported JI data',
-    detail: 'Buyers involved in the JI download data for their own reporting. Other stakeholders read the public information. No review has taken place at this point.'
+    kicker: 'Status shown', label: 'Buyers download JI data from the portal',
+    detail: 'Each record shows its status: validated, or self-reported and awaiting validation.'
   },
   publicUsers: {
     kicker: 'Endpoint', label: 'Public users: other JIs, NGOs and government',
@@ -622,8 +622,8 @@ window.OPTIONS = window.OPTIONS || {};
 window.OPTIONS['landscale-advisory'] = {
   id: 'landscale-advisory',
   name: 'LandScale hosts, SFP or FisheryProgress advises',
-  title: 'LandScale hosts the portal.<br>SFP or FisheryProgress advises.',
-  summary: 'LandScale holds the JI profiles and publishes them. SFP or FisheryProgress reviews the data and metrics alongside publication, so buyers still download before any review takes place.',
+  title: 'LandScale hosts the JI Seafood Portal.<br>SFP or FisheryProgress validates the data.',
+  summary: 'Validated records reach buyers, subscribers and the public',
   media: { mp4: 'landscale-advisory.mp4', poster: 'landscale-advisory-poster.png' },
 
   NODES: [
@@ -631,9 +631,9 @@ window.OPTIONS['landscale-advisory'] = {
     { id:'mrv', beat:1, slot:'s2', tier:1, cls:'store', ...SHARED.mrv },
 
     { id:'ls', beat:3, slot:'s3', tier:1, cls:'store',
-      kicker:'Stage 03', label:'LandScale holds the JI profiles', lsize:25,
-      sub:'The reporting record sits here as well',
-      detail:'LandScale holds the JI profiles and the reporting record. LandScale needs modifications to carry aquaculture and fisheries landscapes, goals and metrics.' },
+      kicker:'Stage 03', label:'LandScale hosts the JI Seafood Portal', lsize:25,
+      sub:'Profiles, dashboard, and transfers in and out',
+      detail:'LandScale operates the JI Seafood Portal. It hosts each initiative\'s profile and progress dashboard, and it is the point where data arrives from initiative MRV systems and leaves to buyers, SFP and the public.' },
 
     { id:'fishsource', beat:6, slot:'s5', tier:1, cls:'store',
       kicker:'Stage 04', ...SHARED.fishsource, lsize:28 },
@@ -642,9 +642,9 @@ window.OPTIONS['landscale-advisory'] = {
       kicker:'Stage 05', ...SHARED.seafoodMetrics, lsize:28 },
 
     { id:'review', beat:5, slot:'m2', tier:2, cls:'gate',
-      kicker:'Advisory review', label:'SFP or FisheryProgress advises', lsize:22,
+      kicker:'Validation', label:'SFP or FisheryProgress validates the data', lsize:22,
       sub:'Desk-based review of the data and metrics',
-      detail:'SFP or FisheryProgress runs a desk-based review of the data and metrics. The review sits alongside publication rather than in front of it, so it does not gate what buyers download. The criteria and the payer are to be confirmed.' },
+      detail:'SFP or FisheryProgress checks the reported data and metrics against the agreed criteria, then returns a validated record to LandScale. Records that do not pass go back for correction.' },
 
     { id:'fp', beat:8, slot:'m3', tier:2, cls:'store',
       kicker:'Where a FIP connects', label:'FisheryProgress', lsize:27,
@@ -677,9 +677,16 @@ window.OPTIONS['landscale-advisory'] = {
       d:`M${SLOTS.s3.x + 20},${SLOTS.s3.y + SLOTS.s3.h + 4} V780`,
       detail:'Buyers involved in the JI download data for their own reporting. Other stakeholders read the public information. No review has taken place at this point.' },
 
+    /* LandScale <-> validator is bidirectional: data goes out for validation (dashed,
+       manual) and a validated record comes back (solid). The node stays in the middle
+       band; the return leg is offset so the two legs read as a loop. */
     { id:'erev', beat:5, kind:'manual', from:'ls', to:'review', d: PATH.elbow('s3','m2', 60),
-      cap:{ x:740, y:552, w:142, align:'free', text:'Manual pull. Automated feed once signed.' },
-      detail:'The reviewer pulls the data by hand. A data sharing and financial agreement between LandScale and the reviewer is required, and an automated feed follows once it is signed.' },
+      cap:{ x:740, y:552, w:142, align:'free', text:'Manual pull today. Automated feed once a data sharing agreement is signed.' },
+      detail:'Data moves out for validation and comes back marked. The outbound leg runs by hand until someone funds the feed.' },
+
+    { id:'erevret', beat:5, kind:'auto', from:'review', to:'ls', d:`M1000,544 V605 H761 V451`,
+      cap:{ x:560, y:648, w:160, align:'free', text:'Validated records return to the portal.' },
+      detail:'Validated records return to the portal.' },
 
     { id:'epub', beat:6, kind:'manual', from:'ls', to:'fishsource', d: PATH.across('s3','s5'),
       cap:{ x:1012, y:250, w:230, align:'free', text: SHARED.caps.manualAgreement },
@@ -707,17 +714,16 @@ window.OPTIONS['landscale-advisory'] = {
     'The whole flow, before anything moves.',
     'Initiatives report into their own MRV system.',
     'Six source types feed the baseline.',
-    'Progress reporting reaches LandScale, by hand.',
-    'Buyers download the data before anyone reviews it.',
-    'SFP or FisheryProgress reviews the data and metrics.',
-    'The record reaches FishSource by manual pull.',
+    'Progress reporting reaches the JI Seafood Portal, by hand.',
+    'LandScale sends the data out for validation.',
+    'SFP or FisheryProgress returns a validated record.',
+    'Buyers and the public read records marked with their status.',
     'Profiles feed FishSource, Seafood Metrics and its subscribers.',
-    'Connected FIPs carry the link back to buyers.',
-    ''
+    'One flow. Validation runs inline, and the outbound leg is manual.'
   ],
   FOCUS: ['skeleton','ji','sources','ls','buyers','review','fishsource','metrics','fp','weaklinks'],
   BEAT_MS: [1400,2900,2600,2900,2700,3000,2900,3000,2900,5040],
-  BUILD: ['ji','e1','mrv','sources','esrc','e2','ls','ebuy','buyers','erev','review',
+  BUILD: ['ji','e1','mrv','sources','esrc','e2','ls','ebuy','buyers','erev','review','erevret',
           'epub','fishsource','e5','metrics','esubs','subscribers','efip','fp','efipbuy','fipbuyers'],
   WEAK: ['e2','ebuy','erev'],
 
@@ -732,23 +738,24 @@ window.OPTIONS['landscale-advisory'] = {
   sources: SHARED.sources,
 
   gateNote: {
-    x: 1600, y: 496, w: 256, beat: 3, for: ['ls'],
-    text:'LandScale needs modifications to carry aquaculture and fisheries landscapes, goals and metrics.',
-    detail:'LandScale needs modifications to carry aquaculture and fisheries landscapes, goals and metrics. A data sharing and financial agreement between LandScale and the reviewer is required. Who pays for the review is to be confirmed.'
+    x: 1600, y: 496, w: 256, beat: 3, for: ['ls','review'],
+    text:'LandScale needs modifications to carry aquaculture and fisheries landscapes, goals and metrics. A data sharing and financial agreement between LandScale and the validator is required.',
+    detail:'LandScale needs modifications to carry aquaculture and fisheries landscapes, goals and metrics. A data sharing and financial agreement between LandScale and the validator is required.'
   },
 
   benefits: [
-    'Uses LandScale\'s expertise and brand in landscape initiatives, and its validation experience including ISEAL maturity criteria',
-    'LandScale\'s external consultant network gives access to reviewers the platform does not employ',
-    'SFP or FisheryProgress supports LandScale through a partnership rather than a hire',
-    'Produces fairly strong assurance'
+    'LandScale hosts the portal, so initiatives report in a single place',
+    'SFP or FisheryProgress validates the data before it publishes, using expertise LandScale does not hold in-house',
+    'Validation runs as a loop, so records come back marked rather than sitting in a parallel review',
+    'LandScale brings ISEAL maturity criteria and an external consultant network to draw reviewers from'
   ],
   challenges: [
     'Needs significant budget and capacity to adjust LandScale',
     'Platform cost could block initiatives from entering',
     'Needs cooperation, shared budget and a written agreement between two organisations',
     'LandScale returned no IT questionnaire, so the integration requirements are unknown at this stage',
-    'Advisory review sits alongside publication rather than in front of it, so buyers still reach unreviewed data'
+    'The outbound transfer to the validator stays manual until someone funds the feed, which slows every publication cycle',
+    'Social and governance data stops at LandScale unless the validator is scoped to cover it'
   ]
 };
 </script>
