@@ -748,7 +748,7 @@ window.OPTIONS['sourceup-fishsource'] = {
       cap:{ x:960, y:526, w:142, align:'free', text:'Optional detour' },
       detail:'The optional route. SourceUp sends a record for an independent check before it is published.' },
 
-    { id:'evm',  beat:4, kind:'manual', from:'verify', to:'members', d:'M1120,710 H1220 V440 H1352',
+    { id:'evm',  beat:4, kind:'auto', primary:true, from:'verify', to:'members', d:'M1120,710 H1220 V440 H1352',
       detail:'A record that passes the check reaches members marked as verified.' },
 
     { id:'epub', beat:5, kind:'auto', primary:true, from:'su', to:'members', d:'M1120,370 H1352',
