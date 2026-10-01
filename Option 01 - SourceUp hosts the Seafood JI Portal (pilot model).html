@@ -28,9 +28,10 @@
 html,body{margin:0;height:100%;background:#0C0B14;overflow:hidden}
 body{font-family:var(--font);color:var(--white)}
 
-#viewport{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center}
-#stage{position:relative;width:1920px;height:1080px;flex:0 0 auto;
-  transform-origin:top center;perspective:2600px;
+#viewport{position:fixed;inset:0 0 var(--toolbar-height, 150px);overflow:auto;overscroll-behavior:contain}
+#canvas{position:relative;margin:0 auto}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1220px;
+  transform-origin:top left;perspective:2600px;
   background:
     radial-gradient(1300px 760px at 20% 12%, #35334E 0%, rgba(53,51,78,0) 62%),
     radial-gradient(900px 620px at 88% 88%, #2A2940 0%, rgba(42,41,64,0) 60%),
@@ -68,16 +69,16 @@ body{font-family:var(--font);color:var(--white)}
   text-shadow:0 3px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.5)}
 
 /* ---------- narration ---------- */
-#narration{position:absolute;left:64px;top:952px;width:1080px;transform:translateZ(24px);
+#narration{position:absolute;left:64px;top:1100px;width:1080px;transform:translateZ(24px);
   font-size:30px;font-weight:400;letter-spacing:.01em;line-height:1.28;color:var(--gray300);
   border-left:3px solid var(--gold);padding-left:22px;transition:opacity .28s ease;
   text-shadow:0 2px 14px rgba(0,0,0,.6)}
 #narration.swap{opacity:0}
-#counter{position:absolute;right:64px;top:958px;font-size:20px;letter-spacing:.14em;
+#counter{position:absolute;right:64px;top:1106px;font-size:20px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--gray700);font-weight:600;transform:translateZ(24px)}
 
 /* ---------- svg ---------- */
-#edges{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;
+#edges{position:absolute;inset:0;width:1920px;height:1220px;pointer-events:none;
   transform:translateZ(4px);z-index:1}
 #edges path{fill:none}
 .ghostline{stroke:#3A3856;stroke-width:2;opacity:.75}
@@ -317,7 +318,7 @@ body{font-family:var(--font);color:var(--white)}
 .notchslab.show{opacity:1}
 
 /* ---------- step rule, for the video where the control bar is absent ---------- */
-#steprule{position:absolute;right:64px;top:996px;display:flex;gap:6px;transform:translateZ(24px)}
+#steprule{position:absolute;right:64px;top:1144px;display:flex;gap:6px;transform:translateZ(24px)}
 #steprule i{width:22px;height:4px;border-radius:2px;background:#4A4870;transition:background .3s ease}
 #steprule i.past{background:var(--gray300)}
 #steprule i.on{background:var(--gold);box-shadow:0 0 10px rgba(252,188,30,.7)}
@@ -341,7 +342,7 @@ body{font-family:var(--font);color:var(--white)}
 .cap.dimmed{opacity:.16}
 
 /* ---------- hover card ---------- */
-#card{position:fixed;width:480px;z-index:60;pointer-events:none;
+#card{position:fixed;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - var(--toolbar-height, 150px) - 32px);overflow:auto;z-index:60;pointer-events:none;
   background:linear-gradient(157deg,#3B3956,#2A2940);
   border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:22px 24px;
   box-shadow:0 30px 70px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.12);
@@ -363,6 +364,22 @@ body{font-family:var(--font);color:var(--white)}
 #chrome{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;flex-direction:column;
   align-items:center;gap:10px;padding-bottom:18px;pointer-events:none}
 #chrome > *{pointer-events:auto}
+#chrome{gap:8px;padding:10px 12px;background:var(--canvas700)}
+#chrome #howto{display:none}
+#chrome #controls{flex-wrap:wrap;justify-content:center;max-width:100%;border-radius:8px}
+#chrome #optnav{position:static;transform:none;border-radius:8px;box-shadow:none}
+#zoomControls{display:flex;align-items:center;gap:6px}
+#zoomControls button{width:38px;height:38px;padding:0;font-size:22px;border-radius:6px}
+#zoomLevel{min-width:52px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+  #controls{gap:6px;padding:8px}
+  #controls button{font-size:14px;padding:8px 10px}
+  #dots{gap:6px;padding:0 4px}
+  #chrome{padding:8px}
+  .sheetwrap{padding:16px;overflow:auto}
+  .sheet{padding:24px;max-height:90dvh;overflow:auto}
+  .cols{grid-template-columns:1fr;gap:24px}
+}
 #howto{display:flex;align-items:center;gap:18px;font-size:17px;letter-spacing:.03em;color:var(--gray300);
   background:linear-gradient(157deg,rgba(59,57,86,.94),rgba(36,35,55,.94));
   border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 22px;
@@ -483,13 +500,13 @@ body.compact #optnav{transform:scale(.9);transform-origin:right bottom}
 #legend i.ring.full{background:var(--gold300)}
 
 /* governance band along the foot of the board */
-#footband{position:absolute;display:flex;align-items:center;gap:30px;padding:0 34px;border-radius:14px;
+#footband{position:absolute;display:grid;grid-template-columns:auto 1fr;align-content:center;column-gap:34px;row-gap:12px;padding:22px 34px;border-radius:14px;
   background:linear-gradient(90deg,rgba(84,88,140,.30),rgba(59,57,86,.22));border:1px solid rgba(140,150,230,.35);
   box-shadow:0 10px 24px -12px rgba(0,0,0,.6);transform:translateZ(14px);font-size:18px;color:var(--gray300);line-height:1.3;
   cursor:default;outline:none}
-#footband .fk{font-size:19px;letter-spacing:.18em;text-transform:uppercase;color:#B9C0F0;font-weight:600;white-space:nowrap}
-#footband .ft{font-size:29px;color:var(--white);font-weight:600;white-space:nowrap}
-#footband .fd{font-size:23px}
+#footband .fk{font-size:22px;letter-spacing:0;text-transform:uppercase;color:#B9C0F0;font-weight:600}
+#footband .ft{font-size:32px;color:var(--white);font-weight:600}
+#footband .fd{grid-column:1 / -1;font-size:26px}
 
 /* outcome chips on a caption */
 .cap .chips{display:flex;gap:6px;margin-bottom:7px}
@@ -708,7 +725,7 @@ window.OPTIONS['sourceup-fishsource'] = {
   ],
 
   footband: {
-    x:64, y:850, w:1792, h:88,
+    x:64, y:920, w:1792, h:136,
     kicker:'Interim governance',
     title:'CI, WWF and SFP oversight committee',
     text:'Guides how the portal and the verification approach get designed. Under development.',
@@ -820,6 +837,7 @@ const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 function skeleton(opt, nav){
   return `
 <div id="viewport">
+  <div id="canvas">
   <div id="stage">
     <div id="world">
       <div id="title">
@@ -827,7 +845,7 @@ function skeleton(opt, nav){
         <h1>${opt.title}</h1>
       </div>
 
-      <svg id="edges" viewBox="0 0 1920 1080" aria-hidden="true">
+      <svg id="edges" viewBox="0 0 1920 1220" aria-hidden="true">
         <defs>
           <marker id="ah-green" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
             <path d="M1,1 L11,6 L1,11 z" fill="#37CC84"></path>
@@ -883,6 +901,7 @@ function skeleton(opt, nav){
     <div id="grain"></div>
     <div id="vignette"></div>
   </div>
+  </div>
 </div>
 
 <div id="card" role="tooltip"><div class="ct"></div><div class="cb"></div></div>
@@ -902,7 +921,17 @@ function skeleton(opt, nav){
     <button id="explore">Explore it yourself</button>
     <button id="clearIso" hidden>&#10005; Show all stages</button>
     <button id="bcBtn">Benefits &amp; challenges</button>
+    <div id="zoomControls" role="group" aria-label="Diagram zoom">
+      <button id="zoomOut" aria-label="Zoom out" title="Zoom out">&#8722;</button>
+      <output id="zoomLevel" aria-live="polite"></output>
+      <button id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+      <button id="fitFlow" aria-label="Fit entire flow" title="Fit entire flow">&#10530;</button>
+      <button id="readableFlow" aria-label="Reset readable size" title="Reset readable size">&#8634;</button>
+    </div>
   </div>
+  <nav id="optnav">
+    <a class="home" href="${window.STANDALONE ? 'options.html' : nav.base + 'options.html'}">See other options</a>
+  </nav>
 </div>
 
 <div class="sheetwrap" id="coach">
@@ -931,10 +960,6 @@ function skeleton(opt, nav){
     <button class="close primary" id="bcClose">Close</button>
   </div>
 </div>
-
-<nav id="optnav">
-  <a class="home" href="${window.STANDALONE ? 'options.html' : nav.base + 'options.html'}">See other options</a>
-</nav>
 
 ${window.STANDALONE ? '' : `<div class="sheetwrap" id="watch">
   <div class="sheet" style="width:min(1200px,94vw);padding:22px">
@@ -1175,15 +1200,39 @@ BEATS.forEach((_,i)=>{
 });
 
 /* ---------- fit ---------- */
+let zoomMode='readable', diagramScale=1;
 function fit(){
-  const chrome=document.getElementById('chrome').offsetHeight+16;
-  const s=Math.min(window.innerWidth/1920,(window.innerHeight-chrome)/1080);
-  stage.style.transform=`scale(${s})`;
-  document.body.classList.toggle('compact',s<0.70);
-  document.getElementById('viewport').style.paddingTop=
-    Math.max(0,(window.innerHeight-chrome-1080*s)/2)+'px';
+  const toolbarHeight=document.getElementById('chrome').offsetHeight;
+  document.documentElement.style.setProperty('--toolbar-height',toolbarHeight+'px');
+  const viewport=document.getElementById('viewport');
+  if(zoomMode==='readable') diagramScale=Math.max(.75,Math.min(1,viewport.clientWidth/1920));
+  else if(zoomMode==='fit') diagramScale=Math.min(viewport.clientWidth/1920,viewport.clientHeight/1220);
+  stage.style.transform=`scale(${diagramScale})`;
+  const canvas=document.getElementById('canvas');
+  canvas.style.width=1920*diagramScale+'px';
+  canvas.style.height=1220*diagramScale+'px';
+  document.getElementById('zoomLevel').textContent=Math.round(diagramScale*100)+'%';
+  document.getElementById('zoomOut').disabled=diagramScale<=.25;
+  document.getElementById('zoomIn').disabled=diagramScale>=1.5;
+  document.body.classList.toggle('compact',diagramScale<.70);
 }
+function changeZoom(amount){
+  zoomMode='manual';
+  diagramScale=Math.max(.25,Math.min(1.5,diagramScale+amount));
+  hideCard();
+  fit();
+}
+document.getElementById('zoomIn').addEventListener('click',()=>changeZoom(.1));
+document.getElementById('zoomOut').addEventListener('click',()=>changeZoom(-.1));
+document.getElementById('fitFlow').addEventListener('click',()=>{
+  zoomMode='fit'; fit(); document.getElementById('viewport').scrollTo(0,0);
+});
+document.getElementById('readableFlow').addEventListener('click',()=>{
+  zoomMode='readable'; fit(); document.getElementById('viewport').scrollTo(0,0);
+});
+document.getElementById('viewport').addEventListener('scroll',hideCard,{passive:true});
 window.addEventListener('resize',fit);
+new ResizeObserver(fit).observe(document.getElementById('chrome'));
 
 /* ---------- beat engine ---------- */
 let beat=-1,timer=null,holdTimer=null,narrTimer=null,isoTimer=null,playing=true,selected=null,loops=0;
