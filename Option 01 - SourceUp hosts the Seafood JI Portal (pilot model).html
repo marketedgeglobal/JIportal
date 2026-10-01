@@ -738,20 +738,20 @@ window.OPTIONS['sourceup-fishsource'] = {
     { id:'e1',   beat:1, kind:'auto', primary:true, from:'ji', to:'mrv', d:'M348,370 H396' },
 
     { id:'esrc', beat:2, kind:'manual', from:'sources', to:'mrv', d:'M550,576 V484',
+      cap:{ x:226, y:492, w:300, align:'free', text:'Manual with automation possible depending on participating organizations.' },
       detail:'The data and information sources feed the initiative’s MRV system, by hand or through APIs the implementer builds. This is a one-way flow into stage 02.' },
 
     { id:'e2',   beat:3, kind:'manual', primary:true, from:'mrv', to:'su', d:'M704,370 H752',
-      cap:{ x:520, y:190, w:220, align:'free', text:'Manual at pilot start. Automated once funded.' },
       detail:'Progress reporting moves by hand at pilot start. An automated feed follows once it is funded and agreed.' },
 
-    { id:'ever', beat:4, kind:'manual', from:'su', to:'verify', d:'M936,484 V606',
+    { id:'ever', beat:4, kind:'auto', from:'su', to:'verify', d:'M936,484 V606',
       cap:{ x:960, y:526, w:142, align:'free', text:'Optional detour' },
       detail:'The optional route. SourceUp sends a record for an independent check before it is published.' },
 
     { id:'evm',  beat:4, kind:'manual', from:'verify', to:'members', d:'M1120,710 H1220 V440 H1352',
       detail:'A record that passes the check reaches members marked as verified.' },
 
-    { id:'epub', beat:5, kind:'manual', primary:true, from:'su', to:'members', d:'M1120,370 H1352',
+    { id:'epub', beat:5, kind:'auto', primary:true, from:'su', to:'members', d:'M1120,370 H1352',
       cap:{ x:1136, y:280, w:200, align:'free', chips:['ENV','SOC','ECON'],
             text:'Published to members, verified or not.' },
       detail:'The portal publishes to JI Seafood Members. Environmental, social and economic outcomes travel together on this route. A record is published whether or not it passed the optional check.' },
@@ -779,7 +779,7 @@ window.OPTIONS['sourceup-fishsource'] = {
     'The organisations that shared data receive the outputs too. That is their incentive to share.',
     'Environmental, social and economic outcomes travel together on the direct route.',
     'An oversight committee guides how the portal and the verification approach get designed.',
-    'One portal, one member audience, and verification as an option the pilot can choose to fund.'
+    ''
   ],
   FOCUS: ['skeleton','ji','sources','su','verify','members','contributors','members','members','weaklinks'],
   BEAT_MS: [1400,2900,3000,2900,3200,3200,3200,2800,2900,5040],
@@ -1347,9 +1347,11 @@ function render(t,anim,speed){
   });
 
   clearTimeout(narrTimer);
+  narration.hidden=!BEATS[t];
   narration.classList.add('swap');
   narrTimer=setTimeout(()=>{ narration.textContent=BEATS[t]; narration.classList.remove('swap'); },170);
-  counter.textContent=t===0?'Overview':`Step ${t}`;
+  counter.hidden=t===BEATS.length-1;
+  counter.textContent=counter.hidden?'':(t===0?'Overview':`Step ${t}`);
 
   if(t===BEATS.length-1 && !opening) holdPhases();
 }
