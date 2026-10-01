@@ -779,7 +779,7 @@ window.OPTIONS['sourceup-fishsource'] = {
     'The organisations that shared data receive the outputs too. That is their incentive to share.',
     'Environmental, social and economic outcomes travel together on the direct route.',
     'An oversight committee guides how the portal and the verification approach get designed.',
-    'One portal, one member audience, and verification as an option the pilot can choose to fund.'
+    ''
   ],
   FOCUS: ['skeleton','ji','sources','su','verify','members','contributors','members','members','weaklinks'],
   BEAT_MS: [1400,2900,3000,2900,3200,3200,3200,2800,2900,5040],
@@ -1347,9 +1347,11 @@ function render(t,anim,speed){
   });
 
   clearTimeout(narrTimer);
+  narration.hidden=!BEATS[t];
   narration.classList.add('swap');
   narrTimer=setTimeout(()=>{ narration.textContent=BEATS[t]; narration.classList.remove('swap'); },170);
-  counter.textContent=t===0?'Overview':`Step ${t}`;
+  counter.hidden=t===BEATS.length-1;
+  counter.textContent=counter.hidden?'':(t===0?'Overview':`Step ${t}`);
 
   if(t===BEATS.length-1 && !opening) holdPhases();
 }
