@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Options to Set Up the Seafood JI Portal</title>
+<meta name="description" content="Six models for hosting and verifying a jurisdictional improvement seafood portal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 6.5v13L16 29 5 22.5v-13z' fill='none' stroke='%23FCBC1E' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%2337CC84'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#242337; --surface:#2E2D42; --canvas400:#413F63; --canvas700:#100F18;
+  --gold:#FCBC1E; --gold300:#FDD164; --gold700:#E4A303;
+  --green:#269660; --green300:#37CC84;
+  --gray:#8B8996; --gray300:#B0AFB8; --gray700:#716F7D;
+  --olive400:#556452;
+  --white:#FFFFFF;
+  --font:'Josefin Sans','Century Gothic','Futura',system-ui,sans-serif;
+  --slab:#191826;
+  --rim:rgba(255,255,255,.11);
+  --lift:0 12px 0 -3px var(--slab),0 22px 34px -14px rgba(0,0,0,.6),0 48px 80px -24px rgba(0,0,0,.5);
+  --liftLow:0 7px 0 -3px var(--slab),0 14px 22px -10px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100%;font-family:var(--font);color:var(--white);
+  background:
+    radial-gradient(1300px 760px at 18% 6%, #35334E 0%, rgba(53,51,78,0) 60%),
+    radial-gradient(1000px 700px at 92% 96%, #2A2940 0%, rgba(42,41,64,0) 58%),
+    linear-gradient(160deg,#282740 0%,#242337 46%,#1B1A29 100%);
+  background-attachment:fixed}
+
+/* grain + vignette overlays */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 120% at 50% 34%, rgba(0,0,0,0) 54%, rgba(0,0,0,.42) 100%)}
+
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:74px 40px 96px}
+
+/* ---------- brand ---------- */
+.brandbar{display:flex;justify-content:flex-end;margin-bottom:24px}
+.brand{display:inline-flex;line-height:0;text-decoration:none;
+  transition:transform .35s cubic-bezier(.34,1.4,.62,1),filter .3s ease}
+.brand:hover,.brand:focus-visible{outline:none;transform:translateY(-2px);
+  filter:drop-shadow(0 8px 20px rgba(0,0,0,.5))}
+.logo{width:82px;height:82px;display:block}
+
+/* ---------- header ---------- */
+header{margin-bottom:36px}
+.eyebrow{font-size:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold300);margin:0}
+h1{margin:14px 0 0;font-size:47px;font-weight:600;letter-spacing:-.01em;line-height:1.07;max-width:19ch;
+  color:var(--gold);
+  text-shadow:0 3px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.5)}
+.lede{margin:22px 0 0;max-width:66ch;font-size:20px;font-weight:400;line-height:1.5;color:var(--gray300);
+  border-left:3px solid var(--gold);padding-left:20px}
+
+.lede .lede-start{color:var(--gold300);font-weight:600}
+
+.lede + .lede{margin-top:14px}
+
+.cta-card{margin:16px 0 34px;padding:28px 30px;border-radius:22px;
+  background:linear-gradient(157deg,rgba(59,57,86,.8),rgba(39,38,57,.82));
+  border:1px solid var(--rim);box-shadow:var(--liftLow),inset 0 1px 0 var(--rim)}
+.cta-card p{margin:0;font-size:33px;line-height:1.2;font-weight:600;letter-spacing:.01em;color:var(--gold)}
+
+/* ---------- grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px}
+
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;
+  border-radius:22px;padding:26px 28px 24px;overflow:hidden;min-height:340px;
+  background:linear-gradient(157deg,#3B3956 0%,#302F46 44%,#272639 100%);
+  border:1px solid var(--rim);
+  box-shadow:var(--liftLow),inset 0 1px 0 var(--rim);
+  transform:translateY(0);
+  transition:transform .5s cubic-bezier(.34,1.4,.62,1),box-shadow .34s ease,border-color .3s ease}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(180px 110px at 16% 4%, rgba(255,255,255,.12), rgba(255,255,255,0) 72%)}
+.card:hover,.card:focus-visible{outline:none;transform:translateY(-6px);
+  border-color:var(--gold);
+  box-shadow:var(--lift),0 0 0 1px var(--gold),0 0 46px rgba(252,188,30,.26),inset 0 1px 0 rgba(255,255,255,.16)}
+.card:hover .num,.card:focus-visible .num{color:var(--gold);text-shadow:0 0 22px rgba(252,188,30,.4)}
+.card:hover .go,.card:focus-visible .go{color:var(--gold);gap:14px}
+
+.top{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.num{font-size:42px;font-weight:600;line-height:1;color:var(--gray700);letter-spacing:-.02em;
+  transition:color .3s ease,text-shadow .3s ease}
+.key{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold300);
+  margin:0 0 0;align-self:center}
+.card h2{margin:0;font-size:24px;font-weight:550;letter-spacing:.005em;line-height:1.28;
+  text-shadow:0 2px 6px rgba(0,0,0,.45)}
+
+.desc{margin:14px 0 0;font-size:16px;line-height:1.48;color:var(--gray300)}
+
+.go{margin-top:22px;display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;
+  letter-spacing:.05em;color:var(--gray300);transition:gap .3s ease,color .3s ease}
+.go svg{width:20px;height:20px}
+
+/* ---------- footer ---------- */
+footer{margin-top:60px;padding-top:26px;border-top:1px solid var(--rim);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  font-size:14px;letter-spacing:.04em;color:var(--gray700)}
+footer .who{color:var(--gray300);font-weight:500}
+footer .site{color:var(--gray300);text-decoration:none;font-weight:500;letter-spacing:.02em;
+  padding:6px 2px;transition:color .3s ease}
+footer .site:hover,footer .site:focus-visible{color:var(--gold);outline:none}
+
+@media (max-width:640px){
+  .wrap{padding:48px 22px 72px}
+  h1{font-size:34px}
+  .lede{font-size:18px}
+  .cta-card p{font-size:24px}
+  .card{min-height:0}
+  .logo{width:64px;height:64px}
+}
+.card.preferred{border-color:rgba(252,188,30,.55);box-shadow:var(--lift),0 0 46px rgba(252,188,30,.14)}
+.card.preferred .key{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brandbar">
+      <a class="brand" href="https://www.marketedgeglobal.com" target="_blank" rel="noopener" aria-label="MarketEdge, www.marketedgeglobal.com">
+        <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="MarketEdge">
+          <rect x="4" y="4" width="92" height="92" fill="#242337" stroke="#EAE9ED" stroke-width="2.6"/>
+          <text x="50" y="51" text-anchor="middle" dominant-baseline="central" fill="#EAE9ED"
+                font-family="'Josefin Sans','Century Gothic','Futura',system-ui,sans-serif"
+                font-size="15" font-weight="500" letter-spacing="0.3"
+                textLength="76" lengthAdjust="spacingAndGlyphs">MarketEdge</text>
+        </svg>
+      </a>
+    </div>
+    <h1>Options to Set Up the Seafood JI Portal.</h1>
+    <p class="lede"><span class="lede-start">These six diagrams show how data under a seafood JI portal would move, who would hold it, and who would check it.</span></p>
+    <p class="lede"><span class="lede-start">Design thinking principles apply.</span> These interactive flow charts are designed to help us explore and build on potential models over the course of this assignment.</p>
+    <p class="lede"><span class="lede-start">Treat these as works in progress.</span> As specific options become more viable as we learn more, we can detail specific options further while dropping the others.</p>
+    <p class="lede"><span class="lede-start">Final flow charts will help build the JI seafood platform.</span> Once the group settles on a direction, these diagrams become a helpful tool for technical and software teams to understand the request to build and test a seafood JI portal MVP.</p>
+  </header>
+
+  <div class="cta-card">
+    <p>Option 01 is the model we are working towards until the client says otherwise. The other five stay here for comparison.</p>
+  </div>
+
+  <main class="grid">
+
+    <a class="card preferred" target="_blank" rel="noopener" href="Option%2001%20-%20SourceUp%20hosts%20the%20Seafood%20JI%20Portal%20%28pilot%20model%29.html">
+      <div class="top"><span class="num">01</span><span class="key">Option 01 &middot; Preferred model</span></div>
+      <h2>SourceUp hosts the Seafood JI Portal</h2>
+      <p class="desc">Stage 02 draws on shared data sources. SourceUp hosts and manages the portal and publishes to JI Seafood Members, with independent verification before publishing as an optional step. The organisations that shared data receive the outputs too.</p>
+      <span class="go">Trace the flow
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="card" target="_blank" rel="noopener" href="Option%2002%20-%20SourceUp%20fronts%2C%20FisheryProgress%20holds%20and%20verifies.html">
+      <div class="top"><span class="num">02</span><span class="key">Option 02</span></div>
+      <h2>SourceUp fronts, FisheryProgress holds the data and verifies</h2>
+      <p class="desc">FisheryProgress holds the data and runs the review, then passes verified records to a public SourceUp profile that names the verifier. Verification arrives before publication, and two platforms have to agree terms and fund the integration.</p>
+      <span class="go">Trace the flow
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="card" target="_blank" rel="noopener" href="Option%2003%20-%20LandScale%20and%20FisheryProgress%20build%20a%20seafood%20JI%20section.html">
+      <div class="top"><span class="num">03</span><span class="key">Option 03</span></div>
+      <h2>LandScale and FisheryProgress build a seafood JI section</h2>
+      <p class="desc">LandScale and FisheryProgress build a dedicated seafood JI section, carrying ISEAL maturity criteria and independent assurance. This gives the strongest assurance of the six and the highest entry cost.</p>
+      <span class="go">Trace the flow
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="card" target="_blank" rel="noopener" href="Option%2004%20-%20LandScale%20hosts%2C%20SFP%20or%20FisheryProgress%20advises.html">
+      <div class="top"><span class="num">04</span><span class="key">Option 04</span></div>
+      <h2>LandScale hosts, SFP or FisheryProgress advises</h2>
+      <p class="desc">LandScale hosts the reporting and an adviser reviews alongside it rather than before it. Advisory review sits beside publication, so buyers still reach unreviewed data.</p>
+      <span class="go">Trace the flow
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="card" target="_blank" rel="noopener" href="Option%2005%20-%20FisheryProgress%20hosts%20and%20fronts%2C%20SFP%20verifies.html">
+      <div class="top"><span class="num">05</span><span class="key">Option 05</span></div>
+      <h2>FisheryProgress hosts and fronts, SFP verifies</h2>
+      <p class="desc">FisheryProgress holds the data, fronts the public site, and SFP verifies. One platform means one trail and one agreement, and both the JI rating and the aquaculture coverage have to be built.</p>
+      <span class="go">Trace the flow
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="card" target="_blank" rel="noopener" href="Option%2006%20-%20SourceUp%20hosts%2C%20initiatives%20choose%20their%20verifier.html">
+      <div class="top"><span class="num">06</span><span class="key">Option 06</span></div>
+      <h2>SourceUp hosts, initiatives choose their verifier</h2>
+      <p class="desc">SourceUp hosts the reporting and each initiative selects its own verifier against its own standard. One reporting home serves several standards, so the portal has to show a reader which one applies to the record in front of them.</p>
+      <span class="go">Trace the flow
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+  </main>
+
+  <footer>
+    <span class="who">MarketEdge</span>
+    <a class="site" href="https://www.marketedgeglobal.com" target="_blank" rel="noopener">www.marketedgeglobal.com</a>
+  </footer>
+</div>
+</body>
+</html>
