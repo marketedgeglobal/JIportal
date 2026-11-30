@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seafood JI Portal Blueprint</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: indigo banner with section tabs, white page, tinted cards, teal structures, orange marks action. Single light theme by design. */
+:root{
+  color-scheme:light;
+  --page:#FFFFFF; --card:#F2F2F6; --line:#DDDDE6; --navy:#33335A; --deep:#242335; --deep-card:#31304A;
+  --teal:#147A89; --teal-light:#5CB8C4; --teal-tint:#E3F1F3; --orange:#E8641A; --orange-text:#C55414; --orange-tint:#FCEBDF;
+  --ink:#1E2A30; --ink-2:#3C4852; --ink-3:#6B7883; --on-deep-2:#C9CBD6;
+  --good:#2E7D4F; --good-tint:#E3F2E8; --watch:#9A6700; --watch-tint:#FBF0D2; --ctx:#55607A; --ctx-tint:#E9EAF1;
+  --font:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
+  --r:18px;
+}
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--deep)}
+h1,h2,h3,h4{color:var(--navy);margin:0;text-wrap:balance;line-height:1.2}
+h2{font-size:1.75rem;font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+h4{font-size:1rem;font-weight:700}
+p{margin:0}
+a{color:var(--teal)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.banner{background:var(--deep);color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.banner .eyebrow{color:var(--teal-light)}
+.banner h1{color:#fff;font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700;margin-top:4px}
+.banner .sub{color:var(--on-deep-2);margin-top:4px;max-width:70ch}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:18px;scrollbar-width:thin}
+.tabs button{background:none;border:0;color:var(--on-deep-2);padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--page);color:var(--navy)}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+main{padding-block:28px 60px}
+section.view{display:flex;flex-direction:column;gap:22px}
+.lead{max-width:72ch;color:var(--ink-2);font-size:1.05rem}
+.card{background:var(--card);border-radius:var(--r);padding:20px;min-width:0}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.g3,.g2,.g4{grid-template-columns:minmax(0,1fr)}}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;font-size:.95rem}
+.btn.ghost{background:none;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn.small{padding:5px 12px;font-size:.85rem}
+.btn:disabled{background:var(--line);color:var(--ink-3);cursor:not-allowed;box-shadow:none}
+.seg{display:inline-flex;align-self:flex-start;max-width:100%;background:var(--card);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:999px;color:var(--ink-2);font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.t-auto{background:var(--teal-tint);color:#0E5C68}
+.t-manual{background:var(--orange-tint);color:var(--orange-text)}
+.t-paid{background:#E6E6F2;color:var(--navy)}
+.t-init{background:var(--watch-tint);color:#6F4B00}
+.c-good{background:var(--good-tint);color:var(--good)} .c-watch{background:var(--watch-tint);color:var(--watch)} .c-ctx{background:var(--ctx-tint);color:var(--ctx)}
+.c-ill{background:none;box-shadow:inset 0 0 0 1px var(--ink-3);color:var(--ink-3);font-weight:600;font-style:italic}
+.note{font-size:.9rem;color:var(--ink-3)}
+.stat b{display:block;font-size:2.1rem;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--ink-2);font-size:.95rem}
+.startcard{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.startcard p{color:var(--ink-2);flex:1}
+.icon{width:42px;height:42px;border-radius:50%;background:var(--page);display:grid;place-items:center;color:var(--teal)}
+.icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.scroll-x{overflow-x:auto}
+/* flow diagram */
+.flow{background:var(--page);box-shadow:inset 0 0 0 1.5px var(--line)}
+.flow svg{min-width:860px;width:100%;height:auto;display:block}
+.flow text{font-family:var(--font)}
+.node rect{fill:var(--card)}
+.node text{fill:var(--navy);font-weight:700;font-size:13px}
+.node .sub{fill:var(--ink-3);font-weight:400;font-size:11px}
+.edge{stroke:#9A9AB5;stroke-width:1.4;fill:none}
+.edge.d{stroke-dasharray:5 4}
+.edge.o{stroke:var(--orange);stroke-width:2.4}
+.mk{cursor:pointer}
+.mk circle{fill:var(--orange)}
+.mk text{fill:#fff;font-weight:700;font-size:13px;text-anchor:middle}
+.mk.on circle{stroke:var(--navy);stroke-width:3}
+.col-h{fill:var(--teal);font-size:11px;font-weight:700;letter-spacing:.14em}
+.pain{display:flex;gap:10px;flex-wrap:wrap}
+.pain button{border:0;background:var(--card);border-radius:999px;padding:6px 14px 6px 6px;display:flex;gap:8px;align-items:center;color:var(--navy);font-weight:600;text-align:left}
+.pain button b{background:var(--orange);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;flex:none;font-size:.9rem}
+.pain button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;color:var(--ink-3);align-items:center}
+.legend i{display:inline-block;width:28px;border-top:2px solid #9A9AB5;vertical-align:middle;margin-right:6px}
+.legend i.d{border-top-style:dashed} .legend i.o{border-top-color:var(--orange);border-top-width:3px}
+.optframe{border-radius:var(--r);overflow:hidden;background:var(--deep);box-shadow:inset 0 0 0 1.5px var(--line)}
+.optframe iframe{display:block;width:100%;height:min(860px,88vh);border:0}
+/* perspectives */
+.persp{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}
+@media(max-width:760px){.persp{grid-template-columns:minmax(0,1fr)}}
+.plist{display:flex;flex-direction:column;gap:6px}
+@media(max-width:760px){.plist{flex-direction:row;flex-wrap:wrap}}
+.plist button{border:0;background:var(--card);border-radius:12px;padding:10px 14px;text-align:left;color:var(--navy);font-weight:700}
+.plist button small{display:block;font-weight:400;color:var(--ink-3)}
+.plist button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.plist button[aria-pressed="true"] small{color:var(--on-deep-2)}
+ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+blockquote{margin:0;padding:4px 0 4px 14px;border-left:4px solid var(--orange);color:var(--ink-2)}
+blockquote cite{display:block;font-style:normal;font-size:.85rem;color:var(--ink-3)}
+/* planner */
+.planner{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.planner{grid-template-columns:minmax(0,1fr)}}
+.mlist{display:flex;flex-direction:column;gap:4px}
+.mlist h4{margin:10px 0 2px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.mlist button{border:0;background:none;border-radius:10px;padding:7px 10px;text-align:left;display:flex;gap:8px;align-items:center;color:var(--ink)}
+.mlist button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.d-auto{background:var(--teal)} .d-manual{background:var(--orange)} .d-paid{background:var(--navy)} .d-init{background:#C9A227}
+.mlist button[aria-pressed="true"] .d-paid{box-shadow:0 0 0 1.5px #fff}
+.src{background:var(--page);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.src.sel{box-shadow:inset 0 0 0 2.5px var(--teal)}
+.src-h{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.src-h h4{flex:1;min-width:180px}
+dl.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;margin:0}
+@media(max-width:700px){dl.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+dl.facts dt{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+dl.facts dd{margin:0;font-size:.92rem;overflow-wrap:anywhere}
+.guide{background:var(--teal-tint);border-radius:var(--r);padding:18px}
+.bar{display:flex;height:22px;border-radius:999px;overflow:hidden;background:var(--line)}
+.bar span{display:block;transition:flex-basis .35s}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+.kv{display:flex;gap:14px;flex-wrap:wrap}
+.kv div{min-width:120px}
+.kv b{display:block;font-size:1.5rem;color:var(--navy);font-variant-numeric:tabular-nums}
+.mrow{background:var(--card);border-radius:14px;padding:12px 16px;scroll-margin-top:12px}
+.mrow.open{background:var(--page);box-shadow:inset 0 0 0 2px var(--teal);padding:16px}
+.mrow-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 250px;gap:8px 16px;align-items:center}
+.mrow-h .btn{justify-self:end}
+@media(max-width:760px){.mrow-h{grid-template-columns:minmax(0,1fr)}.mrow-h .btn{justify-self:start}}
+.pick{background:var(--deep);border-radius:var(--r);padding:20px 22px;display:flex;gap:16px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pick-b{display:flex;gap:10px;flex-wrap:wrap}
+.pick-b button{border:0;border-radius:14px;padding:12px 26px;background:var(--deep-card);color:#fff;text-align:left;min-width:170px;box-shadow:inset 0 0 0 1.5px #55547A}
+.pick-b button b{display:block;font-size:1.15rem}
+.pick-b button span{font-size:.88rem;color:var(--on-deep-2)}
+.pick-b button[aria-pressed="true"]{background:var(--orange);box-shadow:none}
+.pick-b button[aria-pressed="true"] span{color:var(--deep);font-weight:600}
+.pick-b button:focus-visible{outline-color:#fff}
+.mhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 250px;gap:8px 16px;padding:8px 16px;border-bottom:2px solid var(--line)}
+.mhead b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.mhead span{display:block;font-size:.85rem;color:var(--ink-3)}
+.mhead div:last-child{text-align:right}
+.mlabel{display:none;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+@media(max-width:760px){.mhead{grid-template-columns:minmax(0,1fr)}.mhead div:last-child{text-align:left}.mlabel{display:block}}
+.stepn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;margin-bottom:8px}
+.steps p{color:var(--ink-2);margin-top:4px}
+/* configurator */
+.opt{display:flex;gap:12px;align-items:flex-start;background:var(--page);border-radius:14px;padding:12px 14px}
+.opt input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--teal);flex:none}
+.opt .amt{margin-left:auto;font-weight:700;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.opt p{font-size:.92rem;color:var(--ink-2)}
+.opt.sub{margin-left:32px}
+@media(max-width:620px){.opt.sub{margin-left:12px}}
+input[type=number],input[type=text],select,textarea{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--page);color:var(--ink);max-width:100%}
+input[type=number]{width:110px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.total{background:var(--deep);color:#fff;border-radius:var(--r);padding:20px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+.total h3{color:#fff}.total .eyebrow{color:var(--teal-light)}
+.total .big{font-size:2.3rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.total table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+.total td{padding:4px 0;border-top:1px solid var(--deep-card);color:var(--on-deep-2)}
+.total td:last-child{text-align:right;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cfg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}.total{position:static}}
+table.t{width:100%;border-collapse:collapse;font-size:.93rem}
+table.t th{text-align:left;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding:8px 10px;border-bottom:2px solid var(--line)}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.bl{display:grid;grid-template-columns:22px minmax(0,1fr) 230px 110px;gap:6px 12px;align-items:start;background:var(--page);border-radius:14px;padding:12px 14px}
+.bl.off{opacity:.55}
+.bl input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--teal)}
+.bl-t p{font-size:.9rem;color:var(--ink-2);margin-top:2px}
+.bl-n{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.bl-n label{display:flex;flex-direction:column;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.bl-n input{width:104px;font-size:.95rem}
+.bl-a{text-align:right;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:1000px){.bl{grid-template-columns:22px minmax(0,1fr)}.bl-n,.bl-a{grid-column:2}.bl-a{text-align:left}}
+.pk{border:0;background:var(--card);border-radius:var(--r);padding:16px;text-align:left;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.pk b{color:var(--navy);font-size:1.1rem}
+.pk span{color:var(--ink-2);font-size:.92rem;flex:1}
+.pk i{font-style:normal;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;margin-top:6px}
+.pk.on{background:var(--navy)}
+.pk.on b,.pk.on i{color:#fff}.pk.on span{color:var(--on-deep-2)}
+.res{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--deep-card)}
+.res span{color:var(--on-deep-2);font-size:.92rem}
+.res b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.res.tot b{font-size:1.55rem;color:#fff}
+.res.tot span{color:#fff;font-weight:700}
+.seg.sz{padding:2px;background:var(--page)}
+.seg.sz button{padding:2px 12px;font-size:.85rem}
+.feat .amt.inf{color:var(--orange-text)}
+.feat label{cursor:pointer}
+@media(max-width:900px){#side{position:static!important}}
+.feat{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:14px;padding:14px 16px;cursor:pointer}
+.feat.on{background:var(--teal-tint);box-shadow:inset 0 0 0 2px var(--teal)}
+.feat input{width:22px;height:22px;margin-top:2px;accent-color:var(--teal);flex:none}
+.feat p{font-size:.92rem;color:var(--ink-2);margin-top:2px}
+.feat .amt{margin-left:auto;font-weight:700;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.05rem}
+@media(max-width:620px){.feat{flex-wrap:wrap}.feat .amt{margin-left:34px}}
+/* prototype */
+.proto{box-shadow:inset 0 0 0 2px var(--line);border-radius:var(--r);padding:0;overflow:hidden}
+.proto-h{background:var(--navy);color:#fff;padding:16px 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.proto-h h3{color:#fff;font-size:1.3rem}
+.proto-h small{color:var(--on-deep-2)}
+.proto-b{padding:20px;display:flex;flex-direction:column;gap:18px}
+.locked{box-shadow:inset 0 0 0 1.5px var(--line);background:repeating-linear-gradient(135deg,transparent 0 10px,#F7F7FA 10px 20px);border-radius:14px;padding:14px 16px;color:var(--ink-3)}
+.locked b{color:var(--ink-2)}
+.pane{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pane-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.lvl{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink-3)}
+.alert{display:flex;gap:10px;align-items:flex-start;background:var(--page);border-radius:10px;padding:8px 12px;font-size:.93rem}
+.alert i{width:10px;height:10px;border-radius:50%;background:var(--orange);margin-top:7px;flex:none}
+.grp{display:flex;gap:6px;flex-wrap:wrap}
+.grp button{border:0;background:var(--card);border-radius:10px;padding:8px 12px;color:var(--navy);font-weight:700}
+.grp button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.fn{font-size:.85rem;color:var(--ink-3);font-style:italic}
+.brief{background:var(--deep);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.readout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.readout b{display:block;color:#fff;font-size:2.2rem;line-height:1.05;font-variant-numeric:tabular-nums}
+.readout b small{font-size:1rem;font-weight:400;color:var(--on-deep-2)}
+.readout span{display:block;color:var(--on-deep-2);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.readout i{display:block;color:var(--teal-light);font-size:.85rem;font-style:normal;margin-top:2px}
+.hl{background:var(--deep-card);border-radius:12px;padding:12px 14px}
+.hl span{display:block;color:var(--teal-light);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.hl.warn span{color:var(--orange-light,#F0864A)}
+.hl b{color:#fff}.hl p{color:var(--on-deep-2);font-size:.92rem}
+.rb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.rb{grid-template-columns:minmax(0,1fr)}}
+.rb-out{background:var(--page);border-radius:12px;padding:16px}
+.lbl{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-bottom:4px;padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:.93rem}
+.ck input{width:18px;height:18px;margin-top:2px;accent-color:var(--teal);flex:none}
+.ck small{display:block;color:var(--orange-text)}
+/* plan */
+.canvas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.canvas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.canvas{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box.wide{grid-column:span 2}
+@media(max-width:620px){.box.wide{grid-column:auto}}
+.box textarea{width:100%;min-height:80px;resize:none;overflow:hidden;line-height:1.45;font-size:.95rem}
+.box .q{font-size:.88rem;color:var(--ink-3)}
+.box-f{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.status{font-size:.85rem;color:var(--ink-3)}
+</style>
+
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<div class="banner">
+  <div class="wrap">
+    <div class="eyebrow">Workstream 2 · JI Seafood Working Group · Confidential</div>
+    <h1>Seafood JI Portal Blueprint</h1>
+    <p class="sub">An interactive companion to the report “Stakeholder Requirements and Adoption Framework for a Seafood JI Reporting Platform”.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+</div>
+<main class="wrap" id="main"></main>
+
+<script>
+const SOURCES=[{"id":"S001","d":"Fisheries","c":"Environmental","m":"Stock status","s":"FAO","p":"","w":"","t":"Public automated","f":"Bulk CSV (FishStat); FIRMS fact sheets on the web","g":"Country x FAO area x species; some stocks","u":"Annual","k":"CC BY 4.0","n":"Production volumes and regional status, not JI-scale stock status","l":"https://www.fao.org/fishery/static/Data/"},{"id":"S002","d":"Fisheries","c":"Environmental","m":"Stock status","s":"Local fisheries government websites","p":"","w":"","t":"Public manual","f":"PDF reports and web pages","g":"Stock unit or fishery","u":"Depends on agency; annual to every 3-5 years","k":"Free","n":"Primary source for most assessments; e.g. SUBPESCA status report (Chile)","l":"https://www.subpesca.cl/portal/publicaciones/Publicaciones/Cuentas-Publicas/Cuenta-Publica-de-Estado-de-Recursos/"},{"id":"S003","d":"Fisheries","c":"Environmental","m":"Stock status","s":"Stock assessment reports","p":"","w":"","t":"Public manual","f":"PDF reports","g":"Stock","u":"Annual ideal; often every 3-5 years; some fisheries have none","k":"Free","n":"The primary scientific source; e.g. IFOP (Chile)","l":"https://www.ifop.cl/en/busqueda-de-informes/"},{"id":"S004","d":"Fisheries","c":"Environmental","m":"Stock status","s":"MSC assessments","p":"","w":"","t":"Public manual","f":"PDF reports; conditions log as CSV","g":"Unit of certification","u":"5-year certificate, annual surveillance","k":"Free to read; certificate-status API GBP 200 a year","n":"Third-party assessed; certified fisheries only","l":"https://fisheries.msc.org"},{"id":"S005","d":"Fisheries","c":"Environmental","m":"Stock status","s":"CSI Responsible Fisheries Management reports","p":"","w":"","t":"Public manual","f":"PDF reports","g":"Fishery","u":"Annual surveillance","k":"Free","n":"Covers about 10 fisheries, all US","l":"https://www.csicertified.org/certified-fishery-species/"},{"id":"S006","d":"Fisheries","c":"Environmental","m":"Stock status","s":"SFP FishSource (website)","p":"","w":"","t":"Public manual","f":"Web profiles","g":"Stock and fishery","u":"Varies by profile","k":"Free to view","n":"Same content as the API, read by hand","l":"https://www.fishsource.org"},{"id":"S007","d":"Fisheries","c":"Environmental","m":"Stock status","s":"ISSF","p":"","w":"","t":"Public manual","f":"PDF report","g":"Tuna stock (23 stocks)","u":"About annual","k":"Free","n":"Tuna only","l":"https://www.iss-foundation.org"},{"id":"S008","d":"Fisheries","c":"Environmental","m":"Stock status","s":"FisheryProgress.org","p":"","w":"","t":"Public manual","f":"Web profiles; no API or export","g":"FIP","u":"Progress reports every 6 months","k":"Free to view; reuse via FishChoice","n":"FIPs upload baseline and updated assessments","l":"https://fisheryprogress.org"},{"id":"S009","d":"Fisheries","c":"Environmental","m":"Stock status","s":"MBA Seafood Watch reports","p":"","w":"","t":"Paid or agreement","f":"PDF reports","g":"Species x region x gear","u":"Infrequent, over 5 years","k":"Free to read; republishing needs written permission","n":"No API","l":"https://www.seafoodwatch.org"},{"id":"S010","d":"Fisheries","c":"Environmental","m":"Stock status","s":"Fair Trade assessments","p":"","w":"","t":"Paid or agreement","f":"Certificates as PDF; assessments not published","g":"Fishery","u":"Annual audit","k":"Request from Fair Trade USA or the certification body","n":"","l":"https://www.scsglobalservices.com/certified-clients/fair-trade-usa-certificates"},{"id":"S011","d":"Fisheries","c":"Environmental","m":"Stock status","s":"Ocean Outcomes triple bottom line assessments","p":"","w":"","t":"Paid or agreement","f":"No published dataset","g":"Fishery","u":"Unknown","k":"Request from Ocean Outcomes","n":"","l":"https://oceanoutcomes.org/what-we-do/small-scale-fisheries/"},{"id":"S012","d":"Fisheries","c":"Environmental","m":"Stock status","s":"SFP FishSource (API)","p":"Yes","w":"Machine-readable and updated by SFP; scores trace to government stock assessments. Cross-check against the government report.","t":"Paid or agreement","f":"API v6, credentials required","g":"Stock, fishery, FIP","u":"Varies by profile","k":"Data agreement with SFP, a project partner","n":"Machine-readable; scores trace to government assessments","l":"https://www.fishsource.org/apipie"},{"id":"S013","d":"Fisheries","c":"Environmental","m":"ETP and wildlife species","s":"FAO","p":"","w":"","t":"Public automated","f":"Bulk CSV (FishStat); FIRMS fact sheets on the web","g":"Country x FAO area x species; some stocks","u":"Annual","k":"CC BY 4.0","n":"Production volumes and regional status, not JI-scale stock status","l":"https://www.fao.org/fishery/static/Data/"},{"id":"S014","d":"Fisheries","c":"Environmental","m":"ETP and wildlife species","s":"Local fisheries government websites","p":"","w":"","t":"Public manual","f":"PDF reports and web pages","g":"Stock unit or fishery","u":"Depends on agency; annual to every 3-5 years","k":"Free","n":"Primary source for most assessments; e.g. SUBPESCA status report (Chile)","l":"https://www.subpesca.cl/portal/publicaciones/Publicaciones/Cuentas-Publicas/Cuenta-Publica-de-Estado-de-Recursos/"},{"id":"S015","d":"Fisheries","c":"Environmental","m":"ETP and wildlife species","s":"RFMOs","p":"","w":"","t":"Public manual","f":"CSV catch and effort extracts; PDF reports","g":"Flag x area","u":"Quarterly or annual","k":"Public-domain extracts; observer data confidential","n":"Relevant where stocks are RFMO-managed, e.g. SPRFMO","l":"https://www.sprfmo.int/fisheries/data-2/catch-information"},{"id":"S016","d":"Fisheries","c":"Environmental","m":"ETP and wildlife species","s":"MSC assessments","p":"Yes","w":"Third-party assessed against the industry benchmark (MSC Principle 2). Certified fisheries only; FisheryProgress baselines cover FIPs.","t":"Public manual","f":"PDF reports; conditions log as CSV","g":"Unit of certification","u":"5-year certificate, annual surveillance","k":"Free to read; certificate-status API GBP 200 a year","n":"Third-party assessed; certified fisheries only","l":"https://fisheries.msc.org"},{"id":"S017","d":"Fisheries","c":"Environmental","m":"ETP and wildlife species","s":"CSI Responsible Fisheries Management reports","p":"","w":"","t":"Public manual","f":"PDF reports","g":"Fishery","u":"Annual surveillance","k":"Free","n":"Covers about 10 fisheries, all US","l":"https://www.csicertified.org/certified-fishery-species/"},{"id":"S018","d":"Fisheries","c":"Environmental","m":"ETP and wildlife species","s":"SFP FishSource (website)","p":"","w":"","t":"Public manual","f":"Web profiles","g":"Stock and fishery","u":"Varies by profile","k":"Free to view","n":"Same content as the API, read by hand","l":"https://www.fishsource.org"},{"id":"S019","d":"Fisheries","c":"Environmental","m":"ETP and wildlife species","s":"ISSF","p":"","w":"","t":"Public manual","f":"PDF report","g":"Tuna stock (23 stocks)","u":"About annual","k":"Free","n":"Tuna only","l":"https://www.iss-foundation.org"},{"id":"S020","d":"Fisheries","c":"Environmental","m":"ETP and wildlife species","s":"FisheryProgress.org","p":"","w":"","t":"Public manual","f":"Web profiles; no API or export","g":"FIP","u":"Progress reports every 6 months","k":"Free to view; reuse via FishChoice","n":"FIPs upload baseline and updated assessments","l":"https://fisheryprogress.org"},{"id":"S021","d":"Fisheries","c":"Environmental","m":"ETP and wildlife species","s":"MBA Seafood Watch reports","p":"","w":"","t":"Paid or agreement","f":"PDF reports","g":"Species x region x gear","u":"Infrequent, over 5 years","k":"Free to read; republishing needs written permission","n":"No API","l":"https://www.seafoodwatch.org"},{"id":"S022","d":"Fisheries","c":"Environmental","m":"ETP and wildlife species","s":"Fair Trade assessments","p":"","w":"","t":"Paid or agreement","f":"Certificates as PDF; assessments not published","g":"Fishery","u":"Annual audit","k":"Request from Fair Trade USA or the certification body","n":"","l":"https://www.scsglobalservices.com/certified-clients/fair-trade-usa-certificates"},{"id":"S023","d":"Fisheries","c":"Environmental","m":"ETP and wildlife species","s":"Ocean Outcomes triple bottom line assessments","p":"","w":"","t":"Paid or agreement","f":"No published dataset","g":"Fishery","u":"Unknown","k":"Request from Ocean Outcomes","n":"","l":"https://oceanoutcomes.org/what-we-do/small-scale-fisheries/"},{"id":"S024","d":"Fisheries","c":"Environmental","m":"ETP and wildlife species","s":"SFP FishSource (API)","p":"","w":"","t":"Paid or agreement","f":"API v6, credentials required","g":"Stock, fishery, FIP","u":"Varies by profile","k":"Data agreement with SFP, a project partner","n":"Machine-readable; scores trace to government assessments","l":"https://www.fishsource.org/apipie"},{"id":"S025","d":"Fisheries","c":"Environmental","m":"Habitat impacts","s":"FAO","p":"","w":"","t":"Public automated","f":"Bulk CSV (FishStat); FIRMS fact sheets on the web","g":"Country x FAO area x species; some stocks","u":"Annual","k":"CC BY 4.0","n":"Production volumes and regional status, not JI-scale stock status","l":"https://www.fao.org/fishery/static/Data/"},{"id":"S026","d":"Fisheries","c":"Environmental","m":"Habitat impacts","s":"Local fisheries government websites","p":"","w":"","t":"Public manual","f":"PDF reports and web pages","g":"Stock unit or fishery","u":"Depends on agency; annual to every 3-5 years","k":"Free","n":"Primary source for most assessments; e.g. SUBPESCA status report (Chile)","l":"https://www.subpesca.cl/portal/publicaciones/Publicaciones/Cuentas-Publicas/Cuenta-Publica-de-Estado-de-Recursos/"},{"id":"S027","d":"Fisheries","c":"Environmental","m":"Habitat impacts","s":"RFMOs","p":"","w":"","t":"Public manual","f":"CSV catch and effort extracts; PDF reports","g":"Flag x area","u":"Quarterly or annual","k":"Public-domain extracts; observer data confidential","n":"Relevant where stocks are RFMO-managed, e.g. SPRFMO","l":"https://www.sprfmo.int/fisheries/data-2/catch-information"},{"id":"S028","d":"Fisheries","c":"Environmental","m":"Habitat impacts","s":"MSC assessments","p":"Yes","w":"Third-party assessed against MSC Principle 2. Certified fisheries only; FisheryProgress baselines cover FIPs.","t":"Public manual","f":"PDF reports; conditions log as CSV","g":"Unit of certification","u":"5-year certificate, annual surveillance","k":"Free to read; certificate-status API GBP 200 a year","n":"Third-party assessed; certified fisheries only","l":"https://fisheries.msc.org"},{"id":"S029","d":"Fisheries","c":"Environmental","m":"Habitat impacts","s":"CSI Responsible Fisheries Management reports","p":"","w":"","t":"Public manual","f":"PDF reports","g":"Fishery","u":"Annual surveillance","k":"Free","n":"Covers about 10 fisheries, all US","l":"https://www.csicertified.org/certified-fishery-species/"},{"id":"S030","d":"Fisheries","c":"Environmental","m":"Habitat impacts","s":"SFP FishSource (website)","p":"","w":"","t":"Public manual","f":"Web profiles","g":"Stock and fishery","u":"Varies by profile","k":"Free to view","n":"Same content as the API, read by hand","l":"https://www.fishsource.org"},{"id":"S031","d":"Fisheries","c":"Environmental","m":"Habitat impacts","s":"ISSF","p":"","w":"","t":"Public manual","f":"PDF report","g":"Tuna stock (23 stocks)","u":"About annual","k":"Free","n":"Tuna only","l":"https://www.iss-foundation.org"},{"id":"S032","d":"Fisheries","c":"Environmental","m":"Habitat impacts","s":"FisheryProgress.org","p":"","w":"","t":"Public manual","f":"Web profiles; no API or export","g":"FIP","u":"Progress reports every 6 months","k":"Free to view; reuse via FishChoice","n":"FIPs upload baseline and updated assessments","l":"https://fisheryprogress.org"},{"id":"S033","d":"Fisheries","c":"Environmental","m":"Habitat impacts","s":"MBA Seafood Watch reports","p":"","w":"","t":"Paid or agreement","f":"PDF reports","g":"Species x region x gear","u":"Infrequent, over 5 years","k":"Free to read; republishing needs written permission","n":"No API","l":"https://www.seafoodwatch.org"},{"id":"S034","d":"Fisheries","c":"Environmental","m":"Habitat impacts","s":"Fair Trade assessments","p":"","w":"","t":"Paid or agreement","f":"Certificates as PDF; assessments not published","g":"Fishery","u":"Annual audit","k":"Request from Fair Trade USA or the certification body","n":"","l":"https://www.scsglobalservices.com/certified-clients/fair-trade-usa-certificates"},{"id":"S035","d":"Fisheries","c":"Environmental","m":"Habitat impacts","s":"Ocean Outcomes triple bottom line assessments","p":"","w":"","t":"Paid or agreement","f":"No published dataset","g":"Fishery","u":"Unknown","k":"Request from Ocean Outcomes","n":"","l":"https://oceanoutcomes.org/what-we-do/small-scale-fisheries/"},{"id":"S036","d":"Fisheries","c":"Environmental","m":"Habitat impacts","s":"SFP FishSource (API)","p":"","w":"","t":"Paid or agreement","f":"API v6, credentials required","g":"Stock, fishery, FIP","u":"Varies by profile","k":"Data agreement with SFP, a project partner","n":"Machine-readable; scores trace to government assessments","l":"https://www.fishsource.org/apipie"},{"id":"S037","d":"Fisheries","c":"Environmental","m":"Fisheries management","s":"FAO","p":"","w":"","t":"Public automated","f":"Bulk CSV (FishStat); FIRMS fact sheets on the web","g":"Country x FAO area x species; some stocks","u":"Annual","k":"CC BY 4.0","n":"Production volumes and regional status, not JI-scale stock status","l":"https://www.fao.org/fishery/static/Data/"},{"id":"S038","d":"Fisheries","c":"Environmental","m":"Fisheries management","s":"Local fisheries government websites","p":"","w":"","t":"Public manual","f":"PDF reports and web pages","g":"Stock unit or fishery","u":"Depends on agency; annual to every 3-5 years","k":"Free","n":"Primary source for most assessments; e.g. SUBPESCA status report (Chile)","l":"https://www.subpesca.cl/portal/publicaciones/Publicaciones/Cuentas-Publicas/Cuenta-Publica-de-Estado-de-Recursos/"},{"id":"S039","d":"Fisheries","c":"Environmental","m":"Fisheries management","s":"RFMOs","p":"","w":"","t":"Public manual","f":"CSV catch and effort extracts; PDF reports","g":"Flag x area","u":"Quarterly or annual","k":"Public-domain extracts; observer data confidential","n":"Relevant where stocks are RFMO-managed, e.g. SPRFMO","l":"https://www.sprfmo.int/fisheries/data-2/catch-information"},{"id":"S040","d":"Fisheries","c":"Environmental","m":"Fisheries management","s":"MSC assessments","p":"","w":"","t":"Public manual","f":"PDF reports; conditions log as CSV","g":"Unit of certification","u":"5-year certificate, annual surveillance","k":"Free to read; certificate-status API GBP 200 a year","n":"Third-party assessed; certified fisheries only","l":"https://fisheries.msc.org"},{"id":"S041","d":"Fisheries","c":"Environmental","m":"Fisheries management","s":"CSI Responsible Fisheries Management reports","p":"","w":"","t":"Public manual","f":"PDF reports","g":"Fishery","u":"Annual surveillance","k":"Free","n":"Covers about 10 fisheries, all US","l":"https://www.csicertified.org/certified-fishery-species/"},{"id":"S042","d":"Fisheries","c":"Environmental","m":"Fisheries management","s":"SFP FishSource (website)","p":"","w":"","t":"Public manual","f":"Web profiles","g":"Stock and fishery","u":"Varies by profile","k":"Free to view","n":"Same content as the API, read by hand","l":"https://www.fishsource.org"},{"id":"S043","d":"Fisheries","c":"Environmental","m":"Fisheries management","s":"ISSF","p":"","w":"","t":"Public manual","f":"PDF report","g":"Tuna stock (23 stocks)","u":"About annual","k":"Free","n":"Tuna only","l":"https://www.iss-foundation.org"},{"id":"S044","d":"Fisheries","c":"Environmental","m":"Fisheries management","s":"FisheryProgress.org","p":"","w":"","t":"Public manual","f":"Web profiles; no API or export","g":"FIP","u":"Progress reports every 6 months","k":"Free to view; reuse via FishChoice","n":"FIPs upload baseline and updated assessments","l":"https://fisheryprogress.org"},{"id":"S045","d":"Fisheries","c":"Environmental","m":"Fisheries management","s":"MBA Seafood Watch reports","p":"","w":"","t":"Paid or agreement","f":"PDF reports","g":"Species x region x gear","u":"Infrequent, over 5 years","k":"Free to read; republishing needs written permission","n":"No API","l":"https://www.seafoodwatch.org"},{"id":"S046","d":"Fisheries","c":"Environmental","m":"Fisheries management","s":"Fair Trade assessments","p":"","w":"","t":"Paid or agreement","f":"Certificates as PDF; assessments not published","g":"Fishery","u":"Annual audit","k":"Request from Fair Trade USA or the certification body","n":"","l":"https://www.scsglobalservices.com/certified-clients/fair-trade-usa-certificates"},{"id":"S047","d":"Fisheries","c":"Environmental","m":"Fisheries management","s":"Ocean Outcomes triple bottom line assessments","p":"","w":"","t":"Paid or agreement","f":"No published dataset","g":"Fishery","u":"Unknown","k":"Request from Ocean Outcomes","n":"","l":"https://oceanoutcomes.org/what-we-do/small-scale-fisheries/"},{"id":"S048","d":"Fisheries","c":"Environmental","m":"Fisheries management","s":"SFP FishSource (API)","p":"Yes","w":"FishSource management quality scores, machine-readable, consistent across countries.","t":"Paid or agreement","f":"API v6, credentials required","g":"Stock, fishery, FIP","u":"Varies by profile","k":"Data agreement with SFP, a project partner","n":"Machine-readable; scores trace to government assessments","l":"https://www.fishsource.org/apipie"},{"id":"S049","d":"Fisheries","c":"Social","m":"Forced and bonded labour, trafficking and fair recruitment","s":"FisheryProgress.org (FIPs using the SRA)","p":"","w":"","t":"Public manual","f":"Web profiles","g":"FIP","u":"Every 6 months","k":"Free to view","n":"FIPs that have run all or part of the SRA","l":"https://fisheryprogress.org"},{"id":"S050","d":"Fisheries","c":"Social","m":"Forced and bonded labour, trafficking and fair recruitment","s":"Certification and Ratings Collaboration human rights tool","p":"Yes","w":"Public, built from major publications on forced labour and trafficking. Country level; confirm locally through the SRA.","t":"Public manual","f":"Web tool","g":"Country","u":"Periodic","k":"Free to view","n":"Draws on public information and major publications on forced labour, child labour and trafficking","l":"https://certificationandratings.org"},{"id":"S051","d":"Fisheries","c":"Social","m":"Forced and bonded labour, trafficking and fair recruitment","s":"LRQA","p":"","w":"","t":"Paid or agreement","f":"Subscriber platform and API","g":"Supplier, country","u":"Ongoing","k":"Paid; may be the largest source but the most expensive","n":"Public and private data","l":"https://www.lrqa.com/en/eiq/"},{"id":"S052","d":"Fisheries","c":"Social","m":"Forced and bonded labour, trafficking and fair recruitment","s":"SRA results (initiative baseline)","p":"","w":"","t":"Collected from initiative","f":"No repository; held by each JI or FIP","g":"Fishery or farm","u":"Baseline, then at least annual progress","k":"Tool is free; results come from the initiative","n":"No database of SRA or basic labour rights data exists. SRA guidance on public sources due end of 2026; CI can share the draft","l":"https://riseseafood.org/social-responsibility-assessment/"},{"id":"S053","d":"Fisheries","c":"Social","m":"Child labour and protection of young workers","s":"FisheryProgress.org (FIPs using the SRA)","p":"","w":"","t":"Public manual","f":"Web profiles","g":"FIP","u":"Every 6 months","k":"Free to view","n":"FIPs that have run all or part of the SRA","l":"https://fisheryprogress.org"},{"id":"S054","d":"Fisheries","c":"Social","m":"Child labour and protection of young workers","s":"Certification and Ratings Collaboration human rights tool","p":"Yes","w":"Public, built from major publications on child labour. Country level; confirm locally through the SRA.","t":"Public manual","f":"Web tool","g":"Country","u":"Periodic","k":"Free to view","n":"Draws on public information and major publications on forced labour, child labour and trafficking","l":"https://certificationandratings.org"},{"id":"S055","d":"Fisheries","c":"Social","m":"Child labour and protection of young workers","s":"LRQA","p":"","w":"","t":"Paid or agreement","f":"Subscriber platform and API","g":"Supplier, country","u":"Ongoing","k":"Paid; may be the largest source but the most expensive","n":"Public and private data","l":"https://www.lrqa.com/en/eiq/"},{"id":"S056","d":"Fisheries","c":"Social","m":"Child labour and protection of young workers","s":"SRA results (initiative baseline)","p":"","w":"","t":"Collected from initiative","f":"No repository; held by each JI or FIP","g":"Fishery or farm","u":"Baseline, then at least annual progress","k":"Tool is free; results come from the initiative","n":"No database of SRA or basic labour rights data exists. SRA guidance on public sources due end of 2026; CI can share the draft","l":"https://riseseafood.org/social-responsibility-assessment/"},{"id":"S057","d":"Fisheries","c":"Social","m":"Wages, benefits and income security","s":"FisheryProgress.org (FIPs using the SRA)","p":"Yes","w":"Public, FIP-level SRA results updated every 6 months.","t":"Public manual","f":"Web profiles","g":"FIP","u":"Every 6 months","k":"Free to view","n":"FIPs that have run all or part of the SRA","l":"https://fisheryprogress.org"},{"id":"S058","d":"Fisheries","c":"Social","m":"Wages, benefits and income security","s":"LRQA","p":"","w":"","t":"Paid or agreement","f":"Subscriber platform and API","g":"Supplier, country","u":"Ongoing","k":"Paid; may be the largest source but the most expensive","n":"Public and private data","l":"https://www.lrqa.com/en/eiq/"},{"id":"S059","d":"Fisheries","c":"Social","m":"Wages, benefits and income security","s":"SRA results (initiative baseline)","p":"","w":"","t":"Collected from initiative","f":"No repository; held by each JI or FIP","g":"Fishery or farm","u":"Baseline, then at least annual progress","k":"Tool is free; results come from the initiative","n":"No database of SRA or basic labour rights data exists. SRA guidance on public sources due end of 2026; CI can share the draft","l":"https://riseseafood.org/social-responsibility-assessment/"},{"id":"S060","d":"Fisheries","c":"Social","m":"Working conditions, grievance and remedy","s":"FisheryProgress.org (FIPs using the SRA)","p":"Yes","w":"Public, FIP-level SRA results updated every 6 months.","t":"Public manual","f":"Web profiles","g":"FIP","u":"Every 6 months","k":"Free to view","n":"FIPs that have run all or part of the SRA","l":"https://fisheryprogress.org"},{"id":"S061","d":"Fisheries","c":"Social","m":"Working conditions, grievance and remedy","s":"LRQA","p":"","w":"","t":"Paid or agreement","f":"Subscriber platform and API","g":"Supplier, country","u":"Ongoing","k":"Paid; may be the largest source but the most expensive","n":"Public and private data","l":"https://www.lrqa.com/en/eiq/"},{"id":"S062","d":"Fisheries","c":"Social","m":"Working conditions, grievance and remedy","s":"SRA results (initiative baseline)","p":"","w":"","t":"Collected from initiative","f":"No repository; held by each JI or FIP","g":"Fishery or farm","u":"Baseline, then at least annual progress","k":"Tool is free; results come from the initiative","n":"No database of SRA or basic labour rights data exists. SRA guidance on public sources due end of 2026; CI can share the draft","l":"https://riseseafood.org/social-responsibility-assessment/"},{"id":"S063","d":"Fisheries","c":"Social","m":"Occupational health and safety, worker housing","s":"FisheryProgress.org (FIPs using the SRA)","p":"Yes","w":"Public, FIP-level SRA results updated every 6 months.","t":"Public manual","f":"Web profiles","g":"FIP","u":"Every 6 months","k":"Free to view","n":"FIPs that have run all or part of the SRA","l":"https://fisheryprogress.org"},{"id":"S064","d":"Fisheries","c":"Social","m":"Occupational health and safety, worker housing","s":"LRQA","p":"","w":"","t":"Paid or agreement","f":"Subscriber platform and API","g":"Supplier, country","u":"Ongoing","k":"Paid; may be the largest source but the most expensive","n":"Public and private data","l":"https://www.lrqa.com/en/eiq/"},{"id":"S065","d":"Fisheries","c":"Social","m":"Occupational health and safety, worker housing","s":"SRA results (initiative baseline)","p":"","w":"","t":"Collected from initiative","f":"No repository; held by each JI or FIP","g":"Fishery or farm","u":"Baseline, then at least annual progress","k":"Tool is free; results come from the initiative","n":"No database of SRA or basic labour rights data exists. SRA guidance on public sources due end of 2026; CI can share the draft","l":"https://riseseafood.org/social-responsibility-assessment/"},{"id":"S066","d":"Fisheries","c":"Social","m":"Community security and rights","s":"UN country-level indicators","p":"Yes","w":"Automated through the UN SDG API. Country level only.","t":"Public automated","f":"UN SDG Global Database API","g":"Country","u":"Annual","k":"Free","n":"Food security and access to education and healthcare; country level only","l":"https://unstats.un.org/sdgs/UNSDGAPIV5/swagger/index.html"},{"id":"S067","d":"Fisheries","c":"Social","m":"Community security and rights","s":"FisheryProgress.org (FIPs using the SRA)","p":"","w":"","t":"Public manual","f":"Web profiles","g":"FIP","u":"Every 6 months","k":"Free to view","n":"FIPs that have run all or part of the SRA","l":"https://fisheryprogress.org"},{"id":"S068","d":"Fisheries","c":"Social","m":"Community security and rights","s":"LRQA","p":"","w":"","t":"Paid or agreement","f":"Subscriber platform and API","g":"Supplier, country","u":"Ongoing","k":"Paid; may be the largest source but the most expensive","n":"Public and private data","l":"https://www.lrqa.com/en/eiq/"},{"id":"S069","d":"Fisheries","c":"Social","m":"Community security and rights","s":"SRA results (initiative baseline)","p":"","w":"","t":"Collected from initiative","f":"No repository; held by each JI or FIP","g":"Fishery or farm","u":"Baseline, then at least annual progress","k":"Tool is free; results come from the initiative","n":"No database of SRA or basic labour rights data exists. SRA guidance on public sources due end of 2026; CI can share the draft","l":"https://riseseafood.org/social-responsibility-assessment/"},{"id":"S070","d":"Fisheries","c":"JI maturity","m":"Scale","s":"Initiative self-report against ISEAL Core Criteria","p":"Yes","w":"The only source; WWF asks for manual updates every 6 months.","t":"Collected from initiative","f":"Self-report against the framework","g":"Initiative","u":"Every 6 months, updated manually","k":"Free framework","n":"ISEAL Core Criteria for mature landscape initiatives","l":"https://isealalliance.org/what-we-do/sustainability-issues/climate-biodiversity-and-nature/core-criteria-mature-landscape"},{"id":"S071","d":"Fisheries","c":"JI maturity","m":"Multi-stakeholder governance","s":"Initiative self-report against ISEAL Core Criteria","p":"Yes","w":"The only source; WWF asks for manual updates every 6 months.","t":"Collected from initiative","f":"Self-report against the framework","g":"Initiative","u":"Every 6 months, updated manually","k":"Free framework","n":"ISEAL Core Criteria for mature landscape initiatives","l":"https://isealalliance.org/what-we-do/sustainability-issues/climate-biodiversity-and-nature/core-criteria-mature-landscape"},{"id":"S072","d":"Fisheries","c":"JI maturity","m":"Collective goals and actions","s":"Initiative self-report against ISEAL Core Criteria","p":"Yes","w":"The only source; WWF asks for manual updates every 6 months.","t":"Collected from initiative","f":"Self-report against the framework","g":"Initiative","u":"Every 6 months, updated manually","k":"Free framework","n":"ISEAL Core Criteria for mature landscape initiatives","l":"https://isealalliance.org/what-we-do/sustainability-issues/climate-biodiversity-and-nature/core-criteria-mature-landscape"},{"id":"S073","d":"Fisheries","c":"JI maturity","m":"Collective monitoring","s":"Initiative self-report against ISEAL Core Criteria","p":"Yes","w":"The only source; WWF asks for manual updates every 6 months.","t":"Collected from initiative","f":"Self-report against the framework","g":"Initiative","u":"Every 6 months, updated manually","k":"Free framework","n":"ISEAL Core Criteria for mature landscape initiatives","l":"https://isealalliance.org/what-we-do/sustainability-issues/climate-biodiversity-and-nature/core-criteria-mature-landscape"},{"id":"S074","d":"Aquaculture","c":"Environmental","m":"Feed sourcing and footprint","s":"ASC Find a Feedmill audits","p":"Yes","w":"Public, third-party audited GHG calculation under the ASC Feed Standard.","t":"Public manual","f":"Audit reports as PDF","g":"Feed mill","u":"3-year certificate, annual surveillance","k":"Free to view","n":"Feed Standard Section B GHG calculation","l":"https://asc-aqua.org/producers/get-certified-feed-mill/"},{"id":"S075","d":"Aquaculture","c":"Environmental","m":"Feed sourcing and footprint","s":"ASC GHG calculators","p":"","w":"","t":"Paid or agreement","f":"Held by ASC","g":"Farm or feed mill","u":"Unknown","k":"Not public; request from ASC","n":"","l":"https://programme-centre.asc-aqua.org/data-reporting/"},{"id":"S076","d":"Aquaculture","c":"Environmental","m":"Feed efficiency (FCR)","s":"ASC Find a Farm audits","p":"Yes","w":"Public, third-party audited FCR at farm level.","t":"Public manual","f":"Farm list exports to CSV; audit reports as PDF","g":"Farm","u":"3-year certificate, annual surveillance","k":"Free to view; formal data requests via ASC","n":"Third-party audited; certified farms only","l":"https://asc-aqua.org/find-a-farm/"},{"id":"S077","d":"Aquaculture","c":"Environmental","m":"Feed efficiency (FCR)","s":"Feed company sustainability reports","p":"","w":"","t":"Public manual","f":"PDF reports","g":"Company","u":"Generally annual","k":"Free","n":"Company-level, not area-level","l":""},{"id":"S078","d":"Aquaculture","c":"Environmental","m":"Feed efficiency (FCR)","s":"BAP audits","p":"","w":"","t":"Paid or agreement","f":"Not public","g":"Facility","u":"Annual","k":"Request from Global Seafood Alliance","n":"","l":"https://www.bapcertification.org/find-certified-facilities/"},{"id":"S079","d":"Aquaculture","c":"Environmental","m":"Feed efficiency (FCR)","s":"GlobalGAP audits","p":"","w":"","t":"Paid or agreement","f":"Not public","g":"Farm","u":"Annual","k":"Request from GLOBALG.A.P.","n":"","l":"https://www.globalgap.org/supply-chain-portal/"},{"id":"S080","d":"Aquaculture","c":"Environmental","m":"Feed efficiency (FCR)","s":"MBA Seafood Watch reports","p":"Context","w":"National eFCR and feed assessment, including an ASC survey of Situbondo farms (May 2025).","t":"Paid or agreement","f":"PDF reports","g":"National","u":"Infrequent, over 5 years","k":"Free to read; republishing needs written permission","n":"","l":"https://www.seafoodwatch.org"},{"id":"S081","d":"Aquaculture","c":"Environmental","m":"Feed efficiency (FCR)","s":"MBA Verification Platform","p":"","w":"","t":"Paid or agreement","f":"Data held by the Aquarium","g":"Any scale","u":"On demand","k":"Fee","n":"","l":"https://www.montereybayaquarium.org"},{"id":"S082","d":"Aquaculture","c":"Environmental","m":"Habitat and farm siting","s":"Global Mangrove Watch","p":"Yes","w":"Automated, open licence, area scale, widely used. Coastal systems only.","t":"Public automated","f":"Bulk rasters; country-level API","g":"Global, national, local","u":"Annual to infrequent by layer","k":"CC BY 4.0","n":"Extent, net change, protection, biomass, emissions mitigation","l":"https://zenodo.org/records/12756047"},{"id":"S083","d":"Aquaculture","c":"Environmental","m":"Habitat and farm siting","s":"Global Forest Watch","p":"","w":"","t":"Public automated","f":"Data API, free key","g":"Global to sub-region","u":"About every 5 years","k":"Per dataset","n":"Land cover and CO2 emissions of coastal regions","l":"https://data-api.globalforestwatch.org"},{"id":"S084","d":"Aquaculture","c":"Environmental","m":"Habitat and farm siting","s":"ASC Find a Farm audits","p":"","w":"","t":"Public manual","f":"Farm list exports to CSV; audit reports as PDF","g":"Farm","u":"3-year certificate, annual surveillance","k":"Free to view; formal data requests via ASC","n":"Third-party audited; certified farms only","l":"https://asc-aqua.org/find-a-farm/"},{"id":"S085","d":"Aquaculture","c":"Environmental","m":"Habitat and farm siting","s":"BAP audits","p":"","w":"","t":"Paid or agreement","f":"Not public","g":"Facility","u":"Annual","k":"Request from Global Seafood Alliance","n":"","l":"https://www.bapcertification.org/find-certified-facilities/"},{"id":"S086","d":"Aquaculture","c":"Environmental","m":"Habitat and farm siting","s":"GlobalGAP audits","p":"","w":"","t":"Paid or agreement","f":"Not public","g":"Farm","u":"Annual","k":"Request from GLOBALG.A.P.","n":"","l":"https://www.globalgap.org/supply-chain-portal/"},{"id":"S087","d":"Aquaculture","c":"Environmental","m":"Habitat and farm siting","s":"MBA Seafood Watch reports","p":"Context","w":"Province land-cover change figures for East Java (Clark Labs, 1999 to 2022) in the May 2025 report.","t":"Paid or agreement","f":"PDF reports","g":"National","u":"Infrequent, over 5 years","k":"Free to read; republishing needs written permission","n":"","l":"https://www.seafoodwatch.org"},{"id":"S088","d":"Aquaculture","c":"Environmental","m":"Habitat and farm siting","s":"MBA Verification Platform","p":"","w":"","t":"Paid or agreement","f":"Data held by the Aquarium","g":"Any scale","u":"On demand","k":"Fee","n":"","l":"https://www.montereybayaquarium.org"},{"id":"S089","d":"Aquaculture","c":"Environmental","m":"Habitat and farm siting","s":"SFP FishSource aquaculture habitat score (planned)","p":"","w":"","t":"Paid or agreement","f":"Not yet published","g":"Province or state","u":"Every 2-3 years","k":"Expected late 2027 or 2028","n":"","l":"https://www.fishsource.org"},{"id":"S090","d":"Aquaculture","c":"Environmental","m":"Water quality (effluent)","s":"ASC Find a Farm audits","p":"Yes","w":"Public, third-party audited effluent checks at farm level, refreshed every audit. Switched 14 Oct 2026: the FishSource province score is login-gated and its public version uses 2018 data.","t":"Public manual","f":"Farm list exports to CSV; audit reports as PDF","g":"Farm","u":"3-year certificate, annual surveillance","k":"Free to view; formal data requests via ASC","n":"Third-party audited; certified farms only","l":"https://asc-aqua.org/find-a-farm/"},{"id":"S091","d":"Aquaculture","c":"Environmental","m":"Water quality (effluent)","s":"SFP FishSource aquaculture profiles","p":"","w":"Province layer. Use once SFP grants access; the public version uses 2018 data.","t":"Public manual","f":"Web profiles; API via SFP agreement","g":"Province or state","u":"Every 2-3 years","k":"Free to view","n":"Overall score and four subscores","l":"https://www.fishsource.org"},{"id":"S092","d":"Aquaculture","c":"Environmental","m":"Water quality (effluent)","s":"MBA Seafood Watch reports","p":"Context","w":"National effluent assessment with Banyuwangi notes (May 2025). Free to read; republishing needs permission.","t":"Paid or agreement","f":"PDF reports","g":"National","u":"Infrequent, over 5 years","k":"Free to read; republishing needs written permission","n":"","l":"https://www.seafoodwatch.org"},{"id":"S093","d":"Aquaculture","c":"Environmental","m":"Water quality (effluent)","s":"MBA Verification Platform","p":"","w":"","t":"Paid or agreement","f":"Data held by the Aquarium","g":"Any scale","u":"On demand","k":"Fee","n":"","l":"https://www.montereybayaquarium.org"},{"id":"S094","d":"Aquaculture","c":"Environmental","m":"Disease and parasite outbreaks","s":"WOAH WAHIS","p":"","w":"","t":"Public manual","f":"Web database; extracts on request","g":"National or state, event level","u":"At least annual","k":"Free; no official public API","n":"Internationally notifiable diseases","l":"https://www.woah.org/en/what-we-do/animal-health-and-welfare/disease-data-collection/world-animal-health-information-system/"},{"id":"S095","d":"Aquaculture","c":"Environmental","m":"Disease and parasite outbreaks","s":"NACA quarterly disease reports","p":"","w":"","t":"Public manual","f":"PDF reports","g":"National","u":"Quarterly","k":"Free","n":"Asia-Pacific only","l":"https://enaca.org/?id=8"},{"id":"S096","d":"Aquaculture","c":"Environmental","m":"Disease and parasite outbreaks","s":"ASC Find a Farm audits","p":"Yes","w":"Public, third-party audited survival, seed testing and disease records at farm level. Switched 14 Oct 2026 for recency.","t":"Public manual","f":"Farm list exports to CSV; audit reports as PDF","g":"Farm","u":"3-year certificate, annual surveillance","k":"Free to view; formal data requests via ASC","n":"Third-party audited; certified farms only","l":"https://asc-aqua.org/find-a-farm/"},{"id":"S097","d":"Aquaculture","c":"Environmental","m":"Disease and parasite outbreaks","s":"SFP FishSource aquaculture profiles","p":"","w":"Province layer. Use once SFP grants access; WOAH WAHIS remains the national record.","t":"Public manual","f":"Web profiles; API via SFP agreement","g":"Province or state","u":"Every 2-3 years","k":"Free to view","n":"Overall score and four subscores","l":"https://www.fishsource.org"},{"id":"S098","d":"Aquaculture","c":"Environmental","m":"Disease and parasite outbreaks","s":"BAP audits","p":"","w":"","t":"Paid or agreement","f":"Not public","g":"Facility","u":"Annual","k":"Request from Global Seafood Alliance","n":"","l":"https://www.bapcertification.org/find-certified-facilities/"},{"id":"S099","d":"Aquaculture","c":"Environmental","m":"Disease and parasite outbreaks","s":"GlobalGAP audits","p":"","w":"","t":"Paid or agreement","f":"Not public","g":"Farm","u":"Annual","k":"Request from GLOBALG.A.P.","n":"","l":"https://www.globalgap.org/supply-chain-portal/"},{"id":"S100","d":"Aquaculture","c":"Environmental","m":"Disease and parasite outbreaks","s":"MBA Seafood Watch reports","p":"Context","w":"National disease assessment citing a Banyuwangi farm survey (May 2025).","t":"Paid or agreement","f":"PDF reports","g":"National","u":"Infrequent, over 5 years","k":"Free to read; republishing needs written permission","n":"","l":"https://www.seafoodwatch.org"},{"id":"S101","d":"Aquaculture","c":"Environmental","m":"Disease and parasite outbreaks","s":"MBA Verification Platform","p":"","w":"","t":"Paid or agreement","f":"Data held by the Aquarium","g":"Any scale","u":"On demand","k":"Fee","n":"","l":"https://www.montereybayaquarium.org"},{"id":"S102","d":"Aquaculture","c":"Environmental","m":"Veterinary treatments","s":"ASC Find a Farm audits","p":"Yes","w":"Public, third-party audited; the only open source of farm treatment records.","t":"Public manual","f":"Farm list exports to CSV; audit reports as PDF","g":"Farm","u":"3-year certificate, annual surveillance","k":"Free to view; formal data requests via ASC","n":"Third-party audited; certified farms only","l":"https://asc-aqua.org/find-a-farm/"},{"id":"S103","d":"Aquaculture","c":"Environmental","m":"Veterinary treatments","s":"BAP audits","p":"","w":"","t":"Paid or agreement","f":"Not public","g":"Facility","u":"Annual","k":"Request from Global Seafood Alliance","n":"","l":"https://www.bapcertification.org/find-certified-facilities/"},{"id":"S104","d":"Aquaculture","c":"Environmental","m":"Veterinary treatments","s":"GlobalGAP audits","p":"","w":"","t":"Paid or agreement","f":"Not public","g":"Farm","u":"Annual","k":"Request from GLOBALG.A.P.","n":"","l":"https://www.globalgap.org/supply-chain-portal/"},{"id":"S105","d":"Aquaculture","c":"Environmental","m":"Veterinary treatments","s":"MBA Seafood Watch reports","p":"Context","w":"National chemicals assessment; reports banned antibiotic residues in Banyuwangi ponds (May 2025).","t":"Paid or agreement","f":"PDF reports","g":"National","u":"Infrequent, over 5 years","k":"Free to read; republishing needs written permission","n":"","l":"https://www.seafoodwatch.org"},{"id":"S106","d":"Aquaculture","c":"Environmental","m":"Veterinary treatments","s":"MBA Verification Platform","p":"","w":"","t":"Paid or agreement","f":"Data held by the Aquarium","g":"Any scale","u":"On demand","k":"Fee","n":"","l":"https://www.montereybayaquarium.org"},{"id":"S107","d":"Aquaculture","c":"Environmental","m":"Climate adaptation and mitigation","s":"Global Mangrove Watch","p":"Yes","w":"Automated mangrove emissions mitigation layer, open licence.","t":"Public automated","f":"Bulk rasters; country-level API","g":"Global, national, local","u":"Annual to infrequent by layer","k":"CC BY 4.0","n":"Extent, net change, protection, biomass, emissions mitigation","l":"https://zenodo.org/records/12756047"},{"id":"S108","d":"Aquaculture","c":"Social","m":"Forced and bonded labour, trafficking and fair recruitment","s":"ASC standard audits (social)","p":"Yes","w":"Public, third-party audited checks on ID retention, recruitment and free movement at farm level. Switched 14 Oct 2026: CRC is country level and its Indonesia evidence centres on fishing fleets.","t":"Public manual","f":"Audit reports as PDF","g":"Farm","u":"3-year certificate, annual surveillance","k":"Free to view","n":"Socio-economic requirements overlap the SRA","l":"https://asc-aqua.org/find-a-farm/"},{"id":"S109","d":"Aquaculture","c":"Social","m":"Forced and bonded labour, trafficking and fair recruitment","s":"Certification and Ratings Collaboration human rights tool","p":"Context","w":"Country screen. Shows national risk the farm audits cannot see.","t":"Public manual","f":"Web tool","g":"Country","u":"Periodic","k":"Free to view","n":"Draws on public information and major publications on forced labour, child labour and trafficking","l":"https://certificationandratings.org"},{"id":"S110","d":"Aquaculture","c":"Social","m":"Forced and bonded labour, trafficking and fair recruitment","s":"LRQA","p":"","w":"","t":"Paid or agreement","f":"Subscriber platform and API","g":"Supplier, country","u":"Ongoing","k":"Paid; may be the largest source but the most expensive","n":"Public and private data","l":"https://www.lrqa.com/en/eiq/"},{"id":"S111","d":"Aquaculture","c":"Social","m":"Forced and bonded labour, trafficking and fair recruitment","s":"SRA results (initiative baseline)","p":"","w":"","t":"Collected from initiative","f":"No repository; held by each JI or FIP","g":"Fishery or farm","u":"Baseline, then at least annual progress","k":"Tool is free; results come from the initiative","n":"No database of SRA or basic labour rights data exists. SRA guidance on public sources due end of 2026; CI can share the draft","l":"https://riseseafood.org/social-responsibility-assessment/"},{"id":"S112","d":"Aquaculture","c":"Social","m":"Child labour and protection of young workers","s":"ASC standard audits (social)","p":"Yes","w":"Public, third-party audited worker ages and young-worker checks at farm level. Switched 14 Oct 2026 for the same reason as forced labour.","t":"Public manual","f":"Audit reports as PDF","g":"Farm","u":"3-year certificate, annual surveillance","k":"Free to view","n":"Socio-economic requirements overlap the SRA","l":"https://asc-aqua.org/find-a-farm/"},{"id":"S113","d":"Aquaculture","c":"Social","m":"Child labour and protection of young workers","s":"Certification and Ratings Collaboration human rights tool","p":"Context","w":"Country screen. Shows national risk the farm audits cannot see.","t":"Public manual","f":"Web tool","g":"Country","u":"Periodic","k":"Free to view","n":"Draws on public information and major publications on forced labour, child labour and trafficking","l":"https://certificationandratings.org"},{"id":"S114","d":"Aquaculture","c":"Social","m":"Child labour and protection of young workers","s":"LRQA","p":"","w":"","t":"Paid or agreement","f":"Subscriber platform and API","g":"Supplier, country","u":"Ongoing","k":"Paid; may be the largest source but the most expensive","n":"Public and private data","l":"https://www.lrqa.com/en/eiq/"},{"id":"S115","d":"Aquaculture","c":"Social","m":"Child labour and protection of young workers","s":"SRA results (initiative baseline)","p":"","w":"","t":"Collected from initiative","f":"No repository; held by each JI or FIP","g":"Fishery or farm","u":"Baseline, then at least annual progress","k":"Tool is free; results come from the initiative","n":"No database of SRA or basic labour rights data exists. SRA guidance on public sources due end of 2026; CI can share the draft","l":"https://riseseafood.org/social-responsibility-assessment/"},{"id":"S116","d":"Aquaculture","c":"Social","m":"Wages, benefits and income security","s":"ASC standard audits (social)","p":"Yes","w":"Public, third-party audited social requirements at farm level.","t":"Public manual","f":"Audit reports as PDF","g":"Farm","u":"3-year certificate, annual surveillance","k":"Free to view","n":"Socio-economic requirements overlap the SRA","l":"https://asc-aqua.org/find-a-farm/"},{"id":"S117","d":"Aquaculture","c":"Social","m":"Wages, benefits and income security","s":"LRQA","p":"","w":"","t":"Paid or agreement","f":"Subscriber platform and API","g":"Supplier, country","u":"Ongoing","k":"Paid; may be the largest source but the most expensive","n":"Public and private data","l":"https://www.lrqa.com/en/eiq/"},{"id":"S118","d":"Aquaculture","c":"Social","m":"Wages, benefits and income security","s":"SRA results (initiative baseline)","p":"","w":"","t":"Collected from initiative","f":"No repository; held by each JI or FIP","g":"Fishery or farm","u":"Baseline, then at least annual progress","k":"Tool is free; results come from the initiative","n":"No database of SRA or basic labour rights data exists. SRA guidance on public sources due end of 2026; CI can share the draft","l":"https://riseseafood.org/social-responsibility-assessment/"},{"id":"S119","d":"Aquaculture","c":"Social","m":"Working conditions, grievance and remedy","s":"ASC standard audits (social)","p":"Yes","w":"Public, third-party audited social requirements at farm level.","t":"Public manual","f":"Audit reports as PDF","g":"Farm","u":"3-year certificate, annual surveillance","k":"Free to view","n":"Socio-economic requirements overlap the SRA","l":"https://asc-aqua.org/find-a-farm/"},{"id":"S120","d":"Aquaculture","c":"Social","m":"Working conditions, grievance and remedy","s":"LRQA","p":"","w":"","t":"Paid or agreement","f":"Subscriber platform and API","g":"Supplier, country","u":"Ongoing","k":"Paid; may be the largest source but the most expensive","n":"Public and private data","l":"https://www.lrqa.com/en/eiq/"},{"id":"S121","d":"Aquaculture","c":"Social","m":"Working conditions, grievance and remedy","s":"SRA results (initiative baseline)","p":"","w":"","t":"Collected from initiative","f":"No repository; held by each JI or FIP","g":"Fishery or farm","u":"Baseline, then at least annual progress","k":"Tool is free; results come from the initiative","n":"No database of SRA or basic labour rights data exists. SRA guidance on public sources due end of 2026; CI can share the draft","l":"https://riseseafood.org/social-responsibility-assessment/"},{"id":"S122","d":"Aquaculture","c":"Social","m":"Occupational health and safety, worker housing","s":"ASC standard audits (social)","p":"Yes","w":"Public, third-party audited social requirements at farm level.","t":"Public manual","f":"Audit reports as PDF","g":"Farm","u":"3-year certificate, annual surveillance","k":"Free to view","n":"Socio-economic requirements overlap the SRA","l":"https://asc-aqua.org/find-a-farm/"},{"id":"S123","d":"Aquaculture","c":"Social","m":"Occupational health and safety, worker housing","s":"LRQA","p":"","w":"","t":"Paid or agreement","f":"Subscriber platform and API","g":"Supplier, country","u":"Ongoing","k":"Paid; may be the largest source but the most expensive","n":"Public and private data","l":"https://www.lrqa.com/en/eiq/"},{"id":"S124","d":"Aquaculture","c":"Social","m":"Occupational health and safety, worker housing","s":"SRA results (initiative baseline)","p":"","w":"","t":"Collected from initiative","f":"No repository; held by each JI or FIP","g":"Fishery or farm","u":"Baseline, then at least annual progress","k":"Tool is free; results come from the initiative","n":"No database of SRA or basic labour rights data exists. SRA guidance on public sources due end of 2026; CI can share the draft","l":"https://riseseafood.org/social-responsibility-assessment/"},{"id":"S125","d":"Aquaculture","c":"Social","m":"Community security and rights","s":"UN country-level indicators","p":"Yes","w":"Automated through the UN SDG API. Country level only.","t":"Public automated","f":"UN SDG Global Database API","g":"Country","u":"Annual","k":"Free","n":"Food security and access to education and healthcare; country level only","l":"https://unstats.un.org/sdgs/UNSDGAPIV5/swagger/index.html"},{"id":"S126","d":"Aquaculture","c":"Social","m":"Community security and rights","s":"ASC standard audits (social)","p":"Context","w":"Farm-level community engagement and grievance records beside country indicators.","t":"Public manual","f":"Audit reports as PDF","g":"Farm","u":"3-year certificate, annual surveillance","k":"Free to view","n":"Socio-economic requirements overlap the SRA","l":"https://asc-aqua.org/find-a-farm/"},{"id":"S127","d":"Aquaculture","c":"Social","m":"Community security and rights","s":"LRQA","p":"","w":"","t":"Paid or agreement","f":"Subscriber platform and API","g":"Supplier, country","u":"Ongoing","k":"Paid; may be the largest source but the most expensive","n":"Public and private data","l":"https://www.lrqa.com/en/eiq/"},{"id":"S128","d":"Aquaculture","c":"Social","m":"Community security and rights","s":"SRA results (initiative baseline)","p":"","w":"","t":"Collected from initiative","f":"No repository; held by each JI or FIP","g":"Fishery or farm","u":"Baseline, then at least annual progress","k":"Tool is free; results come from the initiative","n":"No database of SRA or basic labour rights data exists. SRA guidance on public sources due end of 2026; CI can share the draft","l":"https://riseseafood.org/social-responsibility-assessment/"},{"id":"S129","d":"Aquaculture","c":"JI maturity","m":"Scale","s":"Initiative self-report against ISEAL Core Criteria","p":"Yes","w":"The only source; WWF asks for manual updates every 6 months.","t":"Collected from initiative","f":"Self-report against the framework","g":"Initiative","u":"Every 6 months, updated manually","k":"Free framework","n":"ISEAL Core Criteria for mature landscape initiatives","l":"https://isealalliance.org/what-we-do/sustainability-issues/climate-biodiversity-and-nature/core-criteria-mature-landscape"},{"id":"S130","d":"Aquaculture","c":"JI maturity","m":"Multi-stakeholder governance","s":"Initiative self-report against ISEAL Core Criteria","p":"Yes","w":"The only source; WWF asks for manual updates every 6 months.","t":"Collected from initiative","f":"Self-report against the framework","g":"Initiative","u":"Every 6 months, updated manually","k":"Free framework","n":"ISEAL Core Criteria for mature landscape initiatives","l":"https://isealalliance.org/what-we-do/sustainability-issues/climate-biodiversity-and-nature/core-criteria-mature-landscape"},{"id":"S131","d":"Aquaculture","c":"JI maturity","m":"Collective goals and actions","s":"Initiative self-report against ISEAL Core Criteria","p":"Yes","w":"The only source; WWF asks for manual updates every 6 months.","t":"Collected from initiative","f":"Self-report against the framework","g":"Initiative","u":"Every 6 months, updated manually","k":"Free framework","n":"ISEAL Core Criteria for mature landscape initiatives","l":"https://isealalliance.org/what-we-do/sustainability-issues/climate-biodiversity-and-nature/core-criteria-mature-landscape"},{"id":"S132","d":"Aquaculture","c":"JI maturity","m":"Collective monitoring","s":"Initiative self-report against ISEAL Core Criteria","p":"Yes","w":"The only source; WWF asks for manual updates every 6 months.","t":"Collected from initiative","f":"Self-report against the framework","g":"Initiative","u":"Every 6 months, updated manually","k":"Free framework","n":"ISEAL Core Criteria for mature landscape initiatives","l":"https://isealalliance.org/what-we-do/sustainability-issues/climate-biodiversity-and-nature/core-criteria-mature-landscape"},{"id":"S133","d":"Aquaculture","c":"Environmental","m":"Feed sourcing and footprint","s":"MBA Seafood Watch reports","p":"Context","w":"National feed footprint estimate (May 2025). No in-scope certified feed mill yet.","t":"Paid or agreement","f":"PDF reports","g":"National","u":"Infrequent, over 5 years","k":"Free to read; republishing needs written permission","n":"Added 14 Oct 2026: report 977 estimates the national feed footprint (kg CO2-eq per t of feed).","l":"https://www.seafoodwatch.org"}];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('jib:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('jib:'+k,JSON.stringify(v))}catch(e){}}};
+const eur=n=>'€'+Math.round(n).toLocaleString('en-US');
+const ICON={
+ flow:'<svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6c6 0 4 6 10 6M7 18c6 0 4-6 10-6"/></svg>',
+ people:'<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.500 6 5"/></svg>',
+ source:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.700 3 3 7 3s7-1.300 7-3V6M5 12v6c0 1.700 3 3 7 3s7-1.300 7-3v-6"/></svg>',
+ build:'<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>',
+ proto:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M7 13h4M7 15.500h7"/></svg>',
+ plan:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M12 9v12M4 15h8"/></svg>',
+ play:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l6-3.500z"/></svg>'
+};
+const TABS=[['start','Start'],['data-flow','How data moves'],['pilot-model','Pilot model'],['perspectives','Stakeholder perspectives'],['sources','Source planner'],['build','Features and price'],['prototype','Portal prototype'],['plan','Business plan']];
+
+/* ---------- content from the report ---------- */
+const PAINS=[
+ {t:'Same information, many requests',h:'Suppliers and implementers report the same information to multiple parties.',b:'Suppliers answer each buyer’s questionnaire separately. NGOs and collective action platforms approach the same companies for the same data. JI implementers report different indicator sets to each donor.',q:'Repeated audits and data requests create a persistent administrative burden.',who:'An end buyer'},
+ {t:'Manual reconciliation',h:'Buyers manually reconcile data because their systems are not connected.',b:'Certification data from MSC and ASC lacks some of the product identifiers buyers use. No platform provides the summary view they want, so buyers build it themselves.',q:'A lot of manual work when MSC/ASC data comes over the summer to compare and reconcile against their in-store products.',who:'An end buyer'},
+ {t:'Reviewers duplicate reviews',h:'The organizations that review and verify seafood data duplicate one another’s work.',b:'FisheryProgress, SFP and MSC each review the same FIP evidence and reconcile results through a shared spreadsheet. Outside the seafood systems, one social risk platform reconciles SMETA, ASC and MSC social audits for buyers.',q:'',who:''},
+ {t:'Data arrives late',h:'Data arrives at different times and is not always reliable.',b:'Buyers and importers do more work before they can use it. One buyer noted that assessments over three years old are useless to their efforts.',q:'Months or years can separate production, the period a certificate covers, and the date product reaches a retail shelf.',who:'A private sector respondent'},
+ {t:'Profiles exist, use is unclear',h:'Many terrestrial SourceUp profiles exist, but some are incomplete and their use is unclear.',b:'Corporate partners of terrestrial initiatives turn to the implementer for reporting updates. Implementers keep profiles current without evidence that buyers or governments use the data. SourceUp is interviewing users to close this gap.',q:'',who:''}
+];
+const PC=['#E8641A','#147A89','#33335A','#C9A227','#8A3A0E'],PT=['#fff','#fff','#fff','#242335','#fff'];
+const REMOVED=['Supplier data stays where buyers already hold it.','JI status reaches buyer reports without reconciliation.','FIP and AIP records are linked, not re-entered.','One profile replaces the funder maturity report.','Every status carries its as-of date and evidence level.'];
+
+const PERSP=[
+ {id:'impl',n:'JI implementer',s:'Minimum viable set',
+  does:['Creates the profile and completes it in stages','Uploads evidence','Reports on behalf of participants with limited capacity','Generates donor and government reports from the profile'],
+  needs:['Low setup effort','One profile that satisfies several funders','A visible route from reported to verified','Outputs back in formats funders and investors use','Onboarding and technical support when creating a profile'],
+  pains:[0,4],
+  heard:[['Has to “report to different donors and their various donor-specific indicators.”','A seafood JI implementer'],['A fee is “a hard sell” without proven value to companies.','A terrestrial JI implementer'],['The maturity module takes at least half a day per initiative. The impact module takes a couple of days to learn.','A terrestrial JI implementer']],
+  money:'Users, not paying customers. Grants and program funders should cover profile setup, verification and shared data collection during the pilot.'},
+ {id:'buyer',n:'End buyer',s:'Retailer, food service, hospitality, pet food · Minimum viable set',
+  does:['Sees JI status for the fisheries and farms in its supply inside Seafood Metrics','Views headline metrics, coverage and verification level','Gets alerts on change','Exports to CSRD, TNFD or ODP fields'],
+  needs:['Audited or verified status','Data under 12 months old','No new reporting destination','No rankings','All data in one place, then trends'],
+  pains:[0,1,3],
+  heard:[['“Repeated audits and data requests create a persistent administrative burden.”','An end buyer'],['“Can only use info if it’s an audited third-party source.”','An end buyer'],['Anything it pays for “would have to make life easier” for its buying team.','An end buyer'],['“Business is interested in verified sourcing areas.”','An end buyer']],
+  money:'The paying customer. Buyers already pay for data about their own supply. No buyer committed to a specific price, so the pilot should test willingness to pay.'},
+ {id:'importer',n:'Seafood importer or aggregator',s:'Minimum viable set',
+  does:['Links its supply to JI profiles by origin processor, fishery and farm','Confirms volumes on a member-only basis','Checks the program status of the fisheries and farms it buys from','Passes JI status to retail customers through quarterly Seafood Metrics reporting','Shares social risk results it already holds, under agreement','Brings origin processors into the initiative'],
+  needs:['No new reporting destination, with JI status carried into Seafood Metrics by API','Program status that stays current when a fishery moves from a FIP to certification','Control over what becomes public','Values that show the production period, not only the certificate period','Commitments from several end buyers to recognize JI status'],
+  pains:[0,3],
+  heard:[['Company sustainability leads “rarely get invited to co-creation workshops.”','An importer'],['“A striking lack of clarity on whether a fishery is still in a FIP.”','An importer'],['The groups that convene tend to be “a room full of NGOs.”','An importer']],
+  money:'Large importers and distributors that source from a jurisdiction are the second customer type.'},
+ {id:'partner',n:'Data partner',s:'Certifier or platform · Minimum viable set',
+  does:['Supplies status and aggregate data under a multi-party agreement','Receives JI outputs back','May see reduced audit scope where area-level verification is accepted'],
+  needs:['Non-punitive, anonymized use','Attribution and scheme distinctions preserved','Reciprocity'],
+  pains:[2],
+  heard:[['Assurance is strong for a single fishery or farm and weakens once results are aggregated to a region.','Certification bodies'],['If Seafood Metrics “starts incorporating JI, that’d be fabulous.”','A market actor']],
+  money:'A connector only works once the data owner agrees to share. Some data owners may charge fees.'},
+ {id:'funder',n:'Funder program officer',s:'',
+  does:['Views a portfolio against ISEAL maturity','Downloads aggregate data','Sees cost, time horizon and headline metrics per initiative'],
+  needs:['Consistency with its own maturity assessment','Business value stated plainly','A sustainability path for the platform'],
+  pains:[4],
+  heard:[['“A lot of platforms are struggling with funding.”','A respondent']],
+  money:'Grants should cover setup, customization for the first initiatives, and data gaps that implementers cannot fund.'},
+ {id:'gov',n:'Government or regional body',s:'',
+  does:['Views initiatives in its jurisdiction','Extracts data for compliance reporting','Contributes registers and regulatory status where it chooses'],
+  needs:['Data terms that respect jurisdictional ownership','Extraction, not only input'],
+  pains:[],
+  heard:[['One seafood JI asked for a government user role for compliance reporting.','A seafood JI implementer']],
+  money:'Governments hold the farm and vessel registers that give the denominator for coverage figures. No government respondent has yet described this role from the inside.'}
+];
+
+const TIERS={
+ 'Public automated':{k:'auto',short:'Automated',what:'An API or a clean bulk download the portal pulls on a schedule.',
+  mind:['Low cost once set up.','One-time integration takes about 5 to 8 developer days per source, by SourceUp’s estimate.','The platform carries a recurring refresh and stability cost.','Two of the three connectors in the extended build provide country-level figures only.'],
+  next:['Check that the feed matches the initiative’s area.','Add the source to the connector count under Features and price.','Record the refresh schedule on the profile.']},
+ 'Public manual':{k:'manual',short:'Manual',what:'Free, but a person extracts values from PDFs or web pages.',
+  mind:['A free source is rarely free to use.','Someone finds the document, pulls out the values, checks them and enters them. They repeat it every audit cycle for every farm or fishery.','Expert review time is the highest recurring cost of running the portal.','Manual entry keeps data stale and rules out trends and alerts.'],
+  next:['Budget analyst and expert review time for each cycle.','Ask the data owner for a bulk extract or an API.','Test assisted extraction in the innovation sandbox, with an expert reviewing each output.']},
+ 'Paid or agreement':{k:'paid',short:'Paid or agreement',what:'Needs a license, a data-sharing agreement, or permission to republish.',
+  mind:['Often the best-structured data.','Expect legal time up front, then a subscription or service fee.','The platform has a hosting and access-control question to answer.','A paid source can cost less than a free one once expert time is counted.'],
+  next:['Name who signs and funds the agreement.','Compare the fee with the expert time manual collection would take.','Confirm the terms for republishing on the profile.']},
+ 'Collected from initiative':{k:'init',short:'From the initiative',what:'No external dataset exists, so the initiative supplies it, usually every six months.',
+  mind:['It starts at the self-reported rung of the verification ladder.','It costs JI implementer time.','Commissioned studies need repeating every year or two.','Buyers treat unverified data as unusable.'],
+  next:['Budget implementer time and onboarding support.','Plan the route from reported to verified.','For a commissioned assessment, record the provider, the area covered and the expiry date.']}
+};
+const RULES=['Keep a register of every candidate source. Mark one as preferred and one as context.','Favor automated sources first, then third-party verified sources, then official government data.','Name one owner to approve each choice.','Treat a change of source as a change to the system.'];
+
+const FEATURES=[
+ ['Link to Seafood Metrics','Publishes JI status into Seafood Metrics, using the identifiers buyers already use.','Needs SFP as a partner',1],
+ ['Verification status','Shows whether each value was reported or verified, by whom and when.','Needs a named verifier',1],
+ ['Coverage registers','Uploads farm and vessel registers to calculate how much of the area the initiative covers.','Needs registers from governments and implementers',1],
+ ['Use tracking','Records who views and downloads each profile.','Technology',1],
+ ['Links to existing records','Connects each profile to its FisheryProgress and AIP Directory entries.','Needs partner engagement',0],
+ ['Assisted data extraction','Drafts values from audit reports and partner files for an expert to review.','Not yet priced. Test in the sandbox',0],
+ ['Automated data feeds','Pulls data on a schedule from sources that match the initiative’s area.','Extended build covers three sources',0],
+ ['Buyer analysis','Shows trends, comparisons between areas, analysis across datasets and alerts.','Extended build covers a scorecard, charts and rule-based alerts',0],
+ ['AI summaries and research','Drafts initiative summaries and flags emerging risks for an expert to review.','Not yet priced. Test in the sandbox',0],
+ ['Report-ready exports','Produces the fields buyers need for CSRD, TNFD, CDP and SBTN reporting.','Both builds include Excel export only',0]
+];
+
+/* prototype data: based on the East Java test in the workbook, with names changed */
+const PM=[
+ ['Environmental','Feed sourcing and footprint','watch','Low','No certified feed mill in scope','Public manual',2026,'Third-party audit','Footprint is a national estimate.'],
+ ['Environmental','Feed efficiency (FCR)','good','High','eFCR 1.14 to 1.65 across four audited farms','Public manual',2025,'Third-party audit','Certified farms only.'],
+ ['Environmental','Habitat and farm siting','watch','Medium','575 ha lost, 5,095 ha regained in the province (1999 to 2022)','Public automated',2025,'Modelled or compiled','Preferred source is country level only.'],
+ ['Environmental','Water quality (effluent)','watch','High','1 of 4 farms over the phosphorus limit','Public manual',2026,'Third-party audit','Certified farms only.'],
+ ['Environmental','Disease and parasite outbreaks','watch','High','AHPND at 1 of 4 farms (2026)','Public manual',2026,'Third-party audit','Certified farms only.'],
+ ['Environmental','Veterinary treatments','good','High','0 of 4 audited farms used antibiotics','Public manual',2026,'Third-party audit','Banned residues found in non-certified local ponds.'],
+ ['Environmental','Climate adaptation and mitigation','ctx','Low','Country-level mangrove carbon only','Public automated',2020,'Modelled or compiled','Country level. Carbon data from 2016.'],
+ ['Social','Forced labor, trafficking and fair recruitment','good','High','3 of 3 audited farms compliant','Public manual',2026,'Third-party audit','Certified farms only. Country risk is high.'],
+ ['Social','Child labor and protection of young workers','good','High','3 of 3 audited farms compliant','Public manual',2026,'Third-party audit','Risk sits mainly in smallholder ponds.'],
+ ['Social','Wages, benefits and income security','good','High','3 of 3 audited farms pay at least the minimum wage','Public manual',2026,'Third-party audit','Minimum wage, not a living wage.'],
+ ['Social','Working conditions, grievance and remedy','good','High','Hours within limits at 3 of 3','Public manual',2026,'Third-party audit','One farm’s social clauses not audited this cycle.'],
+ ['Social','Occupational health and safety, worker housing','good','High','4 minor incidents at 1 farm (2025)','Public manual',2025,'Third-party audit','One farm’s social clauses not audited this cycle.'],
+ ['Social','Community security and rights','ctx','Medium','Health coverage index 67. Food insecurity 4.2%','Public automated',2024,'Official statistics','Country level only.'],
+ ['JI maturity','Scale','ctx','Medium','170 farmers, 12.5 km² of ponds','Collected from initiative',2026,'Self-reported','Not an ISEAL self-assessment.'],
+ ['JI maturity','Multi-stakeholder governance','good','Medium','Task force formed January 2026','Collected from initiative',2026,'Self-reported','Not an ISEAL self-assessment.'],
+ ['JI maturity','Collective goals and actions','watch','Medium','Workplan ended September 2026. Funding pending','Collected from initiative',2026,'Self-reported','Not an ISEAL self-assessment.'],
+ ['JI maturity','Collective monitoring','watch','Medium','Monitoring runs. Results unpublished','Collected from initiative',2026,'Self-reported','Results held by the initiative partners.']
+];
+const SIG={good:['Positive','c-good'],watch:['Watch','c-watch'],ctx:['Context only','c-ctx']};
+const ILL='<span class="chip c-ill">illustrative</span>';
+const GROUPS=[
+ ['A','Identity and boundary','What and where is it?',[['Name','South Lava shrimp initiative'],['Shared identifier','SU-SEA-0042 '+ILL],['Boundary','Two regencies, stored as a machine-readable polygon '+ILL],['Risk data refers to','Country. No province or regency layer yet'],['Overlapping initiatives','None recorded '+ILL],['Linked records','AIP Directory profile. Four ASC farm certificates'],['Production system and commodity','Pond aquaculture. Whiteleg shrimp']]],
+ ['B','Governance and participation','Who runs it and who takes part?',[['Convening body','Multi-stakeholder task force, formed January 2026'],['Members','Regency, ministry, industry association, NGO and farmer members'],['Government agreement','Signed September 2022'],['Maturity stage','Not yet self-assessed against the ISEAL core criteria']]],
+ ['C','Goals and workplan','What is it trying to achieve?',[['Current workplan','October 2024 to September 2026'],['Workplan areas','Licensing, wastewater, water quality, disease, cooperatives, certification, a social responsibility assessment, finance and feed'],['Funding','Current grant ended in 2026. A short-term proposal is pending'],['Revision history','2 revisions '+ILL]]],
+ ['D','Indicators and baselines','How is it doing?',[['Metric set','17 aquaculture metrics from the WWF draft set'],['With high-quality evidence today','9 of 17'],['Context only','3 of 17, because sources stop at country level'],['Resilience and return on investment','Pending from the Working Group']]],
+ ['E','Evidence and verification','How do we know?',[['Third-party audited values','10 of 17 metrics, through existing certification audits'],['Self-reported values','4 of 17, the JI maturity metrics'],['Values older than 12 months','2 flagged'],['Initiative status','Reported. Verifier not yet named']]],
+ ['F','Coverage and participation','How much of the jurisdiction does it cover?',[['Participants','170 farmers, about 12.5 km² of ponds'],['Certified farms in scope','4'],['Share of jurisdiction covered','Cannot calculate. Needs the government farm register as the denominator'],['Unit of participation','Farm']]],
+ ['G','Buyer linkage and traceability','Who buys from it?',[['Companies sourcing','3 buyers, 2 importers '+ILL],['Volume traceable from farm to processor','About 10% '+ILL],['Link to Seafood Metrics','Not connected. Needs SFP to build its side']]],
+ ['H','Value communication','Why does it matter?',[['Headline metrics','Antibiotic-free audited farms. Water quality on watch. Disease on watch'],['Indicative cost to take part','To be set by the initiative'],['Time horizon for results','To be set by the initiative']]],
+ ['I','Visibility and use','Who may see it, and who uses it?',[['Public values','11 of 17 metrics'],['Partly public','5 of 17'],['Not public','1 of 17, held by the initiative partners'],['Profile views, last 90 days','46 views, 7 downloads '+ILL],['Outputs returned to data partners','Twice a year '+ILL]]]
+];
+
+const PLAN=[
+ ['customers','Customers','Who pays?','Seafood buyers, including retailers, food service companies and pet food companies.\nLarge seafood distributors and importers that source from a jurisdiction.\nSeafood Metrics shows this model works. Buyers already pay for data about their own supply.',0],
+ ['problem','Problem','What problem do they pay to solve?','A buyer’s sourcing commitments depend on areas it cannot see.\nCertification describes individual farms and fisheries. Platforms describe individual projects. Nothing describes the area.\nBuyers build the picture by hand from audits, supplier questionnaires and news.\nSourcing risk surfaces late. Claims are hard to defend. Supply becomes unreliable without warning.',0],
+ ['solution','Solution','What does the portal do that nothing else does?','All the data in one place, verified.\nTrends over time and comparisons between sourcing areas on the same metrics.\nQueries by species, area or risk type.\nAlerts when a status changes.\nA view of how social, economic and environmental datasets interact.',0],
+ ['users','Other users','Who uses it without paying?','Seafood JI implementers keep each profile current. They are users, not customers.\nLarge NGOs and conveners that oversee several seafood JIs. Any fee they pay would come from grants.\nProgram funders could subsidize profile setup and shared data collection, such as an annual labor study.',0],
+ ['channels','Channels','How does it reach customers?','Existing relationships first.\nSFP reaches buyers through Seafood Metrics and its business partners.\nWWF reaches buyers through its corporate partnerships.\nOrganizations implementing early-stage JIs that hold buyer relationships.\nAn anchor buyer can pull in its peers and suppliers.',0],
+ ['revenue','Revenue','Where does the money come from?','Pilot phase: grants cover setup, customization for the first initiatives, and data gaps implementers cannot fund.\nTarget model: a yearly subscription charged to buyers, following the Seafood Metrics precedent.\nSourceUp is separately proposing an annual fee of €2,000 to €3,000 per initiative from larger global conveners.\nIDH is building three revenue routes: landscape intelligence, matchmaking, and data tools for decision-making.',0],
+ ['pricing','Price and structure to test','What will buyers pay, and how?','No buyer committed to a specific price.\nTest willingness to pay.\nTest the structure: monthly, yearly or one-time.\nTest the amount.\nLaunch free. Track use from day one.',0],
+ ['metrics','Key metrics','How do we know it is working?','Benefits to buyers\nShare of volume from areas at the Reporting or Claim-ready level.\nOpen risk flags in sourcing areas, and how quickly they close.\nNo data older than 12 months.\nTime saved on reconciliation and reporting each cycle.\n\nPortal use\nBuyers who open a profile, and how often.\nShare of values verified rather than reported.\nInitiatives that move up a level each year.\nA buyer uses the dashboard in its own reporting cycle and renews.',1],
+ ['costs','Costs','What does it cost to build and run?','SourceUp’s indicative estimate for an 18-month pilot is €87,606. It covers one fishery and one aquaculture initiative.\nSupport and maintenance run at about €1,000 per initiative per year.\nExpert time for manual extraction is the highest running cost.\nNot yet costed: document extraction, AI review, verification, data agreements and third-party data fees.',0],
+ ['gate','The final pilot gate','What decides whether to continue?','Does a buyer rely on the portal in its own reporting cycle, and pay to keep it?',0]
+];
+
+PLAN.forEach(p=>{p[3]=p[3].split('\n').map(l=>!l||l==='Benefits to buyers'||l==='Portal use'?l:'- '+l).join('\n')});
+
+/* ---------- shell ---------- */
+const main=$('#main');
+const VIEWS={};
+function go(id,push){
+  if(!VIEWS[id])id='start';
+  $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));
+  main.innerHTML='';const s=document.createElement('section');s.className='view';main.appendChild(s);
+  VIEWS[id](s);
+  if(push){try{location.hash=id}catch(e){}window.scrollTo(0,0)}
+}
+$('#tabs').innerHTML=TABS.map(([id,n])=>`<button role="tab" data-id="${id}" id="tab-${id}">${n}</button>`).join('');
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.id,true)});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+const head=(eyebrow,title,lead)=>`<div><div class="eyebrow">${eyebrow}</div><h2>${title}</h2></div><p class="lead">${lead}</p>`;
+
+/* ---------- start ---------- */
+VIEWS.start=el=>{
+  const cards=[
+   ['data-flow','flow','How data moves','See reporting pathways today and with the Seafood JI profile in place.','Open the map'],
+   ['perspectives','people','Stakeholder perspectives','Read what each of six user groups does on the portal and what it needs.','See perspectives'],
+   ['sources','source','Source planner','Pick a source for each of the 31 metrics and see what each choice means.','Plan sources'],
+   ['build','build','Features and price','Tick what the portal needs to do and see what it could cost.','Pick features'],
+   ['prototype','proto','Portal prototype','Try a mock profile and buyer dashboard for a fictional initiative.','Try the prototype'],
+   ['plan','plan','One-page business plan','Edit the business plan and download it as Word or PDF.','Open the plan']];
+  el.innerHTML=head('Start here','What the portal needs, and what to decide','This page turns the Workstream 2 report into things you can explore and change. The findings and figures come from the report and its metrics workbook. Labels mark anything added for illustration.')+
+  `<div class="grid g4">
+    <div class="card stat"><b>5</b><span>active seafood JIs contributed, all early stage</span></div>
+    <div class="card stat"><b>17 of 31</b><span>metrics still need manual extraction from documents</span></div>
+    <div class="card stat"><b>€87,606</b><span>SourceUp’s indicative 18-month build estimate, before unpriced work</span></div>
+    <div class="card stat"><b>6</b><span>decisions the Working Group owns before development starts</span></div>
+  </div>
+  <div class="grid g3">${cards.map(c=>`<div class="card startcard"><div class="icon">${ICON[c[1]]}</div><h3>${c[2]}</h3><p>${c[3]}</p><button class="btn" data-go="${c[0]}">${c[4]}</button></div>`).join('')}</div>
+  <div class="card row" style="justify-content:space-between"><div class="row"><div class="icon">${ICON.play}</div><div><h3>The pilot model walkthrough</h3><p class="note">The animated flow chart of the pilot model, plus the five other hosting options considered.</p></div></div><button class="btn ghost" data-go="pilot-model">Open the pilot model</button></div>
+  <div class="card" style="background:var(--deep)"><div class="eyebrow" style="color:var(--teal-light)">The final pilot gate</div><p style="color:#fff;font-size:1.3rem;font-weight:600;margin-top:6px">Does a buyer rely on the portal in its own reporting cycle, and pay to keep it?</p></div>`;
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go,true)});
+};
+
+/* ---------- data flow ---------- */
+function flowSVG(mode,sel){
+  const W=1000,nh=40;
+  const box=(x,y,w,h,t,sub,dash)=>`<g class="node"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9"${dash?' style="fill:none;stroke:#9A9AB5;stroke-dasharray:5 4"':''}/><text x="${x+12}" y="${y+(sub?h/2-2:h/2+4.500)}">${esc(t)}</text>${sub?`<text class="sub" x="${x+12}" y="${y+h/2+13}">${esc(sub)}</text>`:''}</g>`;
+  const mk=(x,y,n)=>`<g class="mk${sel===n-1?' on':''}" data-pain="${n-1}" tabindex="0" role="button" aria-label="Duplication point ${n}"><circle cx="${x}" cy="${y}" r="12" style="fill:${PC[n-1]}"/><text x="${x}" y="${y+4.500}" style="fill:${PT[n-1]}">${n}</text></g>`;
+  const defs=`<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#33335A"/></marker></defs>`;
+  if(mode==='today'){
+    const L=['Producers and vessels','Certification bodies','FIP and AIP implementers','Processors, importers and suppliers','Buyers: retailers and processors','Seafood JI implementers','Governments'];
+    const M=['Certification audits (MSC, ASC, BAP)','FisheryProgress and AIP Directory','FishSource scoring (public)','Seafood Metrics (paid, buyer-facing)','Customer supplier tools and portals','Social risk platforms','Donor reports and Excel','SourceUp (terrestrial today)'];
+    const R=['Corporate sustainability, CSRD, ODP,|TNFD and SBTN reports','Buyer sourcing decisions and|risk screening','Funder maturity and grant reporting'];
+    const ly=i=>44+i*58, my=j=>44+j*51, ry=k=>[70,216,362][k];
+    const lm=[[0,0,''],[0,3,''],[1,0,''],[1,2,'d'],[2,1,''],[3,3,''],[3,4,'o',1],[3,5,''],[4,4,''],[4,5,''],[5,6,'o',1],[5,7,'d'],[6,1,'d'],[6,7,'d']];
+    const mr=[[0,0,'o',4],[0,1,'o d',2],[1,1,''],[3,0,''],[3,1,''],[4,1,''],[5,1,''],[6,2,''],[7,2,'d',5]];
+    let s=defs+`<text class="col-h" x="10" y="24">REPORTING ACTORS</text><text class="col-h" x="375" y="24">PLATFORMS AND CHANNELS</text><text class="col-h" x="760" y="24">WHERE IT LANDS</text>`;
+    let marks='';
+    lm.forEach(([a,b,c,n])=>{const x1=260,y1=ly(a)+20,x2=375,y2=my(b)+20;s+=`<path class="edge ${c}"${n?` style="stroke:${PC[n-1]};stroke-width:2.4"`:""} d="M${x1} ${y1}L${x2} ${y2}"/>`;if(n)marks+=mk((x1+x2)/2,(y1+y2)/2,n)});
+    mr.forEach(([a,b,c,n])=>{const x1=645,y1=my(a)+20,x2=760,y2=ry(b)+27;s+=`<path class="edge ${c}"${n?` style="stroke:${PC[n-1]};stroke-width:2.4"`:""} d="M${x1} ${y1}L${x2} ${y2}"/>`;if(n)marks+=mk(x1+(x2-x1)*(n===2?.62:.4),y1+(y2-y1)*(n===2?.62:.4),n)});
+    L.forEach((t,i)=>s+=box(10,ly(i),250,nh,t,'',i===6));
+    M.forEach((t,j)=>s+=box(375,my(j),270,nh,t));
+    R.forEach((t,k)=>{const [a,b]=t.split('|');s+=`<g class="node"><rect x="760" y="${ry(k)}" width="230" height="54" rx="9"/><text x="772" y="${ry(k)+(b?23:32)}">${esc(a)}</text>${b?`<text x="772" y="${ry(k)+40}">${esc(b)}</text>`:''}</g>`});
+    s+=`<path class="edge o" style="stroke:${PC[2]}" d="M620 ${my(1)+34}L620 ${my(2)+6}"/>`;marks+=mk(620,my(1)+45.500,3);
+    return `<svg viewBox="0 0 ${W} 470" role="img" aria-label="Reporting pathways today. Seven reporting actors feed eight platforms and channels, which feed three destinations. Five duplication points are marked.">${s}${marks}</svg>`;
+  }
+  const L=[['Producers and vessels','report once, through audits and the initiative','in'],['Processors, importers and suppliers','supplier records stay in Seafood Metrics','out'],['FIP and AIP implementers','keep reporting to FisheryProgress and the AIP Directory','in'],['Seafood JI implementers','maintain one profile every six months','in'],['Buyers: retailers and processors','see JI status inside Seafood Metrics','out'],['Certification bodies','share aggregate audit data under agreement','in'],['Governments','contribute registers; validate regulatory status','in']];
+  const P=[['Identity and boundary','GRSF, AMA and farm identifiers'],['Indicators from the source register','pulled from audits, FishSource, open data'],['Initiative data','maturity, goals, own monitoring'],['Coverage share and denominator','from registers held by government'],['Evidence and verification status','reported or verified, with as-of date'],['Headline metrics and exports','buyer formats: Seafood Metrics, CDP, TNFD']];
+  const R=[['Seafood Metrics views and|buyer sourcing decisions',''],['Corporate ESG, CSRD, ODP,|TNFD and SBTN reports',''],['Funder maturity reporting|(profile accepted as the report)',''],['Government and data-partner|extracts, returned outputs','d']];
+  const ly=i=>44+i*58;
+  let s=defs+`<text class="col-h" x="10" y="24">REPORTING ACTORS</text><text class="col-h" x="372" y="24">THE SEAFOOD JI PROFILE ON SOURCEUP</text><text class="col-h" x="760" y="24">WHERE IT LANDS</text>`;
+  L.forEach(([t,sub,dir],i)=>{s+=box(10,ly(i),290,46,t,sub);const y=ly(i)+23;s+=dir==='in'?`<path class="edge" style="stroke:#33335A" marker-end="url(#ah)" d="M304 ${y}L364 ${y}"/>`:`<path class="edge d" style="stroke:#33335A" marker-end="url(#ah)" d="M364 ${y}L306 ${y}"/>`});
+  s+=`<rect x="368" y="38" width="290" height="420" rx="12" fill="#fff" stroke="#E8641A" stroke-width="2.500"/><text x="384" y="62" style="fill:#33335A;font-weight:700;font-size:14px">One profile per initiative</text>`;
+  P.forEach(([t,sub],i)=>s+=box(380,74+i*54,266,46,t,sub));
+  s+=`<rect x="380" y="402" width="266" height="44" rx="9" fill="#147A89"/><text x="394" y="429" style="fill:#fff;font-weight:700;font-size:13px">Independent verification (verifier TBD)</text>`;
+  R.forEach(([t,d],k)=>{const y=60+k*100,[a,b]=t.split('|');s+=`<path class="edge ${d}" style="stroke:#33335A" marker-end="url(#ah)" d="M662 ${y+27}L754 ${y+27}"/><g class="node"><rect x="760" y="${y}" width="232" height="54" rx="9"/><text x="772" y="${y+23}">${esc(a)}</text><text x="772" y="${y+40}">${esc(b)}</text></g>`});
+  return `<svg viewBox="0 0 ${W} 470" role="img" aria-label="Reporting pathways with the Seafood JI profile in place. Seven actors report once into one profile with six parts and a verification step. Outputs go to four destinations.">${s}</svg>`;
+}
+VIEWS['data-flow']=el=>{
+  let mode='today',sel=0;
+  const draw=()=>{
+    el.innerHTML=head('Reporting ecosystem','How data moves','Switch between the reporting pathways today and the pathways with one profile per initiative. Select a numbered point to read what respondents said about it.')+
+    `<div class="seg" role="group" aria-label="View"><button data-m="today" aria-pressed="${mode==='today'}">Today</button><button data-m="profile" aria-pressed="${mode==='profile'}">With the Seafood JI profile</button></div>
+    <div class="card flow"><div class="scroll-x">${flowSVG(mode,sel)}</div>
+      <div class="legend" style="margin-top:12px">${mode==='today'?'<span><i></i>established flow</span><span><i class="d"></i>manual, partial or informal</span><span>'+PC.map(c=>`<i style="width:12px;border-top:4px solid ${c};margin-right:2px"></i>`).join('')+' duplication points, one color each</span><span>The dashed card marks the one actor type no respondent has described from the inside.</span>':'<span><i style="border-color:#33335A"></i>data reported into the profile</span><span><i class="d" style="border-color:#33335A"></i>outputs returned to those who share data</span>'}</div></div>`+
+    (mode==='today'?
+     `<div><h3>Five duplication points</h3><div class="pain" style="margin-top:10px">${PAINS.map((p,i)=>`<button data-pain="${i}" aria-pressed="${sel===i}"><b style="background:${PC[i]};color:${PT[i]}">${i+1}</b>${esc(p.t)}</button>`).join('')}</div></div>
+      <div class="card"><div class="row"><b style="background:${PC[sel]};color:${PT[sel]};border-radius:50%;width:28px;height:28px;display:grid;place-items:center">${sel+1}</b><div class="eyebrow">Duplication point</div></div><h3 style="margin:4px 0 8px">${esc(PAINS[sel].h)}</h3><p style="max-width:75ch">${esc(PAINS[sel].b)}</p>${PAINS[sel].q?`<blockquote style="margin-top:12px">“${esc(PAINS[sel].q)}”<cite>${esc(PAINS[sel].who)}</cite></blockquote>`:''}</div>
+      <p class="note">In each marked case the information already sits in one system. Someone collects it again, enters it by hand, or reconciles it because the systems are not connected.</p>`:
+     `<div class="grid g2"><div class="card"><h3>Duplication points removed</h3><ol class="clean" style="margin-top:10px">${REMOVED.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div>
+      <div class="card"><h3>What the first version must do</h3><ul class="clean" style="margin-top:10px"><li>Collect data once.</li><li>Link it to the systems buyers already use.</li><li>Show how current and verified each value is.</li></ul><p class="note" style="margin-top:10px">If it can do this for one fishery and one aquaculture initiative, partners can test whether buyers will use it.</p></div></div>`);
+  };
+  el.addEventListener('click',e=>{const m=e.target.closest('[data-m]'),p=e.target.closest('[data-pain]');if(m){mode=m.dataset.m;draw()}else if(p){sel=+p.dataset.pain;draw()}});
+  el.addEventListener('keydown',e=>{const p=e.target.closest('.mk');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=+p.dataset.pain;draw()}});
+  draw();
+};
+
+/* ---------- pilot model and options ---------- */
+const OPTS=[
+ ['Pilot model','SourceUp hosts the Seafood JI Portal','Option 01 - SourceUp hosts the Seafood JI Portal (pilot model).html'],
+ ['Option 2','SourceUp fronts, FisheryProgress holds the data and verifies','Option 02 - SourceUp fronts, FisheryProgress holds and verifies.html'],
+ ['Option 3','LandScale and FisheryProgress build a seafood JI section together','Option 03 - LandScale and FisheryProgress build a seafood JI section.html'],
+ ['Option 4','LandScale hosts, SFP or FisheryProgress advises','Option 04 - LandScale hosts, SFP or FisheryProgress advises.html'],
+ ['Option 5','FisheryProgress hosts and fronts, SFP verifies','Option 05 - FisheryProgress hosts and fronts, SFP verifies.html'],
+ ['Option 6','SourceUp hosts, initiatives choose their verifier','Option 06 - SourceUp hosts, initiatives choose their verifier.html']
+];
+const optCache={};
+async function optLoad(i){
+  if(optCache[i]!==undefined)return optCache[i];
+  const cands=['option-0'+(i+1)+'.html',encodeURIComponent(OPTS[i][2]).replace(/\(/g,'%28').replace(/\)/g,'%29')];
+  for(const u of cands){try{const r=await fetch(u);if(!r.ok)continue;const txt=await r.text();if(/id="stage"/.test(txt)&&!/id="tabs"/.test(txt))return optCache[i]={u,txt}}catch(e){}}
+  return optCache[i]=null;
+}
+VIEWS['pilot-model']=el=>{
+  let cur=0,token=0;
+  el.innerHTML=head('The Working Group’s plan','Pilot model and the options considered','The pilot model shows how data moves from the initiatives, through monitoring and verification, to the portal SourceUp hosts. Five other hosting options sit beside it for comparison.')+
+  `<div class="seg" role="group" aria-label="Hosting option" id="optseg">${OPTS.map((o,i)=>`<button data-opt="${i}" aria-pressed="${i===0}">${esc(o[0])}</button>`).join('')}</div>
+  <div><h3 id="opt-title"></h3><p class="note" id="opt-note">Loading the flow chart.</p></div>
+  <div class="optframe" id="opt-wrap"><iframe id="opt-frame" title="Flow chart" loading="lazy"></iframe></div>
+  <div class="card row" id="opt-fallback" hidden style="justify-content:space-between"><div><h3>This view cannot show the flow chart</h3><p class="note">The flow charts load when this page sits in the same website folder as the option pages.</p></div><a class="btn ghost" href="https://www.marketedgeglobal.com/ji-portal/option-01.html" target="_blank" rel="noopener">Open the pilot model in a new tab</a></div>`;
+  const show=async i=>{
+    cur=i;const my=++token;
+    $$('#optseg button',el).forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+    $('#opt-title').textContent=OPTS[i][1];$('#opt-note').textContent='Loading the flow chart.';
+    const got=await optLoad(i);if(my!==token||!$('#opt-frame'))return;
+    $('#opt-wrap').hidden=!got;$('#opt-fallback').hidden=!!got;
+    if(got){$('#opt-frame').srcdoc=got.txt;$('#opt-note').innerHTML=(i===0?'The preferred model, under development. ':'')+'Use the controls inside the chart to step through it or zoom. <a href="'+esc(got.u)+'" target="_blank" rel="noopener">Open it full screen</a>.'}
+    else $('#opt-note').textContent='';
+  };
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-opt]');if(b)show(+b.dataset.opt)});
+  show(0);
+};
+
+/* ---------- perspectives ---------- */
+VIEWS.perspectives=el=>{
+  let cur=store.get('persp','buyer');
+  const draw=()=>{
+    const p=PERSP.find(x=>x.id===cur)||PERSP[0];
+    el.innerHTML=head('Priority user journeys','Stakeholder perspectives','Six user types appear in the evidence. Select one to see the portal from that position. Quotes carry the actor type only.')+
+    `<div class="persp"><div class="plist">${PERSP.map(x=>`<button data-p="${x.id}" aria-pressed="${x.id===p.id}">${esc(x.n)}<small>${esc(x.s.split(' · ')[0])}</small></button>`).join('')}</div>
+     <div class="grid" style="gap:16px">
+      <div><h3 style="font-size:1.4rem">${esc(p.n)}</h3>${p.s?`<p class="note">${esc(p.s)}</p>`:''}</div>
+      <div class="grid g2"><div class="card"><div class="eyebrow">What they do on the portal</div><ul class="clean" style="margin-top:8px">${p.does.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
+      <div class="card"><div class="eyebrow">What they need</div><ul class="clean" style="margin-top:8px">${p.needs.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div></div>
+      <div class="card"><div class="eyebrow">What we heard</div><div class="grid g2" style="margin-top:10px">${p.heard.map(h=>`<blockquote>${esc(h[0])}<cite>${esc(h[1])}</cite></blockquote>`).join('')}</div></div>
+      <div class="grid g2"><div class="card"><div class="eyebrow">Duplication points that touch this group</div>${p.pains.length?`<ul class="clean" style="margin-top:8px">${p.pains.map(i=>`<li style="list-style:none;margin-left:-1.1em;display:flex;gap:8px"><b style="background:${PC[i]};color:${PT[i]};border-radius:50%;width:24px;height:24px;display:grid;place-items:center;flex:none;font-size:.85rem">${i+1}</b><span>${esc(PAINS[i].h)}</span></li>`).join('')}</ul>`:'<p style="margin-top:8px">None recorded. The evidence base has a gap here.</p>'}<p class="note" style="margin-top:8px">Mapping added by MarketEdge from Section 4.3.</p></div>
+      <div class="card"><div class="eyebrow">Place in the business model</div><p style="margin-top:8px">${esc(p.money)}</p></div></div>
+     </div></div>`;
+  };
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){cur=b.dataset.p;store.set('persp',cur);draw()}});
+  draw();
+};
+
+/* ---------- source planner ---------- */
+const tk=t=>(TIERS[t]||{k:'paid'}).k;
+const isCountry=g=>/^(country|national|supplier, country)/i.test(g||'');
+function defaults(){const o={};SOURCES.forEach(s=>{if(s.p==='Yes')o[s.d+'|'+s.m]=s.id});return o}
+function getPlan(){return Object.assign(defaults(),store.get('plan',{}))}
+function planStats(dom){const pl=getPlan(),c={auto:0,manual:0,paid:0,init:0},ids=[];Object.entries(pl).forEach(([k,id])=>{if(dom&&!k.startsWith(dom+'|'))return;const s=SOURCES.find(x=>x.id===id);if(s){c[tk(s.t)]++;ids.push(s)}});return {c,n:ids.length,country:ids.filter(s=>isCountry(s.g)).length,changed:Object.keys(store.get('plan',{})).filter(k=>(!dom||k.startsWith(dom+'|'))&&store.get('plan',{})[k]!==defaults()[k]).length}}
+VIEWS.sources=el=>{
+  let dom=store.get('dom','Aquaculture'),open=null;
+  const facts=s=>`<dl class="facts"><div><dt>Format</dt><dd>${esc(s.f)||'Not recorded'}</dd></div><div><dt>Scale</dt><dd>${esc(s.g)||'Not recorded'}</dd></div><div><dt>Refresh</dt><dd>${esc(s.u)||'Not recorded'}</dd></div><div><dt>Cost or terms</dt><dd>${esc(s.k)||'Not recorded'}</dd></div></dl>${s.w?`<p style="font-size:.93rem"><b>Why the report prefers it.</b> ${esc(s.w)}</p>`:''}${s.n?`<p style="font-size:.93rem;color:var(--ink-2)">${esc(s.n)}</p>`:''}`;
+  const link=s=>/^https:\/\//.test(s.l)?`<a href="${esc(s.l)}" target="_blank" rel="noopener" style="font-size:.9rem">Open the source</a>`:'<span></span>';
+  const draw=()=>{
+    const list=SOURCES.filter(s=>s.d===dom),metrics=[...new Set(list.map(s=>s.m))],cats=[...new Set(list.map(s=>s.c))];
+    const pl=getPlan(),def=defaults(),st=planStats(dom),tot=st.n||1;
+    const row=m=>{
+      const key=dom+'|'+m,cs=SOURCES.find(s=>s.id===pl[key]),T=cs&&TIERS[cs.t],all=list.filter(s=>s.m===m),alts=all.filter(s=>s.id!==pl[key]).sort((a,b)=>(b.p==='Yes')-(a.p==='Yes')||(b.p==='Context')-(a.p==='Context')),isOpen=open===m,changed=pl[key]!==def[key];
+      return `<div class="mrow${isOpen?' open':''}" data-row="${esc(m)}"><div class="mrow-h"><div><b style="color:var(--navy)">${esc(m)}</b></div>
+        <div><span class="note mlabel">Selected source</span>${esc(cs?cs.s:'None')} ${cs?`<span class="chip t-${T.k}">${esc(T.short)}</span>`:''}${changed?' <span class="chip c-ctx">Your change</span>':''}${cs&&isCountry(cs.g)?' <span class="chip c-watch">Country level</span>':''}</div>
+        <button class="btn ${isOpen?'ghost ':''}small" data-open="${esc(m)}" aria-expanded="${isOpen}">${isOpen?'Close':alts.length?`Review or change · ${alts.length} other ${alts.length===1?'option':'options'}`:'Review'}</button></div>
+        ${isOpen&&cs?`<div class="grid" style="gap:14px;margin-top:14px">
+          <div class="guide"><div class="eyebrow">What this choice means</div><h3 style="margin-top:2px">${esc(cs.s)} is a ${esc(cs.t.toLowerCase())} source</h3><p style="margin:6px 0 12px">${esc(T.what)}</p>
+            <div class="grid g2"><div><div class="eyebrow">Keep in mind</div><ul class="clean" style="margin-top:6px">${T.mind.map(x=>`<li>${esc(x)}</li>`).join('')}${isCountry(cs.g)?'<li><b>This source reports at country level.</b> A country or province score can misrepresent conditions inside a smaller initiative. Record which administrative unit the value refers to.</li>':''}</ul></div>
+            <div><div class="eyebrow">What to do next</div><ul class="clean" style="margin-top:6px">${T.next.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+            ${changed?'<p class="note" style="margin-top:10px">This differs from the report’s preferred source. The Working Group should approve a change of source the same way it approves the original choice.</p>':''}</div>
+          <div class="src sel"><div class="src-h"><h4>Details for ${esc(cs.s)}</h4>${cs.p==='Yes'?'<span class="chip c-ctx">Report’s preferred</span>':''}</div>${facts(cs)}<div>${link(cs)}</div></div>
+          ${alts.length?`<div><h3>Select a different source</h3><p class="note">${alts.length} other ${alts.length===1?'source is':'sources are'} on the register for this metric. Scroll through them and choose one to see how the guidance and your plan change.</p></div>
+          ${alts.map(s=>`<div class="src"><div class="src-h"><h4>${esc(s.s)}</h4><span class="chip t-${tk(s.t)}">${esc(s.t)}</span>${s.p==='Yes'?'<span class="chip c-ctx">Report’s preferred</span>':s.p==='Context'?'<span class="chip c-ctx">Context source</span>':''}</div>${facts(s)}<div class="row" style="justify-content:space-between">${link(s)}<button class="btn small" data-use="${s.id}" data-for="${esc(m)}">Use this source instead</button></div></div>`).join('')}`:'<p class="note">This is the only source on the register for this metric.</p>'}
+        </div>`:''}</div>`;
+    };
+    el.innerHTML=head('Sources, tiers and running costs','Source planner','Each seafood JI needs one data source for each metric. The source decides what the metric costs to run, how good it is, and whether it describes the initiative at all. This planner starts with the sources the report prefers and lets you test other choices.')+
+    `<div class="grid g3 steps"><div class="card"><b class="stepn">1</b><h3>Pick the initiative type</h3><p>Aquaculture and fishery JIs use different metrics.</p></div><div class="card"><b class="stepn">2</b><h3>Review the selected sources</h3><p>Each metric below shows the source selected for it and its type.</p></div><div class="card"><b class="stepn">3</b><h3>Open a metric to change it</h3><p>See what the choice means, then select a different source if you want one.</p></div></div>
+    <div class="pick"><div><div class="eyebrow" style="color:var(--teal-light)">Start here</div><h3 style="color:#fff;font-size:1.3rem;margin-top:2px">Which type of initiative are you planning for?</h3></div>
+      <div class="pick-b" role="group" aria-label="Initiative type"><button data-d="Aquaculture" aria-pressed="${dom==='Aquaculture'}"><b>Aquaculture JI</b><span>17 metrics</span></button><button data-d="Fisheries" aria-pressed="${dom==='Fisheries'}"><b>Fishery JI</b><span>14 metrics</span></button></div>
+      <button class="btn ghost small" data-reset style="color:#fff;box-shadow:inset 0 0 0 1.5px var(--on-deep-2)">Reset to the report’s preferred sources</button></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h3>What your selections add up to</h3><span class="note">${st.changed?st.changed+' changed from the report’s preferred source':'Showing the report’s preferred sources'}</span></div>
+      <div class="bar" style="margin:12px 0" role="img" aria-label="Mix of source types">${['manual','auto','paid','init'].map(k=>`<span class="d-${k}" style="flex:0 0 ${st.c[k]/tot*100}%"></span>`).join('')}</div>
+      <div class="kv"><div><b>${st.c.manual}</b><span class="chip t-manual">Manual</span></div><div><b>${st.c.auto}</b><span class="chip t-auto">Automated</span></div><div><b>${st.c.paid}</b><span class="chip t-paid">Paid or agreement</span></div><div><b>${st.c.init}</b><span class="chip t-init">From the initiative</span></div><div><b>${st.country}</b><span class="chip c-watch">Country level</span></div></div>
+      <p class="note" style="margin-top:12px">${st.c.manual} ${st.c.manual===1?'metric needs':'metrics need'} a person to extract values each cycle. ${st.c.auto} automated ${st.c.auto===1?'feed needs':'feeds need'} about ${st.c.auto*5} to ${st.c.auto*8} developer days to connect, at SourceUp’s estimate of 5 to 8 days per source. ${st.c.paid} ${st.c.paid===1?'source needs':'sources need'} an agreement or license.</p></div>
+    ${cats.map(c=>`<div class="grid" style="gap:8px"><h3>${esc(c)} metrics</h3><div class="mhead"><div><b>Metric</b><span>What the initiative reports on. From the WWF draft metric set.</span></div><div><b>Selected source</b><span>Where the value comes from, with its type: manual, automated, paid, or from the initiative.</span></div><div><b>Action</b><span>Open the metric to see what the choice means, or pick another source.</span></div></div>${metrics.filter(m=>list.find(s=>s.m===m).c===c).map(row).join('')}</div>`).join('')}
+    <div class="card"><h3>Four practices for choosing sources</h3><ol class="clean" style="margin-top:10px">${RULES.map(r=>`<li>${esc(r)}</li>`).join('')}</ol><p class="note" style="margin-top:10px">Your selections save on this device only.</p></div>`;
+  };
+  const focusRow=m=>{const r=$$('.mrow',el).find(x=>x.dataset.row===m);if(r){r.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});r.querySelector('[data-open]')?.focus({preventScroll:true})}};
+  el.addEventListener('click',e=>{
+    const d=e.target.closest('[data-d]'),o=e.target.closest('[data-open]'),u=e.target.closest('[data-use]');
+    if(d){dom=d.dataset.d;store.set('dom',dom);open=null;draw()}
+    else if(o){const m=o.dataset.open;open=open===m?null:m;draw();if(open)focusRow(m)}
+    else if(u){const p=store.get('plan',{});p[dom+'|'+u.dataset.for]=u.dataset.use;store.set('plan',p);draw();focusRow(u.dataset.for)}
+    else if(e.target.closest('[data-reset]')){const p=store.get('plan',{});Object.keys(p).forEach(k=>{if(k.startsWith(dom+'|'))delete p[k]});store.set('plan',p);draw()}
+  });
+  draw();
+};
+
+/* ---------- features and price ---------- */
+/* Rounded planning figures. MarketEdge judgement, informed by SourceUp's indicative estimates. */
+const NG=[['base','Build the base'],['in','Bring data in'],['see','Make it useful for buyers'],['test','Test new ideas'],['run','Keep it running, each year']];
+const NEED=[
+ ['design','base','Design and test with users','Mockups and working prototypes that pilot users try before anything is built.',15000,0],
+ ['profiles','base','Seafood profiles on SourceUp','Fishery and aquaculture profiles with the 31 metrics, entered by hand, with Excel download.',25000,0],
+ ['feeds','in','Automated data feeds','A monthly refresh, a partner upload template, and connectors to three data sources.',25000,0],
+ ['links','in','Links to existing records','Profiles link to FisheryProgress and AIP Directory entries and do not copy them.',5000,0],
+ ['reg','in','Coverage from farm and vessel registers','Shows how much of the area the initiative covers. Needs registers from governments.',25000,1],
+ ['extract','in','Assisted document extraction','AI drafts values from audit reports for an expert to check. Removes most manual entry.',25000,0],
+ ['dash','see','Buyer dashboard with alerts','Summary tiles, a scorecard, charts for key metrics and alerts when a status changes.',15000,0],
+ ['sm','see','JI status inside Seafood Metrics','Buyers see JI status where they already make sourcing decisions. Needs SFP to build its side.',15000,1],
+ ['verif','see','Verification status on every value','Each value shows whether it was reported or verified, by whom and when.',15000,1],
+ ['track','see','Use tracking','Records who views and downloads each profile.',5000,1],
+ ['export','see','Report-ready exports','The fields buyers need for CSRD, TNFD, CDP and SBTN reporting.',15000,0],
+ ['aib','see','AI briefings and review','AI drafts a briefing each cycle and flags risks for an expert to review.',25000,0],
+ ['sandbox','test','Innovation sandbox','A safe copy of the seafood profiles for testing features before they are built.',15000,0],
+ ['support','run','Support and connector upkeep','SourceUp support for two initiatives, plus upkeep of the data connectors.',10000,0,1]
+];
+const ESSENTIAL=['design','profiles','feeds','dash','sm','verif','reg','track','support'];
+VIEWS.build=el=>{
+  const fresh=()=>({on:Object.fromEntries(ESSENTIAL.map(i=>[i,1])),amt:{},own:[],edit:false});
+  let st=store.get('needs',fresh());
+  const save=()=>store.set('needs',st);
+  const amt=n=>st.amt[n[0]]!==undefined&&st.amt[n[0]]!==''?(+st.amt[n[0]]||0):n[4];
+  const calc=()=>{let b=0,y=0,k=0;NEED.forEach(n=>{if(!st.on[n[0]])return;k++;if(n[6])y+=amt(n);else b+=amt(n)});st.own.forEach(o=>{if(o.on===0)return;if(o.per==='year')y+=(+o.amt||0);else b+=(+o.amt||0)});return {b,y,k,t:b+y*1.5}};
+  const result=()=>{const c=calc();return `<div class="eyebrow">Your estimate</div>
+    <div class="res"><span>Build, one time</span><b>${eur(c.b)}</b></div>
+    <div class="res"><span>Running, each year</span><b>${eur(c.y)}</b></div>
+    <div class="res tot"><span>18-month pilot</span><b>${eur(c.t)}</b></div>
+    <p style="color:var(--on-deep-2);font-size:.9rem;margin-top:10px">${c.k} of ${NEED.length} items selected. Rounded planning figures for one fishery and one aquaculture initiative. Not a quote.</p>`};
+  const row=n=>`<label class="feat${st.on[n[0]]?' on':''}"><input type="checkbox" id="n-${n[0]}" data-need="${n[0]}" ${st.on[n[0]]?'checked':''}>
+      <div><b>${esc(n[2])}</b>${n[5]?' <span class="chip t-manual">Buyers need this from the start</span>':''}<p>${esc(n[3])}</p></div>
+      ${st.edit?`<span class="amt">€ <input type="number" id="a-${n[0]}" data-amt="${n[0]}" min="0" step="1000" value="${amt(n)}" aria-label="Price for ${esc(n[2])}" style="width:110px"></span>`:`<span class="amt">${eur(amt(n))}${n[6]?' a year':''}</span>`}</label>`;
+  const draw=()=>{
+    el.innerHTML=head('Scope of the pilot build','What the portal needs, and what it could cost','Tick what you want the Seafood JI Portal to do. The estimate adds up as you go.')+
+    `<div class="row"><button class="btn ghost small" data-set="all">Select all</button><button class="btn ghost small" data-set="none">Clear all</button><button class="btn ghost small" data-edit style="margin-left:auto" aria-pressed="${st.edit}">${st.edit?'Done editing prices':'Edit prices'}</button></div>
+    <div class="cfg"><div class="grid" style="gap:18px">
+      ${NG.map(([g,n])=>`<div class="grid" style="gap:8px"><h3>${esc(n)}</h3>${NEED.filter(x=>x[1]===g).map(row).join('')}</div>`).join('')}
+      <div class="grid" style="gap:8px"><h3>Your own items</h3>${st.own.map((o,i)=>`<div class="feat${o.on===0?'':' on'}" style="flex-wrap:wrap;align-items:center"><input type="checkbox" id="o-c-${i}" data-own="${i}" data-k="on" ${o.on===0?'':'checked'} aria-label="Include this item"><input type="text" id="o-n-${i}" data-own="${i}" data-k="n" value="${esc(o.n)}" placeholder="Name the item" aria-label="Item name" style="flex:1;min-width:150px"><label>€ <input type="number" id="o-a-${i}" data-own="${i}" data-k="amt" min="0" step="1000" value="${esc(o.amt)}" aria-label="Amount" style="width:110px"></label><select id="o-p-${i}" data-own="${i}" data-k="per" aria-label="One time or each year"><option value="once"${o.per!=='year'?' selected':''}>One time</option><option value="year"${o.per==='year'?' selected':''}>Each year</option></select><button class="btn ghost small" data-del="${i}">Remove</button></div>`).join('')}
+        <div><button class="btn ghost small" data-add>Add an item</button></div></div>
+     </div>
+     <div class="grid" style="gap:16px;align-content:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)" id="side"><div class="total" style="position:static" id="total">${result()}</div>
+      <div class="card"><h3>About these figures</h3><p style="margin-top:8px;font-size:.95rem">MarketEdge set each price by judgement, as small (€5,000), medium (€15,000) or large (€25,000). SourceUp’s indicative estimates informed the sizes. Use “Edit prices” to enter your own.</p><p class="note" style="margin-top:8px">Not included: the verifier’s fee, third-party data fees, partner and IDH staff time, and commissioned assessments.</p></div></div></div>`;
+  };
+  el.addEventListener('change',e=>{const t=e.target;
+    if(t.dataset.need){st.on[t.dataset.need]=t.checked?1:0;save();t.closest('.feat').classList.toggle('on',t.checked);$('#total').innerHTML=result()}
+    else if(t.dataset.own&&t.dataset.k==='on'){st.own[+t.dataset.own].on=t.checked?1:0;save();t.closest('.feat').classList.toggle('on',t.checked);$('#total').innerHTML=result()}
+    else if(t.dataset.own&&t.dataset.k==='per'){st.own[+t.dataset.own].per=t.value;save();$('#total').innerHTML=result()}});
+  el.addEventListener('input',e=>{const t=e.target;
+    if(t.dataset.amt){st.amt[t.dataset.amt]=t.value}
+    else if(t.dataset.own&&(t.dataset.k==='n'||t.dataset.k==='amt')){st.own[+t.dataset.own][t.dataset.k]=t.value}
+    else return;
+    save();$('#total').innerHTML=result()});
+  el.addEventListener('click',e=>{
+    const s=e.target.closest('[data-set]'),d=e.target.closest('[data-del]');
+    if(s){const k=s.dataset.set;st.on=k==='none'?{}:Object.fromEntries((k==='all'?NEED.map(n=>n[0]):ESSENTIAL).map(i=>[i,1]));save();draw()}
+    else if(e.target.closest('[data-edit]')){st.edit=!st.edit;save();draw()}
+    else if(e.target.closest('[data-add]')){st.own.push({n:'',amt:'',per:'once'});save();draw();$('#o-n-'+(st.own.length-1))?.focus()}
+    else if(d){st.own.splice(+d.dataset.del,1);save();draw()}
+  });
+  draw();
+};
+
+/* ---------- prototype ---------- */
+VIEWS.prototype=el=>{
+  let lvl=store.get('plvl',2),view=store.get('pview','dash'),grp='A';const rep={fmt:'PDF',purpose:'Internal sourcing review',req:'',sent:false,inc:null};let outlineFn=null;
+  const LV=['Basic build','Extended build','Plus the four priority features','All features in the report'];
+  const lock=(need,name,why)=>`<div class="locked"><b>${esc(name)}</b> · not in this build. ${esc(why)} <span class="lvl">Arrives with: ${esc(LV[need])}</span></div>`;
+  const pane=(need,title,body,why)=>lvl>=need?`<div class="pane"><div class="pane-h"><h4>${title}</h4><span class="lvl">${esc(LV[need])}</span></div>${body}</div>`:lock(need,title.replace(/<span.*<\/span>/,'').trim(),why);
+  const draw=()=>{
+    const old=PM.filter(m=>m[6]<2025).length, ver=PM.filter(m=>m[7]==='Third-party audit').length;
+    const status=m=>lvl>=2?(m[7]==='Third-party audit'?'<span class="chip c-good">Verified · existing audit</span>':m[7]==='Official statistics'?'<span class="chip c-ctx">Official statistics</span>':'<span class="chip c-watch">Reported</span>'):lvl>=1?(m[5]==='Public automated'?'<span class="chip t-auto">Synced</span>':'<span class="chip c-ctx">Manual</span>'):'';
+    const RI=[['Data',[['head','Headline metrics',1],['score','Full metric scorecard',1],['evid','Evidence and verification status for each value',1],['asof','Sources and as-of dates',1],['cov','Coverage and participation',0,'Needs the government farm register'],['vol','My volumes from this area',0,'Needs the Seafood Metrics link']]],['Findings',[['brief','AI briefing for this cycle',1],['alerts','Alerts and open risk flags',1],['trend','Trends over time',0],['limits','Limitations of the evidence',1]]],['Features',[['map','Boundary map',0],['gov','Governance and goals',0],['claims','Which claims this profile supports',0]]]];
+    if(!rep.inc){rep.inc={};RI.forEach(g=>g[1].forEach(i=>rep.inc[i[0]]=i[2]))}
+    const brief=`<div class="brief"><div class="pane-h"><div><div class="eyebrow" style="color:var(--teal-light)">AI briefing · this reporting cycle</div><h4 style="color:#fff;font-size:1.25rem;margin-top:2px">South Lava held steady, with two things to watch</h4></div><div class="row"><span class="chip" style="background:var(--deep-card);color:var(--on-deep-2);font-style:italic">illustrative</span><span class="chip c-watch">Expert review pending</span></div></div>
+        <div class="readout"><div><b>8</b><span>positive signals</span><i>up 2 since last cycle</i></div><div><b>6</b><span>on watch</span><i>no change</i></div><div><b>10 <small>of 17</small></b><span>values verified</span><i>up 1 since last cycle</i></div><div><b>15 <small>of 17</small></b><span>current within 12 months</span><i>2 values aging</i></div></div>
+        <div class="bar" style="height:10px;background:var(--deep-card)" role="img" aria-label="Signal mix: 8 positive, 6 watch, 3 context only"><span style="flex:0 0 47%;background:#4FB37A"></span><span style="flex:0 0 35.300%;background:#E0B43C"></span><span style="flex:0 0 17.700%;background:#8E93AB"></span></div>
+        <p style="color:#fff;max-width:80ch">All four audited farms stayed antibiotic-free. Labor audits found no violations at the three farms audited. One farm exceeded its phosphorus limit, and one farm found AHPND in a pond. The evidence covers certified farms only, which is a small share of the 170 farmers in the initiative.</p>
+        <div class="grid g3"><div class="hl"><span>Strongest result</span><b>Veterinary treatments</b><p>0 of 4 audited farms used antibiotics.</p></div><div class="hl"><span>Biggest change</span><b>Governance</b><p>A multi-stakeholder task force formed in January 2026.</p></div><div class="hl warn"><span>Needs attention</span><b>Water quality</b><p>1 of 4 farms is over the phosphorus limit.</p></div></div>
+        <div><div class="eyebrow" style="color:var(--teal-light)">Questions to raise with your supplier</div><ul class="clean" style="color:var(--on-deep-2);margin-top:6px"><li>Can the initiative share its water quality results, which are not public?</li><li>Is a new workplan and funding in place after September 2026?</li></ul></div>
+        <p style="color:var(--on-deep-2);font-size:.85rem">A static mock-up. AI drafts the briefing from the profile data, and an expert reviews it before it publishes. Neither SourceUp build includes it. The report recommends testing it in the innovation sandbox first.</p></div>`;
+    const outline=()=>{const on=[];RI.forEach(g=>g[1].forEach(i=>{if(rep.inc[i[0]])on.push(i)}));return `<div class="eyebrow">Your report</div><h4 style="margin:2px 0 6px">South Lava shrimp initiative · ${esc(rep.purpose)}</h4><p class="note">${esc(rep.fmt)} · ${on.length} ${on.length===1?'section':'sections'}</p><ol class="clean" style="margin-top:8px">${on.map(i=>`<li>${esc(i[1])}${i[3]?` <span class="chip t-manual">${esc(i[3])}</span>`:''}</li>`).join('')||'<li>Select at least one section.</li>'}</ol>${rep.req?`<p style="margin-top:8px"><b>Request to the initiative.</b> ${esc(rep.req)}</p>`:''}${rep.sent?`<p class="chip c-good" style="margin-top:10px;white-space:normal">Mock only. The real portal would build this ${esc(rep.fmt)} and send your request to the initiative.</p>`:''}`};
+    const report=`<div class="pane"><div class="pane-h"><div><h4 style="font-size:1.15rem">Make me a report</h4><p class="note">Built for sustainability teams at seafood buyers. Choose a purpose, a format, and what to include.</p></div><span class="lvl">Mock-up · both SourceUp builds include Excel export only</span></div>
+        <div class="rb"><div class="grid" style="gap:14px">
+          <div><label class="lbl" for="rp-purpose">Purpose</label><select id="rp-purpose" data-rp="purpose">${['Internal sourcing review','CSRD disclosure','TNFD disclosure','CDP response','SBTN target setting','Ocean Disclosure Project','Supplier engagement brief'].map(o=>`<option${o===rep.purpose?' selected':''}>${o}</option>`).join('')}</select></div>
+          <div><span class="lbl">Format</span><div class="seg" role="group" aria-label="Format" style="background:var(--page)">${['PDF','Excel data','Word document'].map(f=>`<button data-fmt="${f}" aria-pressed="${rep.fmt===f}">${f}</button>`).join('')}</div></div>
+          <div class="grid g3" style="gap:10px">${RI.map(g=>`<fieldset><legend class="lbl">${g[0]}</legend>${g[1].map(i=>`<label class="ck"><input type="checkbox" id="ri-${i[0]}" data-ri="${i[0]}"${rep.inc[i[0]]?' checked':''}><span>${esc(i[1])}${i[3]?`<small>${esc(i[3])}</small>`:''}</span></label>`).join('')}</fieldset>`).join('')}</div>
+          <div><label class="lbl" for="rp-req">Need something this profile does not hold?</label><textarea id="rp-req" data-rp="req" rows="2" style="width:100%" placeholder="For example: farm-level water quality results for my two suppliers">${esc(rep.req)}</textarea><p class="note">Your request goes to the initiative and its data partners.</p></div>
+          <div><button class="btn" data-build>Build my report</button></div></div>
+          <div class="rb-out" id="rp-out" aria-live="polite">${outline()}</div></div></div>`;
+    outlineFn=outline;
+    const dash=`
+      <div class="grid g4">
+        <div class="pane"><span class="lvl">Metrics with high-quality data</span><b style="font-size:1.8rem;color:var(--navy)">9 of 17</b></div>
+        <div class="pane"><span class="lvl">Metrics on watch</span><b style="font-size:1.8rem;color:var(--watch)">6</b></div>
+        ${lvl>=2?`<div class="pane"><span class="lvl">Values verified</span><b style="font-size:1.8rem;color:var(--good)">${ver} of 17</b></div>`:lock(2,'Values verified','Buyers will not use unverified data.')}
+        ${lvl>=2?`<div class="pane"><span class="lvl">Share of jurisdiction covered</span><b style="font-size:1.1rem;color:var(--orange-text)">Needs the government farm register</b></div>`:lock(2,'Coverage share','Stops initiatives claiming credit for farms they do not cover.')}
+      </div>
+      ${brief}
+      <div class="grid g2">
+      ${pane(1,'Alerts','<div class="alert"><i></i><span><b>Disease.</b> AHPND found at Farm B in January 2026.</span></div><div class="alert"><i></i><span><b>Water quality.</b> Farm D phosphorus load is above the limit.</span></div><div class="alert"><i></i><span><b>Goals.</b> The workplan ended in September 2026. Funding is pending.</span></div><p class="note">Rule-based alerts, without AI.</p>','The basic build has no alerts.')}
+      ${pane(1,'Trend: feed efficiency '+ILL,`<svg viewBox="0 0 320 120" role="img" aria-label="Illustrative trend of average eFCR falling from 1.52 in 2022 to 1.33 in 2025" style="width:100%;height:auto"><path d="M30 20H310M30 55H310M30 90H310" stroke="#DDDDE6" fill="none"/><path d="M40 28L125 44L210 60L295 72" stroke="#33335A" stroke-width="2.500" fill="none"/><circle cx="295" cy="72" r="4.500" fill="#E8641A"/><text x="40" y="112" font-size="10" fill="#6B7883">2022</text><text x="113" y="112" font-size="10" fill="#6B7883">2023</text><text x="198" y="112" font-size="10" fill="#6B7883">2024</text><text x="283" y="112" font-size="10" fill="#6B7883">2025</text><text x="40" y="20" font-size="10" fill="#33335A">1.52</text><text x="272" y="64" font-size="10" fill="#C55414" font-weight="700">1.33</text></svg><p class="note">Only the 2025 average comes from the audits. Earlier points are invented. A real trend needs an automated feed or a bulk extract.</p>`,'Manual entry rules out trends.')}
+      </div>
+      <div class="pane"><div class="pane-h"><h4>Metric scorecard</h4><span class="lvl">Basic build</span></div>
+        <div class="scroll-x"><table class="t" style="min-width:${lvl?820:620}px"><tr><th>Metric</th><th>Signal</th><th>Headline</th>${lvl>=1?'<th>Status</th>':''}<th>As of</th>${lvl>=3?'<th>Source tier</th>':''}</tr>
+        ${PM.map((m,i)=>`${i===0||PM[i-1][0]!==m[0]?`<tr><td colspan="6" style="background:var(--page);font-weight:700;color:var(--teal);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase">${esc(m[0])}</td></tr>`:''}<tr><td><b>${esc(m[1])}</b><br><span class="note">${esc(m[8])}</span></td><td><span class="chip ${SIG[m[2]][1]}">${SIG[m[2]][0]}</span></td><td>${esc(m[4])}</td>${lvl>=1?`<td>${status(m)}</td>`:''}<td style="white-space:nowrap">${m[6]}${lvl>=2&&m[6]<2025?'<br><span class="chip t-manual">Over 12 months</span>':''}</td>${lvl>=3?`<td><span class="chip t-${tk(m[5])}">${esc(TIERS[m[5]].short)}</span></td>`:''}</tr>`).join('')}</table></div>
+        <p class="note">Signal is MarketEdge’s indicative reading of what the data shows. It describes the evidence, not the initiative’s performance.</p></div>
+      <div class="grid g2">
+        ${pane(2,'Inside Seafood Metrics '+ILL,'<div class="scroll-x"><table class="t"><tr><th>Supplier</th><th>Origin</th><th>Certification</th><th>JI status</th></tr><tr><td>Processor 1</td><td>South Lava</td><td>ASC, 2 farms</td><td><span class="chip c-good">In a seafood JI · Reporting</span></td></tr><tr><td>Processor 2</td><td>South Lava</td><td>None</td><td><span class="chip c-good">In a seafood JI · Reporting</span></td></tr></table></div><p class="note">Buyers see JI status where they already make sourcing decisions. Nobody re-enters the data.</p>','Needs SFP to build its side of the link.')}
+        ${pane(2,'Who uses this profile '+ILL,'<div class="kv"><div><b>46</b><span class="note">views, last 90 days</span></div><div><b>7</b><span class="note">downloads</span></div><div><b>5</b><span class="note">buyer organizations</span></div></div><p class="note">SourceUp holds no download analytics today.</p>','The pilot cannot tell whether anyone is using it.')}
+      </div>
+      ${report}`;
+    const G=GROUPS.find(g=>g[0]===grp);
+    const prof=`<div class="grp" role="group" aria-label="Profile data group">${GROUPS.map(g=>`<button data-g="${g[0]}" aria-pressed="${g[0]===grp}">${g[0]}. ${esc(g[1])}</button>`).join('')}</div>
+      <div class="pane"><div class="eyebrow">${esc(G[2])}</div><h4 style="font-size:1.2rem">${G[0]}. ${esc(G[1])}</h4><div class="scroll-x"><table class="t">${G[3].map(r=>`<tr><td style="width:38%;color:var(--ink-2)">${esc(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</table></div></div>
+      ${pane(0,'Links to existing records','<p>AIP Directory profile, updated every six months. Four ASC farm audit records. The profile links to these records and does not copy them.</p>','')}`;
+    el.innerHTML=head('A design test','Portal prototype (fictional case study)','This mock shows how a profile and a buyer dashboard could look once the report’s requirements are in place. Change the build level to see which features appear. Tell MarketEdge what works and what does not.')+
+    `<div class="row"><b style="color:var(--navy)">Build level</b><div class="seg" role="group" aria-label="Build level">${LV.map((n,i)=>`<button data-lvl="${i}" aria-pressed="${lvl===i}">${esc(n)}</button>`).join('')}</div></div>
+    <div class="proto"><div class="proto-h"><div><small>Seafood JI Portal · prototype</small><h3>South Lava shrimp initiative<sup>*</sup></h3><small>Pond aquaculture · whiteleg shrimp · two regencies · Status: Reporting</small></div>
+      <div class="seg" style="background:var(--deep-card)" role="group" aria-label="Prototype view"><button data-v="dash" aria-pressed="${view==='dash'}" style="${view==='dash'?'background:#fff;color:var(--navy)':'color:#fff'}">Buyer dashboard</button><button data-v="prof" aria-pressed="${view==='prof'}" style="${view==='prof'?'background:#fff;color:var(--navy)':'color:#fff'}">Initiative profile</button></div></div>
+      <div class="proto-b">${view==='dash'?dash:prof}</div></div>
+    <p class="fn">* South Lava is fictional. The values come from MarketEdge’s workbook test on a real shrimp improvement program, with farm and place names changed. Values tagged “illustrative” are invented to show a feature. This mock illustrates the report’s requirements. It is not a SourceUp design.</p>`;
+  };
+  el.addEventListener('click',e=>{
+    const l=e.target.closest('[data-lvl]'),v=e.target.closest('[data-v]'),g=e.target.closest('[data-g]'),m=e.target.closest('[data-mock]');
+    if(l){lvl=+l.dataset.lvl;store.set('plvl',lvl);draw()}else if(v){view=v.dataset.v;store.set('pview',view);draw()}else if(g){grp=g.dataset.g;draw()}
+    else if(e.target.closest('[data-fmt]')){rep.fmt=e.target.closest('[data-fmt]').dataset.fmt;rep.sent=false;draw()}
+    else if(e.target.closest('[data-build]')){rep.sent=true;$('#rp-out').innerHTML=outlineFn()}
+  });
+  el.addEventListener('input',e=>{const t=e.target;if(t.dataset.ri){rep.inc[t.dataset.ri]=t.checked?1:0}else if(t.dataset.rp){rep[t.dataset.rp]=t.value}else return;rep.sent=false;const o=$('#rp-out');if(o)o.innerHTML=outlineFn()});
+  draw();
+};
+
+/* ---------- business plan (shared through the db capability) ---------- */
+const planState={db:null,ready:false,docs:{},mode:'loading',readonly:false,unsub:null,timers:{}};
+async function planInit(){
+  if(planState.ready)return;planState.ready=true;
+  window.claude?.use?.('downloads')?.then(d=>{if(d&&window.JSZip&&window.jspdf){planState.dl=d;const r=$('#plan-dl');if(r)r.hidden=false}}).catch(()=>{});
+  if(!window.claude&&window.JSZip&&window.jspdf){planState.dl={save:async({filename,data})=>{const u=URL.createObjectURL(data),l=document.createElement('a');l.href=u;l.download=filename;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}};const r=$('#plan-dl');if(r)r.hidden=false}
+  let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
+  if(!db){planState.mode='local';planState.docs=store.get('bplan',{});planRender();return}
+  planState.db=db;
+  const t=setTimeout(()=>{if(planState.mode==='loading'){planState.mode='slow';planRender()}},10000);
+  planState.unsub=db.collection('plan').onSnapshot(snap=>{
+    const d={};snap.docs.forEach(x=>{const v=x.data();if(v&&typeof v.text==='string')d[x.id]=v});
+    planState.docs=d;if(!snap.metadata.fromCache||planState.mode==='loading'){clearTimeout(t);planState.mode='shared'}
+    planRender(true);
+  },()=>{clearTimeout(t);planState.mode='local';planState.docs=store.get('bplan',{});planRender()});
+}
+const grow=ta=>{ta.style.height='auto';ta.style.height=(ta.scrollHeight+4)+'px'};
+const planText=()=>PLAN.map(([id,n,q,def])=>({n,q,text:($('#bp-'+id)?.value??planState.docs[id]?.text??def)}));
+const xml=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function makeDocx(){
+  const para=(txt,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.before||0}" w:after="${o.after??80}"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}<w:color w:val="${o.color||'1E2A30'}"/><w:sz w:val="${o.sz||22}"/></w:rPr><w:t xml:space="preserve">${xml(txt)}</w:t></w:r></w:p>`;
+  let body=para('Seafood JI Portal one-page business plan',{b:1,sz:36,color:'33335A',after:60})+para('Working draft, downloaded '+new Date().toISOString().slice(0,10)+'. Confidential, prepared for the JI Seafood Working Group.',{i:1,color:'6B7883',after:200});
+  planText().forEach(b=>{body+=para(b.n,{b:1,sz:28,color:'33335A',before:240,after:40})+para(b.q,{i:1,color:'147A89',after:100});b.text.split('\n').forEach(l=>{body+=para(l)})});
+  const zip=new JSZip();
+  zip.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  zip.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  zip.file('word/document.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1200" w:right="1200" w:bottom="1200" w:left="1200" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>');
+  return zip.generateAsync({type:'blob'});
+}
+function makePdf(){
+  const doc=new jspdf.jsPDF({unit:'pt',format:'letter'}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=54;let y=M+10;
+  const clean=s=>s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/\u20AC/g,'EUR ');
+  const put=(txt,size,style,color,gap)=>{doc.setFont('helvetica',style);doc.setFontSize(size);doc.setTextColor(...color);doc.splitTextToSize(clean(txt)||' ',W-2*M).forEach(l=>{if(y>H-M){doc.addPage();y=M+10}doc.text(l,M,y);y+=size*1.35});y+=gap};
+  put('Seafood JI Portal one-page business plan',19,'bold',[51,51,90],2);
+  put('Working draft, downloaded '+new Date().toISOString().slice(0,10)+'. Confidential, prepared for the JI Seafood Working Group.',9.500,'italic',[107,120,131],10);
+  planText().forEach(b=>{if(y>H-M-60){doc.addPage();y=M+10}put(b.n,13.500,'bold',[51,51,90],0);put(b.q,9.500,'italic',[20,122,137],3);b.text.split('\n').forEach(l=>put(l,10.500,'normal',[30,42,48],1));y+=10});
+  return doc.output('blob');
+}
+async function planDownload(kind){
+  const msg=$('#dl-msg');
+  try{const data=kind==='docx'?await makeDocx():makePdf();await planState.dl.save({filename:'Seafood JI Portal business plan.'+kind,data});if(msg)msg.textContent='Saved.'}
+  catch(e){if(msg)msg.textContent=e&&e.code==='declined'?'':e&&e.code==='rate_limited'?'Wait a moment, then try again.':'This view cannot save that file.'}
+}
+function planSave(id,text){
+  const def=PLAN.find(p=>p[0]===id)[3];
+  if(planState.mode==='local'||!planState.db){const d=store.get('bplan',{});if(text===def)delete d[id];else d[id]={text};store.set('bplan',d);planState.docs=d;planRender(true);return}
+  const ref=planState.db.collection('plan').doc(id);
+  const p=text===def?ref.delete():ref.set({text,at:new Date().toISOString()});
+  p.catch(err=>{if(err&&err.code==='invalid_argument'){planState.readonly=true}const s=$('#plan-status');if(s)s.textContent=planState.readonly?'You have view access. Ask the owner for Contributor access to edit.':'That edit did not save. Try again.';if(planState.readonly)planRender()});
+}
+function planRender(soft){
+  if(!$('#plan-status'))return;
+  const msg={loading:'Loading the shared plan.',slow:'The shared plan cannot be reached yet. You are seeing the report text.',shared:'Edits save for everyone who can open this page.',local:'Edits save on this device only. Download the plan to share it.'}[planState.mode];
+  const s=$('#plan-status');if(s&&!planState.readonly)s.textContent=msg;
+  PLAN.forEach(([id,,,def])=>{
+    const ta=$('#bp-'+id);if(!ta)return;
+    const cur=planState.docs[id]?.text??def;
+    if(document.activeElement!==ta&&ta.value!==cur)ta.value=cur;
+    ta.readOnly=planState.readonly||planState.mode==='loading';
+    const edited=!!planState.docs[id];
+    $('#bs-'+id).innerHTML=edited?'<span class="chip t-manual">Edited</span>':'<span class="chip c-ctx">From the report</span>';
+    $('#br-'+id).hidden=!edited||planState.readonly;
+    grow(ta);
+  });
+}
+VIEWS.plan=el=>{
+  el.innerHTML=head('A business model to test','Seafood JI Portal one-page business plan','This is a working plan, not a finished one. Each box starts with what the report says. Update any box as more information comes in, such as pilot results, buyer feedback or a price test. The plan follows the Lean Canvas questions in Section 7.3.')+
+  `<div class="row" style="justify-content:space-between"><p class="status" id="plan-status" role="status">Loading the shared plan.</p><div class="row" id="plan-dl" hidden><span class="note" id="dl-msg" role="status"></span><button class="btn ghost small" data-dl="docx">Download as editable Word document</button><button class="btn ghost small" data-dl="pdf">Download as PDF</button></div></div>
+  <div class="canvas">${PLAN.map(([id,n,q,def,wide])=>`<div class="box${wide?' wide':''}"><div class="box-f"><h3>${esc(n)}</h3><span id="bs-${id}"><span class="chip c-ctx">From the report</span></span></div><label class="q" for="bp-${id}">${esc(q)}</label><textarea id="bp-${id}" data-box="${id}">${esc(def)}</textarea><div class="box-f"><span></span><button class="btn ghost small" id="br-${id}" data-restore="${id}" hidden>Restore the report text</button></div></div>`).join('')}</div>
+  <p class="note">Each point starts with a dash. Press Enter to start a new point. A box saves when you click outside it. If two people edit the same box, the last save wins.</p>`;
+  el.addEventListener('change',e=>{const t=e.target.closest('[data-box]');if(t)planSave(t.dataset.box,t.value.trim())});
+  el.addEventListener('input',e=>{const t=e.target.closest('[data-box]');if(t)grow(t)});
+  el.addEventListener('keydown',e=>{const t=e.target.closest('[data-box]');if(!t||e.key!=='Enter'||e.shiftKey||t.readOnly)return;const s=t.selectionStart,v=t.value,ls=v.lastIndexOf('\n',s-1)+1;if(v.slice(ls,ls+2)!=='- ')return;e.preventDefault();t.value=v.slice(0,s)+'\n- '+v.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+3;grow(t)});
+  el.addEventListener('click',e=>{const d=e.target.closest('[data-dl]');if(d)planDownload(d.dataset.dl)});
+  el.addEventListener('click',e=>{const r=e.target.closest('[data-restore]');if(r){const id=r.dataset.restore;$('#bp-'+id).value=PLAN.find(p=>p[0]===id)[3];planSave(id,PLAN.find(p=>p[0]===id)[3])}});
+  planInit();planRender();
+  if(planState.dl)$('#plan-dl').hidden=false;
+};
+
+go(location.hash.slice(1)||'start');
+</script>
+
+</body>
+</html>
