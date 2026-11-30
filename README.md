@@ -5,13 +5,14 @@ improvement (JI) seafood portal could be hosted and verified. Each page
 traces one model: who hosts the portal, who holds the records, and who
 runs verification.
 
-- **index.html** opens the preferred model, Option 01, straight away
-- **options.html** is the chooser behind the "See other options" button, linking all six
+- **index.html** is the Seafood JI Portal Blueprint and opens on its Start tab. Its "Pilot model" tab shows the six option flow charts
+- **blueprint_1.html** redirects to index.html, so the earlier Blueprint link still works
+- **options.html** is the standalone chooser linking all six options
 - **`Option 01 - ….html` … `Option 06 - ….html`** are one hosting model each, self-contained
 
 ## View
 
-Published via GitHub Pages: open the site root to start from the index.
+Published via GitHub Pages: open the site root to start from the Blueprint. Use `index.html#pilot-model` to open the Pilot model tab directly.
 
 ## Options
 
