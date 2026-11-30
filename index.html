@@ -626,7 +626,7 @@ const NEED=[
 ];
 const ESSENTIAL=['design','profiles','feeds','dash','sm','verif','reg','track','support'];
 VIEWS.build=el=>{
-  const fresh=()=>({on:Object.fromEntries(ESSENTIAL.map(i=>[i,1])),amt:{},own:[],edit:false});
+  const fresh=()=>({on:{},amt:{},own:[],edit:false});
   let st=store.get('needs',fresh());
   const save=()=>store.set('needs',st);
   const amt=n=>st.amt[n[0]]!==undefined&&st.amt[n[0]]!==''?(+st.amt[n[0]]||0):n[4];
