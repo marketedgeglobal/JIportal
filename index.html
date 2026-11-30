@@ -522,7 +522,7 @@ async function optLoad(i){
   return optCache[i]=null;
 }
 VIEWS['pilot-model']=el=>{
-  el.innerHTML=`<div class="wrap view">${head('The Working Group’s plan','Pilot model','The pilot model shows how data moves from the initiatives, through monitoring and verification, to the portal SourceUp hosts.')}
+  el.innerHTML=`<div class="wrap" style="display:flex;flex-direction:column;gap:22px;width:100%">${head('The Working Group’s plan','Pilot model','The pilot model shows how data moves from the initiatives, through monitoring and verification, to the portal SourceUp hosts.')}
   <div><h3 id="opt-title">${esc(OPTS[0][1])}</h3><p class="note" id="opt-note">Loading the flow chart.</p></div>
   <div class="card row" id="opt-fallback" hidden style="justify-content:space-between"><div><h3>This view cannot show the flow chart</h3><p class="note">The flow chart loads when this page sits in the same website folder as the pilot model page.</p></div><a class="btn ghost" href="https://www.marketedgeglobal.com/ji-portal/option-01.html" target="_blank" rel="noopener">Open the pilot model in a new tab</a></div></div>
   <div class="optframe" id="opt-wrap"><iframe id="opt-frame" title="Pilot model flow chart" loading="lazy"></iframe></div>`;
