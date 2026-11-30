@@ -671,7 +671,7 @@ VIEWS.build=el=>{
 
 /* ---------- prototype ---------- */
 VIEWS.prototype=el=>{
-  let lvl=store.get('plvl',2),view=store.get('pview','dash'),grp='A';const rep={fmt:'PDF',purpose:'Internal sourcing review',req:'',sent:false,inc:null};let outlineFn=null;
+  const lvl=3;let view=store.get('pview','dash'),grp='A';const rep={fmt:'PDF',purpose:'Internal sourcing review',req:'',sent:false,inc:null};let outlineFn=null;
   const LV=['Basic build','Extended build','Plus the four priority features','All features in the report'];
   const lock=(need,name,why)=>`<div class="locked"><b>${esc(name)}</b> · not in this build. ${esc(why)} <span class="lvl">Arrives with: ${esc(LV[need])}</span></div>`;
   const pane=(need,title,body,why)=>lvl>=need?`<div class="pane"><div class="pane-h"><h4>${title}</h4><span class="lvl">${esc(LV[need])}</span></div>${body}</div>`:lock(need,title.replace(/<span.*<\/span>/,'').trim(),why);
@@ -722,16 +722,15 @@ VIEWS.prototype=el=>{
     const prof=`<div class="grp" role="group" aria-label="Profile data group">${GROUPS.map(g=>`<button data-g="${g[0]}" aria-pressed="${g[0]===grp}">${g[0]}. ${esc(g[1])}</button>`).join('')}</div>
       <div class="pane"><div class="eyebrow">${esc(G[2])}</div><h4 style="font-size:1.2rem">${G[0]}. ${esc(G[1])}</h4><div class="scroll-x"><table class="t">${G[3].map(r=>`<tr><td style="width:38%;color:var(--ink-2)">${esc(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</table></div></div>
       ${pane(0,'Links to existing records','<p>AIP Directory profile, updated every six months. Four ASC farm audit records. The profile links to these records and does not copy them.</p>','')}`;
-    el.innerHTML=head('A design test','Portal prototype (fictional case study)','This mock shows how a profile and a buyer dashboard could look once the report’s requirements are in place. Change the build level to see which features appear. Tell MarketEdge what works and what does not.')+
-    `<div class="row"><b style="color:var(--navy)">Build level</b><div class="seg" role="group" aria-label="Build level">${LV.map((n,i)=>`<button data-lvl="${i}" aria-pressed="${lvl===i}">${esc(n)}</button>`).join('')}</div></div>
-    <div class="proto"><div class="proto-h"><div><small>Seafood JI Portal · prototype</small><h3>East Java shrimp initiative<sup>*</sup></h3><small>Pond aquaculture · whiteleg shrimp · two regencies · Status: Reporting</small></div>
+    el.innerHTML=head('A design test','Portal prototype (fictional case study)','This mock shows how a profile and a buyer dashboard could look once the report’s requirements are in place. Tell MarketEdge what works and what does not.')+
+    `<div class="proto"><div class="proto-h"><div><small>Seafood JI Portal · prototype</small><h3>East Java shrimp initiative<sup>*</sup></h3><small>Pond aquaculture · whiteleg shrimp · two regencies · Status: Reporting</small></div>
       <div class="seg" style="background:var(--deep-card)" role="group" aria-label="Prototype view"><button data-v="dash" aria-pressed="${view==='dash'}" style="${view==='dash'?'background:#fff;color:var(--navy)':'color:#fff'}">Buyer dashboard</button><button data-v="prof" aria-pressed="${view==='prof'}" style="${view==='prof'?'background:#fff;color:var(--navy)':'color:#fff'}">Initiative profile</button></div></div>
       <div class="proto-b">${view==='dash'?dash:prof}</div></div>
     <p class="fn">* East Java is fictional. The values come from MarketEdge’s workbook test on a real shrimp improvement program, with farm and place names changed. Values tagged “illustrative” are invented to show a feature. This mock illustrates the report’s requirements. It is not a SourceUp design.</p>`;
   };
   el.addEventListener('click',e=>{
-    const l=e.target.closest('[data-lvl]'),v=e.target.closest('[data-v]'),g=e.target.closest('[data-g]'),m=e.target.closest('[data-mock]');
-    if(l){lvl=+l.dataset.lvl;store.set('plvl',lvl);draw()}else if(v){view=v.dataset.v;store.set('pview',view);draw()}else if(g){grp=g.dataset.g;draw()}
+    const v=e.target.closest('[data-v]'),g=e.target.closest('[data-g]'),m=e.target.closest('[data-mock]');
+    if(v){view=v.dataset.v;store.set('pview',view);draw()}else if(g){grp=g.dataset.g;draw()}
     else if(e.target.closest('[data-fmt]')){rep.fmt=e.target.closest('[data-fmt]').dataset.fmt;rep.sent=false;draw()}
     else if(e.target.closest('[data-build]')){rep.sent=true;$('#rp-out').innerHTML=outlineFn()}
   });
