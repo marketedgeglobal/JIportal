@@ -91,8 +91,10 @@ section.view{display:flex;flex-direction:column;gap:22px}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;color:var(--ink-3);align-items:center}
 .legend i{display:inline-block;width:28px;border-top:2px solid #9A9AB5;vertical-align:middle;margin-right:6px}
 .legend i.d{border-top-style:dashed} .legend i.o{border-top-color:var(--orange);border-top-width:3px}
-.optframe{border-radius:var(--r);overflow:hidden;background:var(--deep);box-shadow:inset 0 0 0 1.5px var(--line)}
-.optframe iframe{display:block;width:100%;height:min(860px,88vh);border:0}
+.optframe{overflow:hidden;background:var(--deep)}
+.optframe iframe{display:block;width:100%;height:max(560px,100vh);height:max(560px,100dvh);border:0}
+/* Pilot model tab: the flow chart spans the full window width, like the standalone page */
+main:has(.optframe){max-width:none;padding-inline:0;padding-bottom:0}
 /* perspectives */
 .persp{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}
 @media(max-width:760px){.persp{grid-template-columns:minmax(0,1fr)}}
@@ -444,7 +446,7 @@ VIEWS.start=el=>{
     <div class="card stat"><b>6</b><span>decisions the Working Group owns before development starts</span></div>
   </div>
   <div class="grid g3">${cards.map(c=>`<div class="card startcard"><div class="icon">${ICON[c[1]]}</div><h3>${c[2]}</h3><p>${c[3]}</p><button class="btn" data-go="${c[0]}">${c[4]}</button></div>`).join('')}</div>
-  <div class="card row" style="justify-content:space-between"><div class="row"><div class="icon">${ICON.play}</div><div><h3>The pilot model walkthrough</h3><p class="note">The animated flow chart of the pilot model, plus the five other hosting options considered.</p></div></div><button class="btn ghost" data-go="pilot-model">Open the pilot model</button></div>
+  <div class="card row" style="justify-content:space-between"><div class="row"><div class="icon">${ICON.play}</div><div><h3>The pilot model walkthrough</h3><p class="note">The animated flow chart of the pilot model.</p></div></div><button class="btn ghost" data-go="pilot-model">Open the pilot model</button></div>
   <div class="card" style="background:var(--deep)"><div class="eyebrow" style="color:var(--teal-light)">The final pilot gate</div><p style="color:#fff;font-size:1.3rem;font-weight:600;margin-top:6px">Does a buyer rely on the portal in its own reporting cycle, and pay to keep it?</p></div>`;
   el.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go,true)});
 };
@@ -520,23 +522,16 @@ async function optLoad(i){
   return optCache[i]=null;
 }
 VIEWS['pilot-model']=el=>{
-  let cur=0,token=0;
-  el.innerHTML=head('The Working Group’s plan','Pilot model and the options considered','The pilot model shows how data moves from the initiatives, through monitoring and verification, to the portal SourceUp hosts. Five other hosting options sit beside it for comparison.')+
-  `<div class="seg" role="group" aria-label="Hosting option" id="optseg">${OPTS.map((o,i)=>`<button data-opt="${i}" aria-pressed="${i===0}">${esc(o[0])}</button>`).join('')}</div>
-  <div><h3 id="opt-title"></h3><p class="note" id="opt-note">Loading the flow chart.</p></div>
-  <div class="optframe" id="opt-wrap"><iframe id="opt-frame" title="Flow chart" loading="lazy"></iframe></div>
-  <div class="card row" id="opt-fallback" hidden style="justify-content:space-between"><div><h3>This view cannot show the flow chart</h3><p class="note">The flow charts load when this page sits in the same website folder as the option pages.</p></div><a class="btn ghost" href="https://www.marketedgeglobal.com/ji-portal/option-01.html" target="_blank" rel="noopener">Open the pilot model in a new tab</a></div>`;
-  const show=async i=>{
-    cur=i;const my=++token;
-    $$('#optseg button',el).forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
-    $('#opt-title').textContent=OPTS[i][1];$('#opt-note').textContent='Loading the flow chart.';
-    const got=await optLoad(i);if(my!==token||!$('#opt-frame'))return;
+  el.innerHTML=`<div class="wrap" style="display:flex;flex-direction:column;gap:22px;width:100%">${head('The Working Group’s plan','Pilot model','The pilot model shows how data moves from the initiatives, through monitoring and verification, to the portal SourceUp hosts.')}
+  <div><h3 id="opt-title">${esc(OPTS[0][1])}</h3><p class="note" id="opt-note">Loading the flow chart.</p></div>
+  <div class="card row" id="opt-fallback" hidden style="justify-content:space-between"><div><h3>This view cannot show the flow chart</h3><p class="note">The flow chart loads when this page sits in the same website folder as the pilot model page.</p></div><a class="btn ghost" href="https://www.marketedgeglobal.com/ji-portal/option-01.html" target="_blank" rel="noopener">Open the pilot model in a new tab</a></div></div>
+  <div class="optframe" id="opt-wrap"><iframe id="opt-frame" title="Pilot model flow chart" loading="lazy"></iframe></div>`;
+  optLoad(0).then(got=>{
+    if(!$('#opt-frame'))return;
     $('#opt-wrap').hidden=!got;$('#opt-fallback').hidden=!!got;
-    if(got){$('#opt-frame').srcdoc=got.txt;$('#opt-note').innerHTML=(i===0?'The preferred model, under development. ':'')+'Use the controls inside the chart to step through it or zoom. <a href="'+esc(got.u)+'" target="_blank" rel="noopener">Open it full screen</a>.'}
+    if(got){$('#opt-frame').srcdoc=got.txt;$('#opt-note').innerHTML='The preferred model, under development. Use the controls inside the chart to step through it or zoom. <a href="'+esc(got.u)+'" target="_blank" rel="noopener">Open it full screen</a>.'}
     else $('#opt-note').textContent='';
-  };
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-opt]');if(b)show(+b.dataset.opt)});
-  show(0);
+  });
 };
 
 /* ---------- perspectives ---------- */
